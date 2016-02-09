@@ -31,8 +31,9 @@ manage different data access tasks concurrently.
   - .session.client
   - .session.attributes
   - .session.expires
-  - .login()
-  - .logout()
+  - .session.login()
+  - .session.logout()
+  - .session.extend()
   - .catalogs.create( catalog_params ) -> catalog
   - .catalogs.by_id\[ id \] : catalog
 - catalog
