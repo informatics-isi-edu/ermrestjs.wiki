@@ -31,9 +31,9 @@ manage different data access tasks concurrently.
   - .session.client
   - .session.attributes
   - .session.expires
-  - .session.login()
-  - .session.logout()
-  - .session.extend()
+  - .session.login()... only when currently logged out
+  - .session.logout()... only when currently logged in
+  - .session.extend()... only when currently logged in
   - .catalogs.create( catalog_params ) -> catalog
   - .catalogs.by_id\[ id \] : catalog
 - catalog
