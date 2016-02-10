@@ -170,7 +170,7 @@ entity context of the path.
   - .column
   - .operators.length() -> count
   - .operators.names() -> sequence of operatorName
-  - .operators.get( operatorName )( rvalue=null ) -> predicate
+  - .operators.get( operatorName )( rvalue=null ) -> filter
 - filter = Negation(filter)
   - .filter
 - filter = Conjunction([ filter, ... ])
