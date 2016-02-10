@@ -23,7 +23,7 @@ A server is bound to a URL, and session credentials are
 established. Catalogs can be managed or bound to then work in a
 particular dataset.
 
-The catalog.datapath() method instantiates a logical data access
+The Dataquery() constructor instantiates a logical data access
 object. Many such objects can be instantiated from the same catalog to
 manage different data access tasks concurrently.
 
@@ -34,63 +34,92 @@ manage different data access tasks concurrently.
   - .session.login()... only when currently logged out
   - .session.logout()... only when currently logged in
   - .session.extend()... only when currently logged in
-  - .catalogs.create( catalog_params ) -> catalog
-  - .catalogs.by_id\[ id \] : catalog
+  - .catalogs.create( catalogParams ) -> catalog
+  - .catalogs.length() -> count
+  - .catalogs.names() -> sequence of id
+  - .catalogs.get( id ) -> catalog
 - catalog
   - .server
   - .id
   - .delete()
-  - .introspect()... if not automatic during construction?
-  - .schemas.create( schema_params ) -> schema
-  - .schemas.by_name\[ schema_name \] : schema
-  - other catalog management methods or properties?
+  - .schemas.create( schemaParams ) -> schema
+  - .schemas.length() -> count
+  - .schemas.names() -> sequence of schemaName
+  - .schemas.get( schemaName ) -> schema
+  - TODO: owner, ACLs?
 - schema
   - .catalog
   - .name
   - .delete()
-  - .tables.create( table_params ) -> table
-  - .tables.by_name\[ table_name \] : table
-  - .annotations.create( annotation_params ) -> annotation
-  - .annotations.by_uri\[ uri \] : annotation
+  - .tables.create( tableParams ) -> table
+  - .tables.length() -> count
+  - .tables.names() -> sequence of tableName
+  - .tables.get( tableName ) -> table
+  - .annotations.create( annotationParams ) -> annotation
+  - .annotations.length() -> count
+  - .annotations.names() -> sequence of uri
+  - .annotations.get( uri ) -> annotation
 - table
   - .schema
   - .name
   - .delete()
-  - .columns.create ( column_params ) -> column
-  - .columns.by_name\[ column_name \] : column
-  - .columns.by_position\[ index \] -> column
-  - .keys.create( key_params ) -> key
-  - .keys.by_cols\[ colset \] -> key
-  - .foreignkeys.create( fkey_params ) -> foreignkeyref
-  - .foreignkeys\[ (from_columns, to_columns) \] : foreignkeyref
-  - .annotations.create( annotation_params ) -> annotation
-  - .annotations.by_uri\[ uri \] : annotation
+  - .columns.create ( columnParams ) -> column
+  - .columns.length() -> count
+  - .columns.names() -> sequence of columnName ordered by position
+  - .columns.get( columnName ) : column
+  - .columns.getByPosition( index ) -> column
+  - .keys.create( keyParams ) -> key
+  - .keys.length() -> count
+  - .keys.columnsets() -> sequence of colset
+  - .keys.get( colset ) -> key
+  - .foreignkeys.create( fkeyParams ) -> foreignkeyref
+  - .foreignkeys.length() -> count
+  - .foreignkeys.mappings() -> sequence of mapping
+  - .foreignkeys.get( mapping ) -> foreignkeyref
+  - .annotations.create( annotationParams ) -> annotation
+  - .annotations.length() -> count
+  - .annotations.names() -> sequence of uri
+  - .annotations.get( uri ) -> annotation
 - column
   - .table
   - .name
   - .type
   - .delete()
-  - .annotations\[ uri \] -> annotation
+  - .annotations.create( annotationParams ) -> annotation
+  - .annotations.length() -> count
+  - .annotations.names() -> sequence of uri
+  - .annotations.get( uri ) -> annotation
 - type
   - .name
   - .is_array : boolean
   - .base_type
 - key
-  - .table
   - .columns : colset
-  - .annotations.create( annotation_params ) -> annotation
-  - .annotations\[ uri \] : annotation
+  - .annotations.create( annotationParams ) -> annotation
+  - .annotations.length() -> count
+  - .annotations.names() -> sequence of uri
+  - .annotations.get( uri ) -> annotation
+- colset: is a mathematical set of columns, i.e. all colsets containing the same N columns are equivalent
+  - .length() -> count
+  - .columns() -> sequence of columns
+- mapping: is a mathematical functional map, i.e. a mathematical set of (from -> to) column pairings
+  - .length() -> count
+  - .domain() -> sequence of fromColumn
+  - .get( fromColumn ) -> toColumn
 - foreignkeyref
+  - .columns : colset of referencing columns
+  - .key : key being referenced
+  - .mapping
   - .delete()
-  - .from_columns\[ index \] : column
-  - .to_columns\[ index \] : column
-  - .annotations.create( annotation_params ) -> annotation
-  - .annotations.by_uri\[ uri \] : annotation
+  - .annotations.create( annotationParams ) -> annotation
+  - .annotations.length() -> count
+  - .annotations.names() -> sequence of uri
+  - .annotation.get( uri ) -> annotation
 - annotation
   - .subject : schema|table|column|key|foreignkeyref
   - .uri
-  - .delete()
   - .content
+  - .delete()
 
 ## Data Access Object Signatures
 
@@ -103,43 +132,58 @@ schema. A `pathcolumn` is a column from one table instance, while a
 
 A `datapath` represents a particular dataset in an ERMrest catalog. It
 combines one or more `pathtable` instances linked into a relational
-join and filtered by filter expressions and denoting a particular
-entity context. This dataset has sub-APIs to manipulate whole
-entities, attributes, or attribute-groups in the entity context of the
-path.
+join and denoting a particular entity context. A `filterpath` adds
+data constraints as filter expressions. This dataset has sub-APIs to
+manipulate whole entities, attributes, or attribute-groups in the
+entity context of the path.
 
 - datapath = Datapath(table)
   - .catalog
   - .context : pathtable
-  - .filters.add(filter)
   - .extend(table, context=null, link=null) -> pathtable
-  - .entity.get()
-  - .entity.post()
-  - .entity.put()
-  - .entity.delete()
-  - .attribute\[ projection \].get()
-  - .attribute\[ projection \].delete()
-  - .attributegroup\[ grouping \]\[ projection \].get()
-  - .attributegroup\[ grouping \]\[ projection \].put()
+  - .entity.get() -> rowSet
+  - .entity.post( rowSet ) -> rowSet
+  - .entity.put( rowSet ) -> rowSet
+  - .attribute( projection ).get() -> rowSet
+  - .attributegroup( grouping )( projection ).get() -> rowSet
+  - .attributegroup( grouping )( projection ).put( rowSet ) -> rowSet
+  - .aggregate( projection ).get() -> rowSet
+  - .filter( filter ) -> filterpath
+- filterpath
+  - .datapath
+  - .filter
+  - .entity.get() -> rowSet
+  - .entity.delete() : void
+  - .attribute( projection ).get() -> rowSet
+  - .attribute( projection ).delete() : void
+  - .attributegroup( group )( projection ).get() -> rowSet
+  - .aggregate( projection ).get() -> rowSet
 - pathtable
   - .datapath
   - .table
-  - .columns.by_name\[ column_name \] : pathcolumn
-  - .columns.by_position\[ index \] : pathcolumn
-  - .filters.add(filter)
+  - .columns.length() -> count
+  - .columns.names() -> sequence of names ordered by position
+  - .columns.get( columnName ) -> pathcolumn
+  - .columns.getByPosition( index ) -> pathcolumn
 - pathcolumn
   - .pathtable
   - .column
-  - .operators.by_name\[ operator \]\(rvalue=null\) -> filter
-- filter
-  - .is_junction : boolean
-  - When .is_junction is true:
-	- .conjunction : boolean
-	- .subfilters\[ index \] : filter
-  - When .is_junction is false:
-	- .pathcolumn
-	- .operator
-	- .rvalue
+  - .operators.length() -> count
+  - .operators.names() -> sequence of operatorName
+  - .operators.get( operatorName )( rvalue=null ) -> predicate
+- filter = Negation(filter)
+  - .filter
+- filter = Conjunction([ filter, ... ])
+  - .filters : list of filters
+- filter = Disjunction([ filter, ... ])
+  - .filters : list of filters
+- filter = UnaryPredicate(pathcolumn, operator)
+  - .column : pathcolumn
+  - .operator : operatorName
+- filter = BinaryPredicate(pathcolumn, operator, rvalue)
+  - .column : pathcolumn
+  - .operator : operatorName
+  - .rvalue : literal
 
 ## Facet-based Abstract Data Access Object Signatures
 
@@ -151,14 +195,21 @@ structure.
 - facetpath = Facetpath(table)
   - .catalog
   - .context : pathtable
-  - .filters.add(filter)
-  - .facets.by_name\[ facet_name \] : pathcolumn
-  - .facets.by_index\[ index \] : pathcolumn
-  - .entity.get()
-  - .entity.post()
-  - .entity.put()
-  - .entity.delete()
-  - .attribute\[ projection \].get()
-  - .attribute\[ projection \].delete()
-  - .attributegroup\[ grouping \]\[ projection \].get()
-  - .attributegroup\[ grouping \]\[ projection \].put()
+  - .facets.length() -> count
+  - .facets.names() -> sequence of facetName
+  - .facets.get( facetName ) : pathcolumn
+  - .facets.getByPosition( index ) : pathcolumn
+  - .entity.get() -> rowSet
+  - .attribute( projection ).get() -> rowSet
+  - .attributegroup( grouping )( projection ).get() -> rowSet
+  - .aggregate( projection ).get() -> rowSet
+  - .filter( filter ) -> filterpath
+- filterpath
+  - .datapath
+  - .filter
+  - .entity.get() -> rowSet
+  - .entity.delete() : void
+  - .attribute( projection ).get() -> rowSet
+  - .attribute( projection ).delete() : void
+  - .attributegroup( group )( projection ).get() -> rowSet
+  - .aggregate( projection ).get() -> rowSet
