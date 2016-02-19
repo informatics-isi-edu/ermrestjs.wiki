@@ -23,6 +23,9 @@ A server is bound to a URL, and session credentials are
 established. Catalogs can be managed or bound to then work in a
 particular dataset.
 
+A table object from the schema exposes both model access features and
+basic data access for the single table on the server.
+
 The Dataquery() constructor instantiates a logical data access
 object. Many such objects can be instantiated from the same catalog to
 manage different data access tasks concurrently.
@@ -80,6 +83,14 @@ manage different data access tasks concurrently.
   - .annotations.length() -> count
   - .annotations.names() -> sequence of uri
   - .annotations.get( uri ) -> annotation
+  - .entity.get( filter=null ) -> rowSet
+  - .entity.delete( filter=null ) : void
+  - .entity.put( rowSet ) -> rowSet
+  - .entity.post( rowSet ) -> rowSet
+  - .attribute.get( projection, filter=null ) -> rowSet
+  - .attribute.delete( projection, filter=null ) : void
+  - .attributegroup.get( grouping, projection, filter=null ) -> rowSet
+  - .attributegroup.put( grouping, projection, rowSet ) -> rowSet
 - column
   - .table
   - .name
@@ -124,40 +135,36 @@ manage different data access tasks concurrently.
 ## Data Access Object Signatures
 
 The objects above are relatively static, corresponding to server,
-database, and model resources. The objects below are dynamic
-views/wrappers over the database. A `pathtable` is a table instance in
-a particular query while `table` is an element of the database
-schema. A `pathcolumn` is a column from one table instance, while a
-`column` is an element of the database schema.
+database, and model resources.  The `table` objects include basic data
+access methods already outlined above and operate on one server-side
+table at a time.
+
+The objects below are dynamic views/wrappers over the database. A
+`pathtable` is a table instance in a particular query while `table` is
+an element of the database schema. A `pathcolumn` is a column from one
+table instance, while a `column` is an element of the database schema.
 
 A `datapath` represents a particular dataset in an ERMrest catalog. It
 combines one or more `pathtable` instances linked into a relational
-join and denoting a particular entity context. A `filterpath` adds
-data constraints as filter expressions. This dataset has sub-APIs to
-manipulate whole entities, attributes, or attribute-groups in the
-entity context of the path.
+join and denoting a particular entity context. The `datapath.copy()`
+method creates a shallow copy of a datapath such that further
+extension of either copy will happen independently while they share
+the `pathtable` instances and relationships they both held at the time
+of copy. The `datapath.filter()` method also produces a shallow copy
+but introduces a new filter constraint on the returned copy.
 
 - datapath = Datapath(table)
   - .catalog
   - .context : pathtable
+  - .copy() -> datapath shallow copy
+  - .filter( filter ) -> datapath shallow copy with filter
   - .extend(table, context=null, link=null) -> pathtable
-  - .entity.get() -> rowSet
-  - .entity.post( rowSet ) -> rowSet
-  - .entity.put( rowSet ) -> rowSet
-  - .attribute( projection ).get() -> rowSet
-  - .attributegroup( grouping )( projection ).get() -> rowSet
-  - .attributegroup( grouping )( projection ).put( rowSet ) -> rowSet
-  - .aggregate( projection ).get() -> rowSet
-  - .filter( filter ) -> filterpath
-- filterpath
-  - .datapath
-  - .filter
-  - .entity.get() -> rowSet
-  - .entity.delete() : void
-  - .attribute( projection ).get() -> rowSet
-  - .attribute( projection ).delete() : void
-  - .attributegroup( group )( projection ).get() -> rowSet
-  - .aggregate( projection ).get() -> rowSet
+  - .entity.get( filter=null ) -> rowSet
+  - .entity.delete( filter=null ) : void
+  - .attribute.get( projection, filter=null ) -> rowSet
+  - .attribute.delete( projection, filter=null ) : void
+  - .attributegroup.get( grouping, projection, filter=null ) -> rowSet
+  - .aggregate.get( projection, filter=null ) -> rowSet
 - pathtable
   - .datapath
   - .table
@@ -177,11 +184,11 @@ entity context of the path.
   - .filters : list of filters
 - filter = Disjunction([ filter, ... ])
   - .filters : list of filters
-- filter = UnaryPredicate(pathcolumn, operator)
-  - .column : pathcolumn
+- filter = UnaryPredicate(pathcolumn | column, operator)
+  - .column : pathcolumn | column
   - .operator : operatorName
-- filter = BinaryPredicate(pathcolumn, operator, rvalue)
-  - .column : pathcolumn
+- filter = BinaryPredicate(pathcolumn | column, operator, rvalue)
+  - .column : pathcolumn | column
   - .operator : operatorName
   - .rvalue : literal
 
@@ -203,7 +210,6 @@ structure.
   - .attribute( projection ).get() -> rowSet
   - .attributegroup( grouping )( projection ).get() -> rowSet
   - .aggregate( projection ).get() -> rowSet
-  - .filter( filter ) -> filterpath
 - filterpath
   - .datapath
   - .filter
