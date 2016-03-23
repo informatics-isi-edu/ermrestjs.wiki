@@ -30,6 +30,8 @@ The Dataquery() constructor instantiates a logical data access
 object. Many such objects can be instantiated from the same catalog to
 manage different data access tasks concurrently.
 
+- ermrestFactory
+  - .getServer(url) -> returns a new or cached instance of a server
 - server = Server(url)
   - .session.client
   - .session.attributes
