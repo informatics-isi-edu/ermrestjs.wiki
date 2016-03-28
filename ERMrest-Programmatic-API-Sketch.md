@@ -175,37 +175,43 @@ but introduces a new filter constraint on the returned copy.
   - .filter( filter ) -> datapath shallow copy with filter
   - .extend(table, context=null, link=null) -> pathtable
   - .entity.get( filter=null ) -> rowSet
-  - .entity.delete( filter=null ) : void
-  - .attribute.get( projection, filter=null ) -> rowSet
-  - .attribute.delete( projection, filter=null ) : void
-  - .attributegroup.get( grouping, projection, filter=null ) -> rowSet
-  - .aggregate.get( projection, filter=null ) -> rowSet
+  - _.entity.delete( filter=null )_ : void
+  - _.attribute.get( projection, filter=null )_ -> rowSet
+  - _.attribute.delete( projection, filter=null )_ : void
+  - _.attributegroup.get( grouping, projection, filter=null )_ -> rowSet
+  - _.aggregate.get( projection, filter=null )_ -> rowSet
 - pathtable
   - .datapath
   - .table
+  - .alias
   - .columns.length() -> count
   - .columns.names() -> sequence of names ordered by position
   - .columns.get( columnName ) -> pathcolumn
-  - .columns.getByPosition( index ) -> pathcolumn
+  - _.columns.getByPosition( index )_ -> pathcolumn
 - pathcolumn
   - .pathtable
   - .column
-  - .operators.length() -> count
-  - .operators.names() -> sequence of operatorName
-  - .operators.get( operatorName )( rvalue=null ) -> filter
+  - _.operators.length()_ -> count
+  - _.operators.names()_ -> sequence of operatorName
+  - _.operators.get( operatorName )( rvalue=null )_ -> filter
 - filter = Negation(filter)
   - .filter
+  - .toUri()
 - filter = Conjunction([ filter, ... ])
   - .filters : list of filters
+  - .toUri()
 - filter = Disjunction([ filter, ... ])
   - .filters : list of filters
+  - .toUri()
 - filter = UnaryPredicate(pathcolumn | column, operator)
   - .column : pathcolumn | column
   - .operator : operatorName
+  - .toUri()
 - filter = BinaryPredicate(pathcolumn | column, operator, rvalue)
   - .column : pathcolumn | column
   - .operator : operatorName
   - .rvalue : literal
+  - .toUri()
 
 ## Facet-based Abstract Data Access Object Signatures
 
