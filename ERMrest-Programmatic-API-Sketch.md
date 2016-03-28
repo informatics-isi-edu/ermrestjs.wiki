@@ -33,12 +33,12 @@ manage different data access tasks concurrently.
 - ermrestFactory
   - .getServer(url) -> returns a new or cached instance of a server
 - server = Server(url)
-  - .session.client
-  - .session.attributes
-  - .session.expires
-  - .session.login()... only when currently logged out
-  - .session.logout()... only when currently logged in
-  - .session.extend()... only when currently logged in
+  - _.session.client_
+  - _.session.attributes
+  - _.session.expires_
+  - _.session.login()_... only when currently logged out
+  - _.session.logout()_... only when currently logged in
+  - _.session.extend()_... only when currently logged in
   - .catalogs.create( catalogParams ) -> catalog
   - .catalogs.length() -> count
   - .catalogs.names() -> sequence of id
@@ -46,49 +46,58 @@ manage different data access tasks concurrently.
 - catalog
   - .server
   - .id
-  - .delete()
-  - .schemas.create( schemaParams ) -> schema
+  - _.delete()_
+  - _.schemas.create( schemaParams )_ -> schema
   - .schemas.length() -> count
   - .schemas.names() -> sequence of schemaName
   - .schemas.get( schemaName ) -> schema
-  - TODO: owner, ACLs?
+  - .schemas.all()
+  - _TODO: owner, ACLs?_
 - schema
   - .catalog
   - .name
-  - .delete()
-  - .tables.create( tableParams ) -> table
+  - _.delete()_
+  - _.tables.create( tableParams )_ -> table
   - .tables.length() -> count
   - .tables.names() -> sequence of tableName
   - .tables.get( tableName ) -> table
-  - .annotations.create( annotationParams ) -> annotation
+  - .tables.all()
+  - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
   - .annotations.names() -> sequence of uri
   - .annotations.get( uri ) -> annotation
+  - .annotations.all()
 - table
   - .schema
   - .name
-  - .delete()
-  - .columns.create ( columnParams ) -> column
+  - _.delete()_
+  - _.columns.create ( columnParams )_ -> column
   - .columns.length() -> count
   - .columns.names() -> sequence of columnName ordered by position
   - .columns.get( columnName ) : column
-  - .columns.getByPosition( index ) -> column
-  - .keys.create( keyParams ) -> key
+  - _.columns.getByPosition( index )_ -> column
+  - .columns.all()
+  - _.keys.create( keyParams )_ -> key
   - .keys.length() -> count
-  - .keys.columnsets() -> sequence of colset
+  - .keys.colsets() -> sequence of colset
   - .keys.get( colset ) -> key
-  - .foreignkeys.create( fkeyParams ) -> foreignkeyref
+  - .keys.all()
+  - _.foreignkeys.create( fkeyParams )_ -> foreignkeyref
   - .foreignkeys.length() -> count
+  - .foreignkeys.colsets()
   - .foreignkeys.mappings() -> sequence of mapping
-  - .foreignkeys.get( mapping ) -> foreignkeyref
-  - .annotations.create( annotationParams ) -> annotation
+  - _.foreignkeys.get( mapping )_ -> foreignkeyref
+  - .foreignkeys.get( colset ) -> foreignkeyref
+  - .foreignkeys.all()
+  - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
   - .annotations.names() -> sequence of uri
   - .annotations.get( uri ) -> annotation
+  - .annotations.all()
   - .entity.get( filter=null ) -> rowSet
-  - .entity.delete( filter=null ) : void
+  - _.entity.delete( filter=null )_ : void
   - .entity.put( rowSet ) -> rowSet
-  - .entity.post( rowSet ) -> rowSet
+  - _.entity.post( rowSet )_ -> rowSet
   - .attribute.get( projection, filter=null ) -> rowSet
   - .attribute.delete( projection, filter=null ) : void
   - .attributegroup.get( grouping, projection, filter=null ) -> rowSet
@@ -98,36 +107,40 @@ manage different data access tasks concurrently.
   - .name
   - .type
   - .delete()
-  - .annotations.create( annotationParams ) -> annotation
+  - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
   - .annotations.names() -> sequence of uri
   - .annotations.get( uri ) -> annotation
+  - .annotations.all()
 - type
   - .name
-  - .is_array : boolean
-  - .base_type
+  - _.is_array_ : boolean
+  - _.base_type_
 - key
-  - .columns : colset
-  - .annotations.create( annotationParams ) -> annotation
+  - .colset
+  - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
   - .annotations.names() -> sequence of uri
   - .annotations.get( uri ) -> annotation
+  - .annotations.all()
 - colset: is a mathematical set of columns, i.e. all colsets containing the same N columns are equivalent
   - .length() -> count
-  - .columns() -> sequence of columns
+  - .columns -> sequence of columns
 - mapping: is a mathematical functional map, i.e. a mathematical set of (from -> to) column pairings
   - .length() -> count
   - .domain() -> sequence of fromColumn
   - .get( fromColumn ) -> toColumn
 - foreignkeyref
-  - .columns : colset of referencing columns
+  - .colset : colset of referencing columns
   - .key : key being referenced
   - .mapping
-  - .delete()
-  - .annotations.create( annotationParams ) -> annotation
+  - _.delete()_
+  - .getDomainValues( limit=null ) -> rowset from the referenced key's table
+  - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
   - .annotations.names() -> sequence of uri
   - .annotation.get( uri ) -> annotation
+  - .annotation.all()
 - annotation
   - .subject : schema|table|column|key|foreignkeyref
   - .uri
