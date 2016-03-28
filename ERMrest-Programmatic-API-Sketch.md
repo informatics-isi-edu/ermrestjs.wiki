@@ -34,7 +34,7 @@ manage different data access tasks concurrently.
   - .getServer(url) -> returns a new or cached instance of a server
 - server = Server(url)
   - _.session.client_
-  - _.session.attributes
+  - _.session.attributes_
   - _.session.expires_
   - _.session.login()_... only when currently logged out
   - _.session.logout()_... only when currently logged in
