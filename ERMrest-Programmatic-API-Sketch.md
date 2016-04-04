@@ -95,9 +95,9 @@ manage different data access tasks concurrently.
   - .annotations.get( uri ) -> annotation
   - .annotations.all()
   - .entity.get( filter=null ) -> rowSet
-  - _.entity.delete( filter=null )_ : void
+  - .entity.delete( filter=null ) : void
   - .entity.put( rowSet ) -> rowSet
-  - _.entity.post( rowSet )_ -> rowSet
+  - .entity.post( rowSet ) -> rowSet
   - .attribute.get( projection, filter=null ) -> rowSet
   - .attribute.delete( projection, filter=null ) : void
   - .attributegroup.get( grouping, projection, filter=null ) -> rowSet
@@ -175,7 +175,7 @@ but introduces a new filter constraint on the returned copy.
   - .filter( filter ) -> datapath shallow copy with filter
   - .extend(table, context=null, link=null) -> pathtable
   - .entity.get( filter=null ) -> rowSet
-  - _.entity.delete( filter=null )_ : void
+  - .entity.delete( filter=null ) : void
   - _.attribute.get( projection, filter=null )_ -> rowSet
   - _.attribute.delete( projection, filter=null )_ : void
   - _.attributegroup.get( grouping, projection, filter=null )_ -> rowSet
