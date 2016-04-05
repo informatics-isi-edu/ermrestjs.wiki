@@ -94,7 +94,7 @@ manage different data access tasks concurrently.
   - .annotations.names() -> sequence of uri
   - .annotations.get( uri ) -> annotation
   - .annotations.all()
-  - .entity.get( filter=null ) -> rowSet
+  - .entity.get( filter=null, limit=null, columns=null, sort=null ) -> rowSet
   - .entity.delete( filter=null ) : void
   - .entity.put( rowSet ) -> rowSet
   - .entity.post( rowSet ) -> rowSet
