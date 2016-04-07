@@ -94,7 +94,7 @@ manage different data access tasks concurrently.
   - .annotations.names() -> sequence of uri
   - .annotations.get( uri ) -> annotation
   - .annotations.all()
-  - .entity.get( filter=null, limit=null, columns=null, sortby=null ) -> [Row]
+  - .entity.get( filter=null, limit=null, columns=null, sortby=null ) -> rowSet
   - .entity.delete( filter=null ) : void
   - .entity.put( rowSet ) -> rowSet
   - .entity.post( rowSet ) -> rowSet
@@ -102,9 +102,6 @@ manage different data access tasks concurrently.
   - .attribute.delete( projection, filter=null ) : void
   - .attributegroup.get( grouping, projection, filter=null ) -> rowSet
   - .attributegroup.put( grouping, projection, rowSet ) -> rowSet
-- Row
-  - .table
-  - .data
 - column
   - .table
   - .name
@@ -177,7 +174,7 @@ but introduces a new filter constraint on the returned copy.
   - .copy() -> datapath shallow copy
   - .filter( filter ) -> datapath shallow copy with filter
   - .extend(table, context=null, link=null) -> pathtable
-  - .entity.get( filter=null ) -> [Row]
+  - .entity.get( filter=null ) -> rowSet
   - .entity.delete( filter=null ) : void
   - _.attribute.get( projection, filter=null )_ -> rowSet
   - _.attribute.delete( projection, filter=null )_ : void
