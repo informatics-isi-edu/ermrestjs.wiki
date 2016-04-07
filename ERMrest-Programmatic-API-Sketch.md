@@ -172,7 +172,6 @@ of copy. The `datapath.filter()` method also produces a shallow copy
 but introduces a new filter constraint on the returned copy.
 
 - datapath = Datapath(table)
-  - .table
   - .catalog
   - .context : pathtable
   - .copy() -> datapath shallow copy
