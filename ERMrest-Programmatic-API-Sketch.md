@@ -95,6 +95,8 @@ manage different data access tasks concurrently.
   - .annotations.get( uri ) -> annotation
   - .annotations.all()
   - .entity.get( filter=null, limit=null, columns=null, sortby=null ) -> rowSet
+  - .entity.getBefore( filter=null, limit, columns=null, sortby=null, row ) -> rowSet
+  - .entity.getAfter( filter=null, limit, columns=null, sortby=null, row ) -> rowSet
   - .entity.count( filter=null ) -> count
   - .entity.delete( filter=null ) : void
   - .entity.put( rowSet ) -> rowSet
@@ -103,6 +105,10 @@ manage different data access tasks concurrently.
   - .attribute.delete( projection, filter=null ) : void
   - .attributegroup.get( grouping, projection, filter=null ) -> rowSet
   - .attributegroup.put( grouping, projection, rowSet ) -> rowSet
+- rowSet
+  - .length()
+  - .before() -> rowSet
+  - .after() -> rowSet
 - column
   - .table
   - .name
