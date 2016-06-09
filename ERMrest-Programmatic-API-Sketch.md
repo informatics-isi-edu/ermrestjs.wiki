@@ -33,7 +33,8 @@ manage different data access tasks concurrently.
 - ermrestFactory
   - .getServer(url) -> returns a new or cached instance of a server
 - server = Server(url)
-  - .catalogs.create( catalogParams ) -> catalog
+  - .uri
+  - _.catalogs.create( catalogParams )_ -> catalog
   - .catalogs.length() -> count
   - .catalogs.names() -> sequence of id
   - .catalogs.get( id ) -> catalog
@@ -50,6 +51,8 @@ manage different data access tasks concurrently.
 - schema
   - .catalog
   - .name
+  - .displayname
+  - .ignore
   - _.delete()_
   - _.tables.create( tableParams )_ -> table
   - .tables.length() -> count
@@ -64,6 +67,8 @@ manage different data access tasks concurrently.
 - table
   - .schema
   - .name
+  - .displayname
+  - .ignore
   - _.delete()_
   - _.columns.create ( columnParams )_ -> column
   - .columns.length() -> count
@@ -106,8 +111,15 @@ manage different data access tasks concurrently.
 - column
   - .table
   - .name
+  - .displayname
   - .type
-  - .delete()
+  - .nullok
+  - .default
+  - .comment
+  - .ignore
+  - .memberOfKeys -> []
+  - .memberOfForeignKeys -> []
+  - _.delete()_
   - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
   - .annotations.names() -> sequence of uri
@@ -118,6 +130,7 @@ manage different data access tasks concurrently.
   - _.is_array_ : boolean
   - _.base_type_
 - key
+  - .table
   - .colset
   - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
@@ -135,7 +148,9 @@ manage different data access tasks concurrently.
   - .colset : colset of referencing columns
   - .key : key being referenced
   - .mapping
+  - .ignore
   - _.delete()_
+  - .simple()
   - .getDomainValues( limit=null ) -> rowset from the referenced key's table
   - _.annotations.create( annotationParams )_ -> annotation
   - .annotations.length() -> count
@@ -146,7 +161,7 @@ manage different data access tasks concurrently.
   - .subject : schema|table|column|key|foreignkeyref
   - .uri
   - .content
-  - .delete()
+  - _.delete()_
 
 ## Data Access Object Signatures
 
