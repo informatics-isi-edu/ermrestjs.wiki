@@ -1,7 +1,7 @@
 This issue extends the original API sketch, and replaces the `Datapath` portion of the API. It will also affect some of the model introspection aspects at some point.
 
 ### Record display scenario
-This sketch is centered on the use case of "record display." As such it does not yet (fully) delve into topics of record entry, record set display, or faceting.
+This sketch is centered on the use case of "record display." As such it does not yet (fully) delve into topics of record entry, record edit, record set display, or faceting.
 
 Aggregate record display, as we've defined it, involves presentation of a _primary entity_ and additional information from its _related_ entities. In the model-driven approach we've defined in ERMrest, we also augment the model with annotations that may alter how clients interact with data defined by said model. A simple overview for what is involved in record display is:
 
@@ -51,11 +51,11 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
   - `Reference` is a _handle_-like object into the api from which most of the useful calls are initiated
     - References will be _immutable_. We will not allow them to be changed by say joining in new tables or adding filters. Any operations that we define on references in the future will copy on write.
 2. `Reference.isUnique -> boolean`: tests if this reference is to an inherently unique element
-  - _is this method name good enough?_
-  - this method uses the introspected model to immediately validate that the uri identifies a single unique row in the catalog
+  - _is this property name good enough?_
+  - this property uses the introspected model to immediately validate that the uri identifies a single unique row in the catalog
   - however, this does not guarantee that the element exists, only that the reference is to a unique (single) element
 3. `Reference.contextualize(mode) -> Reference instance`
-  - this method will return a reference that has been _contextualized_ for a particular _mode_ where mode may be _record display_, _record edit_, _record set display_, _faceting_, etc.
+  - this method will return a reference that has been _contextualized_ for a particular _mode_ where mode may be _record display_, _record edit_, _record set display_, _faceting_, etc. (These are just to illustrate the point, the real mode names should not be the names of our chaise apps)
   - when a reference is contextualized all of its introspected elements (like table display names, foreign key names, column orders, column visibility, etc.) will appear in a way appropriate to the usage context
   - the implementation may only wrap the original reference (that is, we don't need to make a deep copy of it, it just needs to act as a facade over the underlying reference)
   - `Reference.model`: the model definition that the reference relates to
@@ -64,13 +64,14 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
     - `.columns` a container of column definitions
       - `.all() -> [column,...]` returns all column defs in contextualized order and visibility
 4. `Reference.rows.get(limit=N) -> promise for a page of rows`
+  - _personally, I'm still wondering if we need the .rows access interface here_
   - retrieves up to `limit` rows from the catalog.
   - `Page`: what is returned from above method is functionally similar to the current `Rows` class
     - `.data[]`: the objects as returned by the server, not modified by the api (?)
     - `.row -> row[]`: a _getter_ that returns an array of `Row` instances
-      - usage: `page.row[i]` gets the _i_th row instance
+      - usage: `page.row[i]` gets the _i_ th row instance
     - `Row`: the row instance
-      - this should require minimal overhead; all properties of `Row` will likely be getters that only do transformations of the underlying data on demand
+      - the constructor for this should add minimal overhead; all properties of `Row` will likely be getters that only do transformations of the underlying data on demand
       - `._data`: "private" property of the raw returned data for the row, should not be directly accessed by client
       - `.name`: the _row name_ as determined by heuristics and/or annotations
       - `.comment` or `.tooltip`
@@ -78,12 +79,13 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
         - usage: `row.values['column_name']` get value by column name
         - setting indexed values will not change the hidden `_data` since we (currently) don't support mutable types (but we should be careful this is always true, or we will need `.values` to make a deeper copy)
       - to get a formatted version of the value...
-        - either `.value[i]` should just be the formatted value or
+        - either `row.value[i]` should just be the formatted value or
         - `reference.model.columns.byName('column_name').prettyprint(row.value[i])` ?
-        - do we ever need the non-formatted value, if we are anyway contextualized to a record display model?
+        - do we ever need the non-formatted value, if we are anyway contextualized to a record display mode?
       - FOR EDIT SCENARIO: `.update() -> promise`: makes an update request to the server
-        - relevant to a `record edit` scenario
+        - relevant to a _record edit_ scenario
         - deals with the complexities of updating a row of a table
+        - it can take the updated `.values` and compare them to the original `._data` and make a safe update request to the server, without the client being aware of the nuances of these whole entity updates
 5. `Row.canUpdate` and `Row.canDelete`: a getter to test the write and delete permissions for this row
   - Row will also support `canRead` and `canCreate` tests, but aren't relevant to this discussion
 6. `Reference.relatedReferences -> Reference[]`
