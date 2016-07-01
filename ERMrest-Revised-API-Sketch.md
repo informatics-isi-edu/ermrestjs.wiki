@@ -30,33 +30,65 @@ The API below is sketched out and mapped according to the use case for record di
  - it also needs to get that row's name to display as a title for the page
  - it needs the values corresponding to each column of the row
    - it also needs to format the values appropriately for their type, heuristics, and modifying annotations
-5. it may need to display an 'edit' button
- - is the client permitted to update the row?
+5. it may need to display 'edit' and/or 'delete' buttons
+ - is the client permitted to update or delete the row?
 6. it then needs to display links and preview to related entities (from related classes of entities)
  - first, what are those related classes of entities?
  - then it needs a way to introspect them, get data; basically many of the things described above
 
 ### API sketch
 
-_Note: this is my first transcription of my notes. I plan to add more detail later._
+_Note: this is my first transcription of my notes. I plan to clean it up more._
 
-1. `ermrestFactory.resolve(uri)`
- - `ermrestFactory`: a factory the bootstraps a client's access to the ermrest client bindings
- - `.resolve(uri) -> promise for a reference`: parses an ermrest uri and returns a `Reference` instance
-   - internally, it will first check the syntax of the uri
-   - it will get the catalog schema, and do a first pass of introspection
-   - it will resolve the uri expression against the model
-   - returns a promise for a `Reference`
- - `Reference` is a _handle_-like object into the api from which most of the useful calls are initiated
-2. `Reference.validateIsSingleRow`
- - _we need a better name for this method_
- - this method uses the introspected model to immediately validate that the uri identifies a single row in the catalog
-3. _contextualized_ `Reference`
- - we will wrap `Reference`s in order to _contextualize_ them for use within a particular mode like _record display_, _record edit_, _record set display_, _faceting_, etc.
- - When a reference is contextualized all of its introspected elements (like table display names, foreign key names, column orders, column visibility, etc.) will appear in a way appropriate to the usage context
- - The method for this may be like `Reference.contextualize(mode) -> returns wrapper Reference instance`
- - `Reference.model`: in the case of this example the `model` property will be the introspected `Table` instance
-  - `.name`, `.displayname`,...
-  - `.columns` a container of column definitions
-    - `.all() -> [column,...]` returns all column defs in contextualized order and visibility
-4. ... in progress
+1. `Factory`: a factory that bootstraps a client's access to the ermrest client bindings
+  - _I'm actually not sure whether we need a Factory pattern here or simply have the following resolve(uri) method hang off the ERMrest module directly_
+  - `.resolve(uri) -> promise for a reference`: parses an ermrest uri and returns a `Reference` instance
+    - internally, it will first check the syntax of the uri
+    - it will get the catalog schema (network call)
+    - and do a first pass of introspection
+    - it will validate the uri expression against the model
+    - returns a promise for a `Reference`
+  - `Reference` is a _handle_-like object into the api from which most of the useful calls are initiated
+    - References will be _immutable_. We will not allow them to be changed by say joining in new tables or adding filters. Any operations that we define on references in the future will copy on write.
+2. `Reference.isUnique -> boolean`: tests if this reference is to an inherently unique element
+  - _is this method name good enough?_
+  - this method uses the introspected model to immediately validate that the uri identifies a single unique row in the catalog
+  - however, this does not guarantee that the element exists, only that the reference is to a unique (single) element
+3. `Reference.contextualize(mode) -> Reference instance`
+  - this method will return a reference that has been _contextualized_ for a particular _mode_ where mode may be _record display_, _record edit_, _record set display_, _faceting_, etc.
+  - when a reference is contextualized all of its introspected elements (like table display names, foreign key names, column orders, column visibility, etc.) will appear in a way appropriate to the usage context
+  - the implementation may only wrap the original reference (that is, we don't need to make a deep copy of it, it just needs to act as a facade over the underlying reference)
+  - `Reference.model`: the model definition that the reference relates to
+    - in the case of the reference for a single entity (as in the case of the Record app use case), the `model` property will be the introspected `Table` definition, and will have methods similar to the current api:
+    - `.name`, `.displayname`,...
+    - `.columns` a container of column definitions
+      - `.all() -> [column,...]` returns all column defs in contextualized order and visibility
+4. `Reference.rows.get(limit=N) -> promise for a page of rows`
+  - retrieves up to `limit` rows from the catalog.
+  - `Page`: what is returned from above method is functionally similar to the current `Rows` class
+    - `.data[]`: the objects as returned by the server, not modified by the api (?)
+    - `.row -> row[]`: a _getter_ that returns an array of `Row` instances
+      - usage: `page.row[i]` gets the _i_th row instance
+    - `Row`: the row instance
+      - this should require minimal overhead; all properties of `Row` will likely be getters that only do transformations of the underlying data on demand
+      - `._data`: "private" property of the raw returned data for the row, should not be directly accessed by client
+      - `.name`: the _row name_ as determined by heuristics and/or annotations
+      - `.comment` or `.tooltip`
+      - `.values -> value[]`: a getter that returns a shallow copy of `_data`
+        - usage: `row.values['column_name']` get value by column name
+        - setting indexed values will not change the hidden `_data` since we (currently) don't support mutable types (but we should be careful this is always true, or we will need `.values` to make a deeper copy)
+      - to get a formatted version of the value...
+        - either `.value[i]` should just be the formatted value or
+        - `reference.model.columns.byName('column_name').prettyprint(row.value[i])` ?
+        - do we ever need the non-formatted value, if we are anyway contextualized to a record display model?
+      - FOR EDIT SCENARIO: `.update() -> promise`: makes an update request to the server
+        - relevant to a `record edit` scenario
+        - deals with the complexities of updating a row of a table
+5. `Row.canUpdate` and `Row.canDelete`: a getter to test the write and delete permissions for this row
+  - Row will also support `canRead` and `canCreate` tests, but aren't relevant to this discussion
+6. `Reference.relatedReferences -> Reference[]`
+  - this getter will return an array of `Reference` instances to related entity sets
+  - for simplicity, the implementation can do this based on "inbound" foreign key references discovered in introspection
+  - everything else the client needs for displaying related entities, simply falls out of the same Reference interfaces described above
+  - and it is contextualized for the related entities scenario
+    - for example, `Reference.model.displayname` -> would be based on the `from_name` annotation on the `ForeignKeyRef` that referenced the initial table
