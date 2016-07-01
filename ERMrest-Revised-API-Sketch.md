@@ -1,6 +1,6 @@
 This issue extends the original API sketch, and replaces the `Datapath` portion of the API. It will also affect some of the model introspection aspects at some point.
 
-### Record display
+### Record display scenario
 This sketch is centered on the use case of "record display." As such it does not yet (fully) delve into topics of record entry, record set display, or faceting.
 
 Aggregate record display, as we've defined it, involves presentation of a _primary entity_ and additional information from its _related_ entities. In the model-driven approach we've defined in ERMrest, we also augment the model with annotations that may alter how clients interact with data defined by said model. A simple overview for what is involved in record display is:
