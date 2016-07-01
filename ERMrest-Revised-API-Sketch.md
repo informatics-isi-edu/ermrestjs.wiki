@@ -35,3 +35,28 @@ The API below is sketched out and mapped according to the use case for record di
 6. it then needs to display links and preview to related entities (from related classes of entities)
  - first, what are those related classes of entities?
  - then it needs a way to introspect them, get data; basically many of the things described above
+
+### API sketch
+
+_Note: this is my first transcription of my notes. I plan to add more detail later._
+
+1. `ermrestFactory.resolve(uri)`
+ - `ermrestFactory`: a factory the bootstraps a client's access to the ermrest client bindings
+ - `.resolve(uri) -> promise for a reference`: parses an ermrest uri and returns a `Reference` instance
+   - internally, it will first check the syntax of the uri
+   - it will get the catalog schema, and do a first pass of introspection
+   - it will resolve the uri expression against the model
+   - returns a promise for a `Reference`
+ - `Reference` is a _handle_-like object into the api from which most of the useful calls are initiated
+2. `Reference.validateIsSingleRow`
+ - _we need a better name for this method_
+ - this method uses the introspected model to immediately validate that the uri identifies a single row in the catalog
+3. _contextualized_ `Reference`
+ - we will wrap `Reference`s in order to _contextualize_ them for use within a particular mode like _record display_, _record edit_, _record set display_, _faceting_, etc.
+ - When a reference is contextualized all of its introspected elements (like table display names, foreign key names, column orders, column visibility, etc.) will appear in a way appropriate to the usage context
+ - The method for this may be like `Reference.contextualize(mode) -> returns wrapper Reference instance`
+ - `Reference.model`: in the case of this example the `model` property will be the introspected `Table` instance
+  - `.name`, `.displayname`,...
+  - `.columns` a container of column definitions
+    - `.all() -> [column,...]` returns all column defs in contextualized order and visibility
+4. ... in progress
