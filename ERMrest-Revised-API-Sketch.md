@@ -72,8 +72,7 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
       - the constructor for this should add minimal overhead; all properties of `Tuple` will likely be getters that only do transformations of the underlying data on demand
       - `.name`: the _row name_ as determined by heuristics and/or annotations
       - `._data`: "private" property of the raw returned data for the tuple, should not be directly accessed by client
-      - `.data -> object[]`: a getter that returns a shallow copy of the unprocessed tuples from the private `._data`
-        - when editing (updating), the client will change `.data` and internally we can compare `.data` to `._data` to compute the differences (for example if keys were changed)
+      - `.data -> object[]`: a getter that returns the `_data`
       - `.values -> object[]`: a getter that returns the processed tuple values
         - usage: `row.values['column_name']` get value by column name
         - setting indexed values will not change the hidden `_data` since we (currently) don't support mutable types (but we should be careful this is always true, or we will need `.values` to make a deeper copy)
