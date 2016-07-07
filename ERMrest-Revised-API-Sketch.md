@@ -85,7 +85,8 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
         - deals with the complexities of updating a row of a table
         - it can take the updated `.values` and compare them to the original `._data` and make a safe update request to the server, without the client being aware of the nuances of these whole entity updates
 5. `Row.canUpdate` and `Row.canDelete`: a getter to test the write and delete permissions for this row
-  - Row will also support `canRead` and `canCreate` tests, but aren't relevant to this discussion
+  - _Should the `Reference` also have `canXYZ` methods on it?_
+    - Seems like `canRead` and `canCreate` tests belong on the reference
 6. `Reference.relatedReferences -> Reference[]`
   - this getter will return an array of `Reference` instances to related entity sets
   - for simplicity, the implementation can do this based on "inbound" foreign key references discovered in introspection
