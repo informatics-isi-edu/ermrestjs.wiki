@@ -40,14 +40,12 @@ The API below is sketched out and mapped according to the use case for record di
 
 _Note: this is my first transcription of my notes. I plan to clean it up more._
 
-1. `Factory`: a factory that bootstraps a client's access to the ermrest client bindings
-  - _I'm actually not sure whether we need a Factory pattern here or simply have the following resolve(uri) method hang off the ERMrest module directly_
-  - `.resolve(uri) -> promise for a reference`: parses an ermrest uri and returns a `Reference` instance
-    - internally, it will first check the syntax of the uri
-    - it will get the catalog schema (network call)
-    - and do a first pass of introspection
-    - it will validate the uri expression against the model
-    - returns a promise for a `Reference`
+1. `.resolve(uri) -> promise for a reference`: parses an ermrest uri and returns a `Reference` instance
+  - internally, it will first check the syntax of the uri
+  - it will get the catalog schema (network call)
+  - and do a first pass of introspection
+  - it will validate the uri expression against the model
+  - returns a promise for a `Reference`
   - `Reference` is a _handle_-like object into the api from which most of the useful calls are initiated
     - References will be _immutable_. We will not allow them to be changed by say joining in new tables or adding filters. Any operations that we define on references in the future will copy on write.
 2. `Reference.isUnique -> boolean`: tests if this reference is to an inherently unique element
