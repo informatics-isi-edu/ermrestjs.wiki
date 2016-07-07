@@ -63,8 +63,8 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
     - `.name`, `.displayname`,...
     - `.columns` a container of column definitions
       - `.all() -> [column,...]` returns all column defs in contextualized order and visibility
-4. `Reference.rows.get(limit=N) -> promise for a page of rows`
-  - _personally, I'm still wondering if we need the .rows access interface here_
+4. `Reference.read(limit=N) -> promise for a page of results`
+  - _I dropped the `.rows` and changed `.get` to `.read` to match CRUD semantics rather than HTTP protocol methods_
   - retrieves up to `limit` rows from the catalog.
   - `Page`: what is returned from above method is functionally similar to the current `Rows` class
     - `.data[]`: the objects as returned by the server, not modified by the api (?)
