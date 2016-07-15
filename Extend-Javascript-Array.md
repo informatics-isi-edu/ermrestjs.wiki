@@ -3,16 +3,16 @@ We want to create classes that are Array in nature, but have other methods and f
 
 # Solutions
 
-## Subclass Array
+## 1. Subclass Array
 
-### Extends
+### 1.1. Extends
 Using [extends](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends) we can easily implement subclasses
 
 <span style="color:darkred">Cons:</span> 
   - It's not supported by [most of the browsers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends#Browser_compatibility).
 <br/>
 
-### Implementing Extend Function
+### 1.2. Implementing Extend Function
 - Using the `goog.inherits` impelementation. We should first add [these](https://github.com/google/closure-library/blob/master/closure/goog/base.js#L2364,L2419) lines of code to our project, then
 ```javascript
 function MyArray(){
@@ -36,7 +36,7 @@ console.log(arr.extraFunction());
   - Extra helper functions should be added to the implementation.
 <br/>
 
-### Extend Alternatives
+### 1.3. Extend Alternatives
 - [This](http://perfectionkills.com/how-ecmascript-5-still-does-not-allow-to-subclass-an-array) article is pretty useful. In [here](https://github.com/jokeyrhyme/js-sub-array-tests/tree/master/lib) you can find the implementation of them.
 
 
@@ -46,7 +46,7 @@ console.log(arr.extraFunction());
 
 <br/>
 
-## Delegation
+## 2. Delegation
 
 Creating a wrapper class for arrays and implementing functions that we might need.
 
@@ -72,7 +72,7 @@ MyArray.prototype = {
 - We have to define all the functions that we need.
 <br/>
 
-## ~~Modify Array Prototype~~
+## ~~3. Modify Array Prototype~~
 
 ```javascript
 Array.prototype.foo = function(){return "foo";}
@@ -86,7 +86,7 @@ console.log(arr.foo());
 - [Affects all Array objects.](http://stackoverflow.com/a/948379/1662057)
 <br/>
 
-## ~~Add Functions Directly~~
+## ~~4. Add Functions Directly~~
 ```javascript
 var arr = [1,2,3];
 arr.foo = function(){return "so easy";}
@@ -95,5 +95,3 @@ console.log(arr.foo());
 <span style="color:darkred">Cons:</span> 
 - It may cause some confusion with `for(var i in arr)`.
 - We want a class that can be used in different places. This solution just works for a single object.
-
-
