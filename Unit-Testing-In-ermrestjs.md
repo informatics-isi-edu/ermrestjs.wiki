@@ -20,11 +20,11 @@ test
 
 # How to write Tests
 
-To write a new test case, go through following instructions.
+To write a new test case, use following instructions.
 
 ## 1. Configuration
 
-First you need to create a schema and data that will be used in your testcases. Use [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/configuration/sample.spec.conf.json) sample to setup your schema and data. Put your data in the path that you specified in this file. Here are list of available options in this file:
+First you need to create a schema and data that will be used in your test cases. Use [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/configuration/sample.spec.conf.json) sample to setup your schema and data. Put your data in the path that you specified in this file. Here are list of available options in this file:
 ```javascript
 {
   "catalog": {
@@ -49,11 +49,11 @@ Things to consider while creating schema:
 - Cover as much different scenarios as possible.
 - Keep your schema as simple as possible.
 - Use names that describe the situation you are trying to recreate. For instance if you are testing the annotations and you want to create a table with annotation 'x' just name the table `table_with_x`. This way we can easily look at the schema and understand which cases are covered in that schema.
-- If your test case is related to one of the currently impemented test specs, you can modify its schema to cover your case too and add your test case to the corresponding test spec (Instead of creating a new configuration and test spec).
+- If your test case is related to one of the currently implemented test specs, you can modify its schema to cover your case too and add your test case to the corresponding test spec (Instead of creating a new configuration and test spec).
 
 
 ## 2. Test Spec
-Now that you have your sample data, you can go ahead and create your unit tests. Create a new spec file under `test/specs`. Use `##.TESTNAME.spec.js` template for its name. [Here](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample.spec.js) is an example and this is the skeleton of all our spec files:
+Now that you have your sample data, you can go ahead and create your unit tests. Create a new spec file under `test/specs`. Use `##.TESTNAME.spec.js` template for its name. [Here](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/00.sample.spec.js) is an example and this is the skeleton of all our spec files:
 ```javascript
 
 var includes = require(__dirname + '/../utils/ermrest-init.js').init();
