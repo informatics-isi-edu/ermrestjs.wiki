@@ -1,6 +1,4 @@
-# Unit Testing in ermrestjs
-
-## File Structure
+# File Structure
 All files that are related to automated testing can be found under [`test`](https://github.com/informatics-isi-edu/ermrestjs/tree/master/test) folder.
 ```
 test
@@ -20,11 +18,11 @@ test
 `-- jasmine-runner.js          # run this file with node, to run all test specs
 ```
 
-## How to write Tests
+# How to write Tests
 
 To write a new test case, go through following instructions.
 
-### 1. Configuration
+## 1. Configuration
 
 First you need to create a schema and data that will be used in your testcases. Use [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/configuration/sample.spec.conf.json) sample to setup your schema and data. Put your data in the path that you specified in this file. Here are list of available options in this file:
 ```javascript
@@ -54,7 +52,7 @@ Things to consider while creating schema:
 - If your test case is related to one of the currently impemented test specs, you can modify its schema to cover your case too and add your test case to the corresponding test spec (Instead of creating a new configuration and test spec).
 
 
-### 2. Test Spec
+## 2. Test Spec
 Now that you have your sample data, you can go ahead and create your unit tests. Create a new spec file under `test/specs`. Use `##.TESTNAME.spec.js` template for its name. [Here](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample.spec.js) is an example and this is the skeleton of all our spec files:
 ```javascript
 
@@ -119,7 +117,7 @@ Things to consider:
 - You can find more info about how to write unit tests with jasmine in [its documentation page](http://jasmine.github.io/edge/introduction.html). 
 
 
-## How to run Tests
+# How to run Tests
 
 Before running the test cases you need to set `ERMREST_URL` and `AUTH_COOKIE`  environment variables.
 
