@@ -3,10 +3,10 @@ All files that are related to automated testing can be found under [`test`](http
 ```
 test
 |-- configuration
-|   |-- *.spec.conf           # schema and data fiels
+|   |-- *.spec.conf           # schema and data fields
 |   |   |-- data               
-|   |   |   `-- table_name
-|   |   |       `-- data.json   
+|   |   |   `-- schema_name
+|   |   |       `-- table_name.json   
 |   |   `-- product.json
 |   `-- *.conf.json            # Test configurations
 |-- specs                      
