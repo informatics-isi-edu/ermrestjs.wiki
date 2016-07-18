@@ -1,11 +1,13 @@
 # Problem
 We want to create classes that are Array in nature, but have other methods and functionalities. In other words, we want to be able to add methods to Array class.
 
+> We should choose between [Implementing Extend Function](#12-implementing-extend-function) and [Delegation](#2-delegation). Other options are not plausible.
+
 # Solutions
 
 ## 1. Subclass Array
 
-### 1.1. Extends
+### 1.1. ~~Extends~~
 Using [extends](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends) we can easily implement subclasses
 
 <span style="color:darkred">Cons:</span> 
@@ -36,7 +38,7 @@ console.log(arr.extraFunction());
   - Extra helper functions should be added to the implementation.
 <br/>
 
-### 1.3. Extend Alternatives
+### 1.3. ~~Extend Alternatives~~
 - [This](http://perfectionkills.com/how-ecmascript-5-still-does-not-allow-to-subclass-an-array) article is pretty useful. In [here](https://github.com/jokeyrhyme/js-sub-array-tests/tree/master/lib) you can find the implementation of them.
 
 
