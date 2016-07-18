@@ -1,7 +1,8 @@
 # Problem
 We want to create classes that are Array in nature, but have other methods and functionalities. In other words, we want to be able to add methods to Array class.
 
-> We should choose between [Implementing Extend Function](#12-implementing-extend-function) and [Delegation](#2-delegation). Other options are not plausible.
+# Chosen Solution
+We decided to go with the [easiest solution(Add Functions Directly)](#4-add-functions-directly) for now. If it wasn't sufficient enough, other options would be [Delegation](#2-delegation) and [Implementing Extend Function](#12-implementing-extend-function).
 
 # Solutions
 
@@ -88,7 +89,7 @@ console.log(arr.foo());
 - [Affects all Array objects.](http://stackoverflow.com/a/948379/1662057)
 <br/>
 
-## ~~4. Add Functions Directly~~
+## 4. Add Functions Directly
 ```javascript
 var arr = [1,2,3];
 arr.foo = function(){return "so easy";}
