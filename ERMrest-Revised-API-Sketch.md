@@ -52,10 +52,11 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
   - _is this property name good enough?_
   - this property uses the introspected model to immediately validate that the uri identifies a single unique row in the catalog
   - however, this does not guarantee that the element exists, only that the reference is to a unique (single) element
-3. `Reference.contextualize(mode) -> Reference instance`
-  - this method will return a reference that has been _contextualized_ for a particular _mode_ where mode may be _record display_, _record edit_, _record set display_, _faceting_, etc. (These are just to illustrate the point, the real mode names should not be the names of our chaise apps)
+3. `Reference.contextualize.<context> -> Reference instance`
+  - this object will have properties (where `<context>` is a key such as `entry`, `facet`, etc) that return a reference that has been _contextualized_ for a particular _mode_ where mode may be _record display_, _record edit_, _record set display_, _faceting_, etc.
   - when a reference is contextualized all of its introspected elements (like table display names, foreign key names, column orders, column visibility, etc.) will appear in a way appropriate to the usage context
   - the implementation may only wrap the original reference (that is, we don't need to make a deep copy of it, it just needs to act as a facade over the underlying reference)
+  - contextualization may be _lazy_, that is the `Reference` returned could be thought of as a thin veneer over the uncontextualized instance and return contextualized properties on demand as needed by the client.
   - `Reference.model`: the model definition that the reference relates to
     - in the case of the reference for a single entity (as in the case of the Record app use case), the `model` property will be the introspected `Table` definition, and will have methods similar to the current api:
     - `.name`, `.displayname`,...
@@ -87,7 +88,7 @@ _Note: this is my first transcription of my notes. I plan to clean it up more._
 5. `Row.canUpdate` and `Row.canDelete`: a getter to test the write and delete permissions for this row
   - _Should the `Reference` also have `canXYZ` methods on it?_
     - Seems like `canRead` and `canCreate` tests belong on the reference
-6. `Reference.relatedReferences -> Reference[]`
+6. `Reference.related -> Reference[]`
   - this getter will return an array of `Reference` instances to related entity sets
   - for simplicity, the implementation can do this based on "inbound" foreign key references discovered in introspection
   - everything else the client needs for displaying related entities, simply falls out of the same Reference interfaces described above
