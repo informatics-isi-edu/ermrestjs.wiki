@@ -1,5 +1,5 @@
 # Terminology
-- Test Spec: Another name for [Test Suite](https://en.wikipedia.org/wiki/Test_suite). In jasmine terminology, test spec is a `describe` that can contains hierarchy of `describe` and multiple `it`.
+- Test Spec: Another name for [Test Suite](https://en.wikipedia.org/wiki/Test_suite). In jasmine terminology, test spec is a `describe` that can contains hierarchy of `describe` and `it`s.
 - [Test Case](https://en.wikipedia.org/wiki/Test_case): The small unit tests. In definition each test spec contains several test cases. In jasmine terminology, test case can be several`it`, or a `describe` that contains several `it`.
 - Schema: The exact schema that we have in ermrest. It contains the definition of all tables. For example this [file](https://dev.isrd.isi.edu/ermrest/catalog/1/schema/public) defines a schema.
 
