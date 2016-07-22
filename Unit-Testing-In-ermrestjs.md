@@ -4,7 +4,7 @@
 - Schema: The exact schema that we have in ermrest. It contains the definition of all tables. For example this [file](https://dev.isrd.isi.edu/ermrest/catalog/1/schema/public) defines a schema.
 
 # File Structure
-All files that are related to automated testing can be found under [`test`](https://github.com/informatics-isi-edu/ermrestjs/tree/master/test) folder.
+All files that are related to automated testing can be found under [`test`](https://github.com/informatics-isi-edu/ermrestjs/tree/master/test) folder. UPPER CASE are actual developer-defined names while lower cases are literal values and should not be changed. You can have multiple of these UPPER CASE files and folders.
 
 **Please exactly follow this file structure.**
 ```
