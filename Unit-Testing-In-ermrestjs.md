@@ -1,5 +1,5 @@
 # Terminology
-- Test Spec: Another name for [Test Suite](https://en.wikipedia.org/wiki/Test_suite). In jasmine terminology, test spec is a `describe` that can contains hierarchy of `describe` and `it`s.
+- Test Spec: Another name for [Test Suite](https://en.wikipedia.org/wiki/Test_suite). In jasmine terminology, test spec is a `describe` that can contains hierarchy of `describe` and multiple `it`.
 - [Test Case](https://en.wikipedia.org/wiki/Test_case): The small unit tests. In definition each test spec contains several test cases. In jasmine terminology, test case can be several`it`, or a `describe` that contains several `it`.
 - Schema: The exact schema that we have in ermrest. It contains the definition of all tables. For example this [file](https://dev.isrd.isi.edu/ermrest/catalog/1/schema/public) defines a schema.
 
@@ -62,7 +62,58 @@ Things to consider while creating schema:
 
 
 ## 2. Test Spec
-Now that you have your sample data, you can go ahead and create your unit tests. Create a `spec.js` file in the spec folder that you created. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/spec.js) example.
+Now that you have your sample data, you can go ahead and create your unit tests. Create a `spec.js` file in the spec folder that you created using the following template. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/spec.js) example. 
+```javascript
+var includes = require(__dirname + '/../utils/ermrest-init.js').init();
+
+var server = includes.server;
+var ermRest = includes.ermRest;
+var ermrestUtils = includes.ermrestUtils;
+
+describe('In This Spec,', function () {
+    var catalog_id, schemaName, schema, catalog;
+
+    // This function should be present in all spec files. It will add sample database and configurations.
+    beforeAll(function (done) {
+        ermrestUtils.importData({
+            setup: require('./TEST_SPEC.conf.json'),
+            url: includes.url ,
+            authCookie : includes.authCookie
+        }).then(function(data) {
+            catalog_id = data.catalogId;
+            schemaName = data.schema.name;
+            console.log("Data imported with catalogId " + data.catalogId);
+            done();
+        }, function(err) {
+            console.log("Unable to import data");
+            console.dir(err);
+            done.fail();
+        });
+    });
+
+    // TODO Test Cases
+
+
+    // This function should be present in all spec files. It will remove the newly created catalog
+    afterAll(function(done) {
+        ermrestUtils.tear({
+            setup: require('./TEST_SPEC.conf.json'),
+            catalogId: catalog_id,
+            url:  includes.url ,
+            authCookie : includes.authCookie
+        }).then(function(data) {
+            done();
+        }, function(err) {
+            console.log("Unable to import data");
+            console.dir(err);
+            done.fail();
+        });
+    })
+});
+```
+
+**Don't forget to add your spec to `spec_files` in [`support/jasmin.json`](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/support/jasmine.json).**
+
 Notes:
 - Seperate specific test cases into different `it` functions.
 - Avoid using too generic or too specific descriptions for test cases.
