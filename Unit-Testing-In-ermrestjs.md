@@ -157,6 +157,6 @@ This command internally invokes the `node test/jasmine-runner.js` script.
 
 ## Sample Enviroment Variables
 ```sh
-export ERMREST_URL="https://dev.isrd.isi.edu/ermrest"
-export AUTH_COOKIE="webauthn=PutYourCookieHere;"; # You have to put webauthn= at the beginging and ; at the end.
+export ERMREST_URL="https://dev.isrd.isi.edu/ermrest" # No trailing `/`
+export AUTH_COOKIE="webauthn=PutYourCookieHere;"; # You have to put `webauthn=` at the beginging and `;` at the end.
 ```
