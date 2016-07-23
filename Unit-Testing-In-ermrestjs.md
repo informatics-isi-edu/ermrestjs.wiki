@@ -4,7 +4,7 @@
 - Schema: The exact schema that we have in ermrest. It contains the definition of all tables. For example this [file](https://dev.isrd.isi.edu/ermrest/catalog/1/schema/public) defines a schema.
 
 # File Structure
-All files that are related to automated testing can be found under [`test`](https://github.com/informatics-isi-edu/ermrestjs/tree/master/test) folder. UPPER CASE are actual developer-defined names while lower cases are literal values and should not be changed. You can have multiple of these UPPER CASE files and folders.
+All files that are related to automated testing can be found under [`test`](https://github.com/informatics-isi-edu/ermrestjs/tree/testframework_changes/test) folder. UPPER CASE are actual developer-defined names while lower cases are literal values and should not be changed. You can have multiple of these UPPER CASE files and folders.
 
 **Please exactly follow this file structure.**
 ```
@@ -34,7 +34,7 @@ To write a new test case, use following instructions.
 
 ## 1. Configuration
 
-You need to create a schema and data that will be used in your test cases. Use [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/product.conf.json) sample to setup your schema and data. Use the [File Structure](#file-structure) to create the apropriate conf folder. [Here](https://github.com/informatics-isi-edu/ermrestjs/tree/master/test/specs/sample/conf/product) is a sample conf folder and here is list of available options in `SCHEMA_NAME.conf.js`:
+You need to create a schema and data that will be used in your test cases. Use [this](https://github.com/informatics-isi-edu/ermrestjs/blob/testframework_changes/test/specs/sample/product.conf.json) sample to setup your schema and data. Use the [File Structure](#file-structure) to create the apropriate conf folder. [Here](https://github.com/informatics-isi-edu/ermrestjs/tree/testframework_changes/test/specs/sample/conf/product) is a sample conf folder and here is list of available options in `SCHEMA_NAME.conf.js`:
 ```javascript
 {
   "catalog": {
@@ -65,7 +65,7 @@ Things to consider while creating schema:
 
 
 ## 2. Test Spec
-Now that you have your sample data, you can go ahead and create your unit tests. Create a `spec.js` file in the spec folder that you created using the following template. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/spec.js) example. 
+Now that you have your sample data, you can go ahead and create your unit tests. Create a `spec.js` file in the spec folder that you created using the following template. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/testframework_changes/test/specs/sample/spec.js) example. 
 ```javascript
 require('./../../utils/starter.spec.js').runTests({
     description: 'In SPEC_NAME spec, ',
@@ -79,7 +79,7 @@ require('./../../utils/starter.spec.js').runTests({
 });
 
 ```
-Once you're done creating `spec.js` file, you can start adding your test files to the **tests** folder. These files will contain the actual `it's` and `describe's`. For reference you can take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/tests/01.sample.js)
+Once you're done creating `spec.js` file, you can start adding your test files to the **tests** folder. These files will contain the actual `it's` and `describe's`. For reference you can take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/testframework_changes/test/specs/sample/tests/01.sample.js)
 
 ```javascript
 exports.execute = function (options) {
