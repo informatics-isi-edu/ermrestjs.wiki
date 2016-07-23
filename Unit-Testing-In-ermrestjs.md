@@ -16,8 +16,11 @@ test/
 |   |   |   |   |-- data                # Data
 |   |   |   |   |   `-- TABLE_NAME.json 
 |   |   |   |   `-- schema.json         # Schema Definition
-|   |   |-- SCHEMA_NAME.conf.json       # schema configuration files
-|   |   `-- spec.js                     # include TEST_CASE.js files here                 
+|   |   |   `-- SCHEMA_NAME.conf.json   # schema configuration files
+|   |   |-- tests                       # All the possible test cases for a spec should be in this folder
+|   |   |   |-- 01.TEST_NAME1.js 
+|   |   |   `-- 02.TEST_NAME2.js
+|   |   `-- spec.js                     # include configuration and tests to be run here                 
 |-- support
 |   `-- jasmine.json                    # change spec_files to include your spec
 |-- utils
@@ -64,52 +67,73 @@ Things to consider while creating schema:
 ## 2. Test Spec
 Now that you have your sample data, you can go ahead and create your unit tests. Create a `spec.js` file in the spec folder that you created using the following template. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/spec.js) example. 
 ```javascript
-var includes = require(__dirname + '/../utils/ermrest-init.js').init();
+require('./../../utils/starter.spec.js').runTests({
+    description: 'In SPEC_NAME spec, ',
+    testCases: [
+        "/SPEC_NAME/tests/01.TEST_NAME1.js",
+        "/SPEC_NAME/tests/02.TEST_NAME2.js"
+    ],
+    schemaConfigurations: [
+        "/SPEC_NAME/conf/SCHEMA_NAME.conf.json"
+    ]
+});
 
-var server = includes.server;
-var ermRest = includes.ermRest;
-var ermrestUtils = includes.ermrestUtils;
+```
+Once you're done creating `spec.js` file, you can start adding your test files to the **tests** folder. These files will contain the actual `it's` and `describe's`. For reference you can take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/tests/01.sample.js)
 
-describe('In This Spec,', function () {
-    var catalog_id, schemaName, schema, catalog;
+```javascript
+exports.execute = function (options) {
 
-    // This function should be present in all spec files. It will add sample database and configurations.
-    beforeAll(function (done) {
-        ermrestUtils.importData({
-            setup: require('./TEST_SPEC.conf.json'),
-            url: includes.url ,
-            authCookie : includes.authCookie
-        }).then(function(data) {
-            catalog_id = data.catalogId;
-            schemaName = data.schema.name;
-            console.log("Data imported with catalogId " + data.catalogId);
-            done();
-        }, function(err) {
-            console.log("Unable to import data");
-            console.dir(err);
-            done.fail();
+    describe('For determining server, ', function () {
+        var server, ermRest, catalogId, schemaName = "product";
+
+        beforeAll(function () {
+            server = options.server;
+            catalogId = options.catalogId
+        });
+
+        // Test Cases:
+        it('should introspect catalog', function(done) {
+            expect(server.catalogs).toBeDefined();
+            expect(server.catalogs.get).toBeDefined();
+            server.catalogs.get(catalogId).then(function(response) {
+                catalog = response;
+                expect(catalog).toBeDefined();
+                expect(catalog.schemas).toBeDefined();
+                expect(catalog.schemas.get).toBeDefined();
+                schema = catalog.schemas.get(schemaName);
+                done();
+            }, function(err) {
+                console.dir(err);
+                done.fail();
+            });
+        });
+
+        it('Should have schema name', function () {
+            expect(schema).toBeDefined();
+            expect(schema.name).toBe(schemaName);
+        });
+
+        it('should have catalog id', function () {
+            expect(catalog.id).toBe(catalogId);
         });
     });
+};
+```
 
-    // TODO Test Cases
+Once your suite creates the catalog, you will find its **id** in `process.env.DEFAULT_CATALOG`. This can be accessed across any file and you should avoid changing it.
 
-
-    // This function should be present in all spec files. It will remove the newly created catalog
-    afterAll(function(done) {
-        ermrestUtils.tear({
-            setup: require('./TEST_SPEC.conf.json'),
-            catalogId: catalog_id,
-            url:  includes.url ,
-            authCookie : includes.authCookie
-        }).then(function(data) {
-            done();
-        }, function(err) {
-            console.log("Unable to import data");
-            console.dir(err);
-            done.fail();
-        });
-    })
-});
+`options` is another object, in which you will find all useful variables and objects sent by the `spec.js`. But it will be only populated once your tests start running, i.e. the values will be accessible in `it's`, `beforeAll` and `afterAll` blocks only.
+```javascript
+options = {
+   server:      // ERMrest server,
+   importUtils: // ermrest-import reference,
+   description: // description of this spec,
+   schemaConfs: // all filepaths of schema configurations used in this spec,
+   ermRest:     // reference to ERMrest object,
+   url:         // ermRest url,
+   authCookie:  // authn includes.authCookie
+}
 ```
 
 **Don't forget to add your spec to `spec_files` in [`support/jasmin.json`](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/support/jasmine.json).**
