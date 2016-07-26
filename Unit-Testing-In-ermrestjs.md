@@ -192,12 +192,16 @@ export AUTH_COOKIE="webauthn=PutYourCookieHere;"; # You have to put `webauthn=` 
 
 # Debugging
 
+You can debug your specs using logging or the node debugger.
+
+## Node Debugger
+
 To debug your test cases using Chrome developer tools, you need to run following command
 ```sh
 $ node-debug test/jasmine-runner.js
 ```
 
-## Test single spec file
+## Test Single Spec File
 
 Whenever you run the `node jasmine-runner.js` , it picks up all the specs defines in **support/jasmine.json** and runs them. To avoid running all specs while development, you can run 
 ```sh
