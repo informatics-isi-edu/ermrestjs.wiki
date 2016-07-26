@@ -168,6 +168,11 @@ To execute test case run the following command
 ```sh
 $ make test
 ```
+or
+
+```sh
+$ node test/jasmine-runner.js
+```
 
 This command internally invokes the `node test/jasmine-runner.js` script.
 
@@ -184,3 +189,19 @@ This command internally invokes the `node test/jasmine-runner.js` script.
 export ERMREST_URL="https://dev.isrd.isi.edu/ermrest" # No trailing `/`
 export AUTH_COOKIE="webauthn=PutYourCookieHere;"; # You have to put `webauthn=` at the beginging and `;` at the end.
 ```
+
+# Debugging
+
+To debug your test cases using Chrome developer tools, you need to run following command
+```sh
+$ node-debug test/jasmine-runner.js
+```
+
+## Test single spec file
+
+Whenever you run the `node jasmine-runner.js` , it picks up all the specs defines in **support/jasmine.json** and runs them. To avoid running all specs while development, you can run 
+```sh
+node support/single-test-runner.js
+```
+
+The `single-test-runner.js` picks and runs the **support/single.spec.js** file. This file is similar to any spec file, which contains the `testCases` to be run and the `schemaConfigurations` to be used. Change these parameters to execute specific test cases.
