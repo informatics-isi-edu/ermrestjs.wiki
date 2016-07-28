@@ -34,7 +34,7 @@ To write a new test case, use following instructions.
 
 ## 1. Configuration
 
-You need to create a schema and data that will be used in your test cases. Use [this](https://github.com/informatics-isi-edu/ermrestjs/blob/testframework_changes/test/specs/sample/product.conf.json) sample to setup your schema and data. Use the [File Structure](#file-structure) to create the apropriate conf folder. [Here](https://github.com/informatics-isi-edu/ermrestjs/tree/testframework_changes/test/specs/sample/conf/product) is a sample conf folder and here is list of available options in `SCHEMA_NAME.conf.js`:
+You need to create a schema and data that will be used in your test cases. Use [this](https://github.com/informatics-isi-edu/ermrestjs/blob/testframework_changes/test/specs/sample/product.conf.json) sample to setup your schema and data. Use the [File Structure](#file-structure) to create the appropriate conf folder. [Here](https://github.com/informatics-isi-edu/ermrestjs/tree/testframework_changes/test/specs/sample/conf/product) is a sample conf folder and here is list of available options in `SCHEMA_NAME.conf.js`:
 ```javascript
 {
   "catalog": {
@@ -139,7 +139,7 @@ options = {
 **Don't forget to add your spec to `spec_files` in [`support/jasmin.json`](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/support/jasmine.json).**
 
 Notes:
-- Seperate specific test cases into different `it` functions.
+- Separate specific test cases into different `it` functions.
 - Avoid using too generic or too specific descriptions for test cases.
 
   ```javascript
@@ -150,7 +150,15 @@ Notes:
 - If your test case is not asynchronous, 
   - You don't need to specify `done` as the parameter of your callback in `it`. Leave it blank like [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/spec.js#L74,L77) function.
 - If your test case is asynchronous,
-  -  You have to put `done` as a paramater.  Don't forget to call the `done()` function at the end of your test csae. You can also call `done.fail()` to avoid other testcases from running. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/spec.js#L58,L72) example.
+  -  You have to put `done` as a parameter.  Don't forget to call the `done()` function at the end of your test csae. You can also call `done.fail()` to avoid other test cases from running. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/spec.js#L58,L72) example.
+- You can use `toHaveSameItems` matcher to compare arrays.
+  ```javascript
+  expect([1,2,3]).toHaveSameItems([1,3,2], true);   // match arrays without ordering
+expect([1,2,3]).toHaveSameItems([1,2,3]);            // match arrays with ordering
+
+// Match array of objects without ordering
+expect([schema, catalog, 213]).toHaveSameItems([schema, 213, catalog], true);
+  ```
 - You can find more info about how to write unit tests with jasmine in [its documentation page](http://jasmine.github.io/edge/introduction.html). 
 
 
