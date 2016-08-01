@@ -159,6 +159,12 @@ expect([1,2,3]).toHaveSameItems([1,2,3]);            // match arrays with orderi
 // Match array of objects without ordering
 expect([schema, catalog, 213]).toHaveSameItems([schema, 213, catalog], true);
   ```
+- You can use `toBeAnyOf` matcher to test whether the value is any of the expected values.
+
+  ```javascript
+  expect(1).toBeAnyOf([2,1]); // the expected value must be an array
+  expect(["Value"]).toBeyAnyOf([["Value"], ["Not the Value"]]);
+  ```
 - You can find more info about how to write unit tests with jasmine in [its documentation page](http://jasmine.github.io/edge/introduction.html). 
 
 
