@@ -165,6 +165,7 @@ expect([schema, catalog, 213]).toHaveSameItems([schema, 213, catalog], true);
   expect(1).toBeAnyOf([2,1]); // the expected value must be an array
   expect(["Value"]).toBeyAnyOf([["Value"], ["Not the Value"]]);
   ```
+- If you think that the existing matchers are not enough. You can add your new matcher in [`jasmine-matcher.js`](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/utils/jasmine-matchers.js).
 - You can find more info about how to write unit tests with jasmine in [its documentation page](http://jasmine.github.io/edge/introduction.html). 
 
 
