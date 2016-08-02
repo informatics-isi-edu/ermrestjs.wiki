@@ -63,6 +63,8 @@ Things to consider while creating schema:
   - If they can share the same schema, you can modify its schema to cover your case too and add your test case to the corresponding test spec (Instead of creating a new configuration and test spec).
   - Although it's preferable to not modify other schemas and create your very own schema that covers some specific test cases.
 
+**NOTE** : If your test spec is data-independent, i.e. it doesn't depends on any data to be imported, you can simply ignore above configuration rules and don't create the `conf` folder.
+
 
 ## 2. Test Spec
 Now that you have your sample data, you can go ahead and create your unit tests. Create a `spec.js` file in the spec folder that you created using the following template. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/testframework_changes/test/specs/sample/spec.js) example. 
@@ -74,7 +76,7 @@ require('./../../utils/starter.spec.js').runTests({
         "/SPEC_NAME/tests/02.TEST_NAME2.js"
     ],
     schemaConfigurations: [
-        "/SPEC_NAME/conf/SCHEMA_NAME.conf.json"
+        "/SPEC_NAME/conf/SCHEMA_NAME.conf.json" // Pass this as an empty array if you don't have any conf
     ]
 });
 
