@@ -1,3 +1,16 @@
+# Setup
+
+- The test framework uses [Jasmine](http://jasmine.github.io/2.4/introduction.html) to write and run the test-cases.
+- It also depends on [ermrest-data-utils](https://www.npmjs.com/package/ermrest-data-utils) package to import and delete data for test-cases.
+- To start, first you need to install all npm dependencies. Run following command
+```sh
+# Install npm dependencies
+$ npm install
+
+# Update npm dependencies
+$ npm update
+```
+
 # Terminology
 - Test Spec: Another name for [Test Suite](https://en.wikipedia.org/wiki/Test_suite). In jasmine terminology, test spec is a `describe` that can contains hierarchy of `describe` and multiple `it`.
 - [Test Case](https://en.wikipedia.org/wiki/Test_case): The small unit tests. In definition each test spec contains several test cases. In jasmine terminology, test case can be several`it`, or a `describe` that contains several `it`.
