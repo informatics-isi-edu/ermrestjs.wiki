@@ -231,7 +231,7 @@ $ node-debug test/jasmine-runner.js
 
 ## Test Single Spec File
 
-Whenever you run the `node jasmine-runner.js` , it picks up all the specs defines in **support/jasmine.json** and runs them. To avoid running all specs while development, you can run 
+Whenever you run the `node jasmine-runner.js` , it picks up all the specs defined in **support/jasmine.json** and runs them. To avoid running all specs while development, you can run 
 ```sh
 node test/single-test-runner.js
 ```
