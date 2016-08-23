@@ -1,4 +1,9 @@
-For information on the **tag:isrd.isi.edu,2016:table-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-table-display)
+For information on the annotation **tag:isrd.isi.edu,2016:table-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-table-display)
+
+The annotation accepts 2 parameters: 
+
+   1. pre_format
+   2. markdown_pattern
 
 The `markdown_pattern` parameter of the annotation accepts a markdown string which can contain templated columns for replacing them with their formatted values. It uses [Mustache](https://github.com/janl/mustache.js) for templating and returns a markdown string.
 
