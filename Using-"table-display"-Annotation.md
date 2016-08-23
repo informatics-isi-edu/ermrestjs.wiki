@@ -41,7 +41,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 3. To render Image
 
-```
+```sh
 # Without any size attributes
 ![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg)
 # OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image"></p>
@@ -65,7 +65,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 # OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300" class="iframe" ></iframe></p>
 ```
 If you provide an invalid link then instead of an iframe you will just get the internal markdown rendered
-```
+```sh
 :::iframe #Invalid [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
 # OUTPUT: <p>#Invalid <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 ```
