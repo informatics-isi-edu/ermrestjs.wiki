@@ -11,13 +11,44 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates). To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces `{{COLUMN_NAME}}`. 
 
-**NOTE:** By default Mustache escapes special characters. To disable escaping a particular column value, enclose it in 3 opening and closing curly braces `{{{COLUMN_NAME}}}`. 
+**NOTE:** By default Mustache escapes special characters. To disable escaping a particular column value, enclose it in 3 opening and closing curly braces 
+
+```
+{{{COLUMN_NAME}}}
+``` 
 
 To specifically encode values; for example query strings of a url, you can use the **encode** block section in this way.
 ```javascript
 {{#encode}}{{COLUMN_NAME}}{{/encode}}
 ``` 
 Whatever that is present in the opening and closing of the encode block will be URL encoded.
+
+**Sample Templates**
+
+### Normal replacement
+
+```sh
+# name = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC";
+
+This is some value in COLUMN **{{name}}**
+
+# MUSTACHE OUTPUT: Mustache formatted String - 'This is some value in COLUMN **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC**'
+
+# MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
+```
+
+### Replacement with URL encoding
+
+```sh
+# name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
+# title="Biomass ProdBatch Virus"
+
+[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}})
+
+# MUSTACHE OUTPUT:[Biomass ProdBatch Virus](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
+
+# MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">Biomass ProdBatch Virus</a></p>
+```
 
 ## Markdown Formatting
 
