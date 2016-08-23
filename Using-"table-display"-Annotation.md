@@ -99,12 +99,14 @@ Once templating is done, the returned string is passed to the markdown renderer.
 #OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
+
 ```sh
 # With attributes target, id and class .link
 [ChaiseLink](https://dev.isrd.isi.edu/chaise/search){target=_blank .link #chaiseLink}
 # OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank" class="link" id="chaiseLink">ChaiseLink</a></p>
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank" class="link" id="chaiseLink">ChaiseLink</a></p>
+
 ### 2. To render a download link
 
 ```sh
