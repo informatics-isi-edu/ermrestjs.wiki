@@ -66,7 +66,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 ```
 If you provide an invalid link then instead of an iframe you will just get the internal markdown rendered
 ```sh
-:::iframe *Invalid [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
+:::iframe ##Invalid [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
 # OUTPUT: <p>#Invalid <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 ```
 
