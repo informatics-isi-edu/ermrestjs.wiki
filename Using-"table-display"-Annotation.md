@@ -23,9 +23,7 @@ To specifically encode values; for example query strings of a url, you can use t
 ``` 
 Whatever that is present in the opening and closing of the encode block will be URL encoded.
 
-**Sample Templates**
-
-### Normal replacement
+### Normal replacement - "{{name}}"
 
 ```sh
 # name = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC";
@@ -37,7 +35,7 @@ This is some value in COLUMN **{{name}}**
 # MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 ```
 
-### Replacement with URL encoding
+### Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
 
 ```sh
 # name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
@@ -45,9 +43,44 @@ This is some value in COLUMN **{{name}}**
 
 [{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}})
 
-# MUSTACHE OUTPUT:[Biomass ProdBatch Virus](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
+# MUSTACHE OUTPUT: [Biomass ProdBatch Virus](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
 
 # MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">Biomass ProdBatch Virus</a></p>
+```
+
+### Replacement with escaping disabled - "{{{name}}}"
+
+```sh
+# name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20"
+
+This is some value in COLUMN **{{{name}}}**
+
+# MUSTACHE OUTPUT: This is some value in COLUMN **BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20**
+
+# MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20</strong></p>
+```
+
+### Replacement with null check and url encoding - "{{#name}}...{{/name}}"
+
+With null value for name
+```sh
+# title = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
+
+{{#name}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/name}}
+ 
+# MUSTACHE OUTPUT: 
+# MARKDOWN OUTPUT: 
+```
+
+With non=null value for name and null value for title
+```sh
+# name = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
+
+{{#name}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/name}}
+ 
+# MUSTACHE OUTPUT: [](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
+
+# MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC"></a></p>
 ```
 
 ## Markdown Formatting
