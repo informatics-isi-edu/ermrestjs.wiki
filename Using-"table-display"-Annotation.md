@@ -34,6 +34,7 @@ This is some value in COLUMN **{{name}}**
 
 # MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 ```
+> <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 
 ### Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
 
@@ -47,6 +48,7 @@ This is some value in COLUMN **{{name}}**
 
 # MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">Biomass ProdBatch Virus</a></p>
 ```
+> <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">Biomass ProdBatch Virus</a></p>
 
 ### Replacement with escaping disabled - "{{{name}}}"
 
@@ -59,6 +61,7 @@ This is some value in COLUMN **{{{name}}}**
 
 # MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20</strong></p>
 ```
+> <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20</strong></p>
 
 ### Replacement with null check and url encoding - "{{#name}}...{{/name}}"
 
@@ -72,7 +75,7 @@ With null value for name
 # MARKDOWN OUTPUT: ""
 ```
 
-With non=null value for name and null value for title
+With non-null value for name and null value for title
 ```sh
 # name = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
 
@@ -82,6 +85,7 @@ With non=null value for name and null value for title
 
 # MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC"></a></p>
 ```
+> <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC"></a></p>
 
 ## Markdown Formatting
 
@@ -93,12 +97,14 @@ Once templating is done, the returned string is passed to the markdown renderer.
 # Without attributes
 [ChaiseLink](https://dev.isrd.isi.edu/chaise/search)
 #OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
-
+```
+> <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
+```sh
 # With attributes target, id and class .link
 [ChaiseLink](https://dev.isrd.isi.edu/chaise/search){target=_blank .link #chaiseLink}
 # OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank" class="link" id="chaiseLink">ChaiseLink</a></p>
 ```
-
+> <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank" class="link" id="chaiseLink">ChaiseLink</a></p>
 ### 2. To render a download link
 
 ```sh
@@ -106,6 +112,8 @@ Once templating is done, the returned string is passed to the markdown renderer.
 [Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary target=_blank}
 # OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary" target="_blank">Jquery Download</a></p>
 ```
+> <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary" target="_blank">Jquery Download</a></p>
+
 **NOTE:** please stick to the above format only to generate a download link.
 
 ### 3. To render Image
@@ -114,12 +122,17 @@ Once templating is done, the returned string is passed to the markdown renderer.
 # Without any size attributes
 ![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg)
 # OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image"></p>
-
-# Image with size attributes: width and height
-![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=800 height=300}
-#OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
-
 ```
+> <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image"></p>
+
+
+```sh
+# Image with size attributes: width=800 and height=300
+![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=800 height=300}
+# OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
+```
+
+> <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
 
 ### 4. To render an iframe 
 
@@ -127,9 +140,10 @@ Once templating is done, the returned string is passed to the markdown renderer.
 # Without any attributes (eg: height, width, name, class, id etc)
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
 # OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" ></iframe></p>
+```
 
-
-# With attributes width, height and a class .iframe
+```sh
+# With attributes width=800, height=300 and a class .iframe
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width=800 height=300 .iframe} \n:::
 # OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300" class="iframe" ></iframe></p>
 ```
@@ -138,4 +152,5 @@ If you provide an invalid link then instead of an iframe you will just get the i
 :::iframe *Invalid [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
 # OUTPUT: <p><em>Invalid</em> <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 ```
+> <p><em>Invalid</em> <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 
