@@ -1,4 +1,4 @@
-For information on the annotation **tag:isrd.isi.edu,2016:table-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-table-display)
+For information on the annotation **tag:isrd.isi.edu,2016:column-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display)
 
 The annotation accepts 2 parameters: 
 
