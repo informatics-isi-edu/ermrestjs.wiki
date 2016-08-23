@@ -68,8 +68,8 @@ With null value for name
 
 {{#name}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/name}}
  
-# MUSTACHE OUTPUT: 
-# MARKDOWN OUTPUT: 
+# MUSTACHE OUTPUT: ""
+# MARKDOWN OUTPUT: ""
 ```
 
 With non=null value for name and null value for title
