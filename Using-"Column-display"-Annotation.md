@@ -1,5 +1,6 @@
 For information on the annotation **tag:isrd.isi.edu,2016:column-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display)
 
+
 The annotation accepts 2 parameters: 
 
    1. pre_format
@@ -23,10 +24,19 @@ To specifically encode values; for example query strings of a url, you can use t
 ``` 
 Whatever that is present in the opening and closing of the encode block will be URL encoded.
 
+**NOTE**: we will be using following object for values
+
+```javascript
+{
+  date: "08/25/2016",
+  url: "https://dev.isrd.isi.edu/chaise/recordset/#1/legacy:dataset/title=",
+  name: "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
+}
+``` 
+
 ### Normal replacement - "{{name}}"
 
 ```sh
-# name = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC";
 
 This is some value in COLUMN **{{name}}**
 
@@ -39,53 +49,52 @@ This is some value in COLUMN **{{name}}**
 ### Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
 
 ```sh
-# name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
-# title="Biomass ProdBatch Virus"
 
-[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}})
+[{{name}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}})
 
-# MUSTACHE OUTPUT: [Biomass ProdBatch Virus](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
+# MUSTACHE OUTPUT: [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
 
-# MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">Biomass ProdBatch Virus</a></p>
+# MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 ```
-> <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">Biomass ProdBatch Virus</a></p>
+> <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
-### Replacement with escaping disabled - "{{{name}}}"
+### Replacement with escaping disabled - "{{{date}}}"
 
 ```sh
 # name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20"
 
-This is some value in COLUMN **{{{name}}}**
+Research **{{name}}** was conducted on {{{date}}}
 
-# MUSTACHE OUTPUT: This is some value in COLUMN **BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20**
+# MUSTACHE OUTPUT: Research **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC** was conducted on 08/25/2016
 
-# MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20</strong></p>
+# MARKDOWN OUTPUT: <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
 ```
-> <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20</strong></p>
+> <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
 
-### Replacement with null check and url encoding - "{{#name}}...{{/name}}"
+### Replacement with null check, disabled escaping and url encoding - "{{#name}}...{{/name}}"
 
-With null value for name
+With null value for title
+```sh
+#title = null;
+
+Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+ 
+# MUSTACHE OUTPUT: "Research on date 08/25/2016 : "
+# MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 :</p>\n"
+```
+> <p>Research on date 08/25/2016 :</p>\n
+
+With non-null value for title and null value for name
 ```sh
 # title = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
 
-{{#name}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/name}}
+Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
  
-# MUSTACHE OUTPUT: ""
-# MARKDOWN OUTPUT: ""
+# MUSTACHE OUTPUT: Research on date 08/25/2016 : [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=)
+
+# MARKDOWN OUTPUT: <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 ```
-
-With non-null value for name and null value for title
-```sh
-# name = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
-
-{{#name}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/name}}
- 
-# MUSTACHE OUTPUT: [](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
-
-# MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC"></a></p>
-```
-> <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC"></a></p>
+> <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
 ## Markdown Formatting
 
@@ -156,3 +165,5 @@ If you provide an invalid link then instead of an iframe you will just get the i
 ```
 > <p><em>Invalid</em> <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 
+
+You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsanghvi/57b4b5f94c7bbd13004b43f6). Just scroll down and change the `markdown_pattern` string and `obj` object according to your requirement.
