@@ -82,7 +82,7 @@ Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/cha
 # MUSTACHE OUTPUT: "Research on date 08/25/2016 : "
 # MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 :</p>\n"
 ```
-> <p>Research on date 08/25/2016 :</p>\n
+> <p>Research on date 08/25/2016 :</p>
 
 With non-null value for title and null value for name
 ```sh
