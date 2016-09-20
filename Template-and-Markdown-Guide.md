@@ -1,18 +1,23 @@
 For information on the annotation **tag:isrd.isi.edu,2016:column-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display)
 
 
-The annotation accepts 2 parameters: 
+The annotation is represented as follows: 
 
-   1. pre_format
-   2. markdown_pattern
-
+```javascript
+{
+   "CONTEXT_NAME" : {
+       "markdown_pattern": "[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{name}})"
+   }
+}
+```
 The `markdown_pattern` parameter of the annotation accepts a markdown string which can contain templated columns for replacing them with their formatted values. It uses [Mustache](https://github.com/janl/mustache.js) for templating and returns a markdown string.
+
 
 ## Mustache Templating
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates). To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces `{{COLUMN_NAME}}`. 
 
-**NOTE:** By default Mustache escapes special characters. To disable escaping a particular column value, enclose it in 3 opening and closing curly braces 
+**NOTE:** By default Mustache escapes special characters. To disable escaping a particular column value, enclose it in 3 opening and closing curly braces. By escaping I mean, special characters like `/\'"();,><}{[]` are replace with their encoded values.
 
 ```
 {{{COLUMN_NAME}}}
