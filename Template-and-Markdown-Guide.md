@@ -133,9 +133,9 @@ Once templating is done, the returned string is passed to the markdown renderer.
 # Download Link with attributes download and target="_blank" which will allow it to open in a new tab
 # with classes .btn and .btn-primary for CSS styling
 [Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary target=_blank}
-# OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class=".btn .btn-primary" target="_blank">Jquery Download</a></p>
+# OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary" target="_blank">Jquery Download</a></p>
 ```
-> <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class=".btn .btn-primary" target="_blank">Jquery Download</a></p>
+> <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary" target="_blank">Jquery Download</a></p>
 
 **NOTE:** please stick to the above format only to generate a download link.
 
