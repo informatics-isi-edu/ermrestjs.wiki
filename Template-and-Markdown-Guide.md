@@ -18,7 +18,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
    * [To render image](#3-to-render-image)
-   * [To render thumbnail](#3-to-render-image)
+   * [To render thumbnail](#3-to-render-thumbnail)
    * [To render an Iframe](#4-to-render-an-iframe)
    * [To render a dropdown download button](#to-render-a-dropdown-download-button)
    
@@ -158,7 +158,16 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 > <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
 
-### 4. To render an iframe 
+### 4. To render thumbnail
+
+```sh
+# [![alt text](thumbnail-URL)](destination-URL){target=_blank} "target=_blank is to open it in new tab"
+[![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400}](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){target=_blank}
+```
+
+> <p><a href="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
+
+### 5. To render an iframe 
 
 ```sh
 # Without any attributes (eg: height and width)
@@ -178,7 +187,7 @@ If you provide an invalid link then instead of an iframe you will just get the i
 ```
 > <p><em>Invalid</em> <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 
-### 5. To render a dropdown button
+### 6. To render a dropdown button
 
 ```sh
 # To render a dropdown download button
