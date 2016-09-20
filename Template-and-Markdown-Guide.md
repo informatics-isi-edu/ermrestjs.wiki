@@ -13,9 +13,9 @@ The annotation is represented as follows:
 The `markdown_pattern` parameter of the annotation accepts a markdown string which can contain templated columns for replacing them with their formatted values. It uses [Mustache](https://github.com/janl/mustache.js) for templating and returns a markdown string.
 
 
-1.[Mustache Templating](#mustache-templating)
-2.[Markdown Templating](#markdown-formatting)
-3.[Combining mustache and markdown](combining-mustache-and-markdown)
+1. [Mustache Templating](#mustache-templating)
+2. [Markdown Templating](#markdown-formatting)
+3. [Combining mustache and markdown](combining-mustache-and-markdown)
 ## Mustache Templating
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates). To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces `{{COLUMN_NAME}}`. 
