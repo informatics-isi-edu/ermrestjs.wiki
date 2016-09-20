@@ -16,7 +16,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 1. [Mustache Templating](#mustache-templating)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
-   * [To render a download link](#2-to-render-a-download-link)
+   * [To render a download button](#2-to-render-a-download-button)
    * [To render image](#3-to-render-image)
    * [To render thumbnail](#3-to-render-image)
    * [To render an Iframe](#4-to-render-an-iframe)
@@ -127,14 +127,15 @@ Once templating is done, the returned string is passed to the markdown renderer.
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">ChaiseLink</a></p>
 
-### 2. To render a download link
+### 2. To render a Download Button
 
 ```sh
 # Download Link with attributes download and target="_blank" which will allow it to open in a new tab
-[Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download target=_blank}
-# OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" target="_blank">Jquery Download</a></p>
+# with classes .btn and .btn-primary for CSS styling
+[Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary target=_blank}
+# OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class=".btn .btn-primary" target="_blank">Jquery Download</a></p>
 ```
-> <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" target="_blank">Jquery Download</a></p>
+> <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class=".btn .btn-primary" target="_blank">Jquery Download</a></p>
 
 **NOTE:** please stick to the above format only to generate a download link.
 
