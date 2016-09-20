@@ -18,9 +18,9 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
    * [To render image](#3-to-render-image)
-   * [To render thumbnail](#3-to-render-thumbnail)
-   * [To render an Iframe](#4-to-render-an-iframe)
-   * [To render a dropdown download button](#to-render-a-dropdown-download-button)
+   * [To render thumbnail with link to original image](#4-to-render-thumbnail-with-link-to-original-image)
+   * [To render an Iframe](#5-to-render-an-iframe)
+   * [To render a dropdown download button](#6-to-render-a-dropdown-download-button)
    
 ## Mustache Templating
 
@@ -158,7 +158,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 > <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
 
-### 4. To render thumbnail
+### 4. To render thumbnail with link to original image
 
 ```sh
 # [![alt text](thumbnail-URL)](destination-URL){target=_blank} "target=_blank is to open it in new tab"
