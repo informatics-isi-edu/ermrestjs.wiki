@@ -105,6 +105,8 @@ Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/cha
 ```
 > <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
+**NOTE**: If the value of any of the columns which are being used in the `markdown_pattern` are either null or empty, then the pattern will fall back on the `show_nulls` display annotation to return respective value.
+
 ## Markdown Formatting
 
 Once templating is done, the returned string is passed to the markdown renderer. The renderer uses the default markdown syntax with some more features.
