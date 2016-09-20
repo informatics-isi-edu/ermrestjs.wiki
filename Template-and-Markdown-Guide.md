@@ -20,6 +20,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render image](#3-to-render-image)
    * [To render thumbnail](#3-to-render-image)
    * [To render an Iframe](#4-to-render-an-iframe)
+   * [To render a dropdown download button](#to-render-a-dropdown-download-button)
    
 ## Mustache Templating
 
@@ -184,5 +185,7 @@ If you provide an invalid link then instead of an iframe you will just get the i
 ::: dropdown DROPDOWNCAPTION [CAPTION1](https://dev.isrd.isi.edu/chaise/search){.btn .btn-primary download}                     [CAPTION2](https://dev.isrd.isi.edu/chaise/search){.btn .btn-primary download}  \n:::
 # OUTPUT: <div class="btn-group markdown-dropdown"><button type="button"  class="btn btn-primary ">DROPDOWNCAPTION</button><button type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  class="btn btn-primary dropdown-toggle "><span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu"><li><a href="https://dev.isrd.isi.edu/chaise/search" download="" >CAPTION1</a></li><li><a href="https://dev.isrd.isi.edu/chaise/search" download="" >CAPTION2</a></li></ul></div>
 ```
+
+The button has an appearance similar to the [Bootstrap dropdown button](http://getbootstrap.com/components/#btn-dropdowns-split)
 
 You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsanghvi/57b4b5f94c7bbd13004b43f6). Just scroll down and change the `markdown_pattern` string and `obj` object according to your requirement.
