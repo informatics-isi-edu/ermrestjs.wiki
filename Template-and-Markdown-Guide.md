@@ -161,11 +161,13 @@ Once templating is done, the returned string is passed to the markdown renderer.
 ### 4. To render thumbnail with link to original image
 
 ```sh
-# [![alt text](thumbnail-URL)](destination-URL){target=_blank} "target=_blank is to open it in new tab"
+# [![alt text](thumbnail-URL)](destination-URL){target=_blank} 
+# With attributes width=500, height=400 and target=_blank is to open it in new tab
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400}](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){target=_blank}
+# OUTPUT: <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
 ```
 
-> <p><a href="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
+> <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
 
 ### 5. To render an iframe 
 
