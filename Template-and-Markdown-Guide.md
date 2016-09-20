@@ -115,20 +115,20 @@ Once templating is done, the returned string is passed to the markdown renderer.
 > <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
 
 ```sh
-# With attributes target, id and class .link
-[ChaiseLink](https://dev.isrd.isi.edu/chaise/search){target=_blank .link #chaiseLink}
-# OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank" class="link" id="chaiseLink">ChaiseLink</a></p>
+# With attribute target="_blank" which will allow it to open in a new tab
+[ChaiseLink](https://dev.isrd.isi.edu/chaise/search){target=_blank}
+# OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">ChaiseLink</a></p>
 ```
-> <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank" class="link" id="chaiseLink">ChaiseLink</a></p>
+> <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">ChaiseLink</a></p>
 
 ### 2. To render a download link
 
 ```sh
-# Download Link with classes .btn and .btn-primary
-[Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary target=_blank}
-# OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary" target="_blank">Jquery Download</a></p>
+# Download Link with attributes download and target="_blank" which will allow it to open in a new tab
+[Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download target=_blank}
+# OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" target="_blank">Jquery Download</a></p>
 ```
-> <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary" target="_blank">Jquery Download</a></p>
+> <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" target="_blank">Jquery Download</a></p>
 
 **NOTE:** please stick to the above format only to generate a download link.
 
@@ -153,15 +153,15 @@ Once templating is done, the returned string is passed to the markdown renderer.
 ### 4. To render an iframe 
 
 ```sh
-# Without any attributes (eg: height, width, name, class, id etc)
+# Without any attributes (eg: height and width)
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
 # OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" ></iframe></p>
 ```
 
 ```sh
-# With attributes width=800, height=300 and a class .iframe
-::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width=800 height=300 .iframe} \n:::
-# OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300" class="iframe" ></iframe></p>
+# With attributes width=800, height=300 
+::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width=800 height=300} \n:::
+# OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300"></iframe></p>
 ```
 If you provide an invalid link then instead of an iframe you will just get the internal markdown rendered
 ```sh
