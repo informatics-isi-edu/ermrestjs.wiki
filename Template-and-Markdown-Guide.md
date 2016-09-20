@@ -15,7 +15,9 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 1. [Mustache Templating](#mustache-templating)
 2. [Markdown Templating](#markdown-formatting)
-3. [Combining mustache and markdown](#combining-mustache-and-markdown)
+   * [To render a link](#to-render-a-link)
+   * [To render a download link](#to-render-a-download-link)
+3. [Combining Mustache and Markdown](#combining-mustache-and-markdown)
 
 ## Mustache Templating
 
@@ -50,7 +52,6 @@ Whatever that is present in the opening and closing of the encode block will be 
 This is some value in COLUMN **{{name}}**
 
 # MUSTACHE OUTPUT: Mustache formatted String - 'This is some value in COLUMN **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC**'
-
 # MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 ```
 > <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
@@ -62,7 +63,6 @@ This is some value in COLUMN **{{name}}**
 [{{name}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}})
 
 # MUSTACHE OUTPUT: [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
-
 # MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
@@ -75,7 +75,6 @@ This is some value in COLUMN **{{name}}**
 Research **{{name}}** was conducted on {{{date}}}
 
 # MUSTACHE OUTPUT: Research **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC** was conducted on 08/25/2016
-
 # MARKDOWN OUTPUT: <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
 ```
 > <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
@@ -100,7 +99,6 @@ With non-null value for title and null value for name
 Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
  
 # MUSTACHE OUTPUT: Research on date 08/25/2016 : [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=)
-
 # MARKDOWN OUTPUT: <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 ```
 > <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
