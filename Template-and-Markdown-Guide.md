@@ -18,9 +18,9 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render a link](#1-to-render-a-link)
    * [To render a download link](#2-to-render-a-download-link)
    * [To render image](#3-to-render-image)
+   * [To render thumbnail](#3-to-render-image)
    * [To render an Iframe](#4-to-render-an-iframe)
-3. [Combining Mustache and Markdown](#combining-mustache-and-markdown)
-
+   
 ## Mustache Templating
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates). To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces `{{COLUMN_NAME}}`. 
