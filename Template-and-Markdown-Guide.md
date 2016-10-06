@@ -107,6 +107,19 @@ Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/cha
 ```
 > <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
+### Replacement with not-null check - "{{^name}}...{{/name}}"
+
+In cases where you need to check whether a value is null, then do this you can use this systax.
+```sh
+#title = null;
+
+Research on date {{{date}}} : {{^title}}[This is some title](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+ 
+# MUSTACHE OUTPUT: "Research on date 08/25/2016 : [This is some title](https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC)"
+# MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">This is some title</a></p>\n"
+```
+> <p>Research on date 08/25/2016 :</p>
+
 **NOTE**: If the value of any of the columns which are being used in the `markdown_pattern` are either null or empty, then the pattern will fall back on the `show_nulls` display annotation to return respective value.
 
 ## Markdown Formatting
