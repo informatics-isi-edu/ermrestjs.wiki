@@ -204,9 +204,9 @@ You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsan
 
 ### 7. To Render a block as vocabulary
 
+The following markdown pattern turns a bock of text, to a gray bold bubble with color blue.
 ```sh
 **some bold term**{class=vocab}
 
 OUTPUT: <strong class="vocab">some bold term</strong>
 ```
-> <strong style="color:darkblue;background-color:rgba(220, 220, 220, 0.68);padding:7px;border-radius:10px;">some bold term</strong>
