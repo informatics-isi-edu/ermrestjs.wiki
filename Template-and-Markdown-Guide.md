@@ -21,6 +21,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render thumbnail with link to original image](#4-to-render-thumbnail-with-link-to-original-image)
    * [To render an Iframe](#5-to-render-an-iframe)
    * [To render a dropdown download button](#6-to-render-a-dropdown-download-button)
+   * [To Render a block as vocabulary](#7-to-render-a-block-as-vocabulary)
    
 ## Mustache Templating
 
@@ -200,3 +201,12 @@ If you provide an invalid link then instead of an iframe you will just get the i
 The button has an appearance similar to the [Bootstrap dropdown button](http://getbootstrap.com/components/#btn-dropdowns-split)
 
 You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsanghvi/57b4b5f94c7bbd13004b43f6). Just scroll down and change the `markdown_pattern` string and `obj` object according to your requirement.
+
+### 7. To Render a block as vocabulary
+
+```sh
+**some bold term**{class=vocab}
+
+OUTPUT: <strong class="vocab">some bold term</strong>
+```
+> <strong style="color:darkblue;background-color:rgba(220, 220, 220, 0.68);padding:7px;border-radius:10px;">some bold term</strong>
