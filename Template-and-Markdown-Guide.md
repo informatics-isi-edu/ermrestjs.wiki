@@ -206,6 +206,6 @@ You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsan
 
 The following markdown pattern turns a bock of text, to a gray bold bubble with color blue.
 ```sh
-**some bold term**{class=vocab}
+**some bold term**{.vocab}
 # OUTPUT: <strong class="vocab">some bold term</strong>
 ```
