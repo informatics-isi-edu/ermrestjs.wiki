@@ -14,6 +14,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 
 1. [Mustache Templating](#mustache-templating)
+   * [Reference API](https://github.com/janl/mustache.js#variables)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
