@@ -61,10 +61,10 @@ To replace a column with its value in the template simply enclose it in 2 openin
     '`': '&#x60;',
     '=': '&#x3D;'
 ```
-If you want to render unescaped HTML, use the triple mustache: {{{COLUMN_NAME}}}. 
+If you want to render unescaped HTML, use the following syntac : {{&COLUMN_NAME}}. 
 
 ```
-{{{COLUMN_NAME}}}
+{{&COLUMN_NAME}}
 ``` 
 
 ### Encoding variables for URL manipulation
@@ -109,12 +109,12 @@ This is some value in COLUMN **{{name}}**
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
-### 3. Replacement with escaping disabled - "{{{date}}}"
+### 3. Replacement with escaping disabled - "{{&date}}"
 
 ```sh
 # name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20"
 
-Research **{{name}}** was conducted on {{{date}}}
+Research **{{name}}** was conducted on {{&date}}
 
 # MUSTACHE OUTPUT: Research **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC** was conducted on 08/25/2016
 # MARKDOWN OUTPUT: <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
@@ -127,7 +127,7 @@ With null value for title
 ```sh
 #title = null;
 
-Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+Research on date {{&date}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
  
 # MUSTACHE OUTPUT: "Research on date 08/25/2016 : "
 # MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 :</p>\n"
@@ -138,7 +138,7 @@ With non-null value for title and null value for name
 ```sh
 # title = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
 
-Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+Research on date {{&date}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
  
 # MUSTACHE OUTPUT: Research on date 08/25/2016 : [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=)
 # MARKDOWN OUTPUT: <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
@@ -151,7 +151,7 @@ In cases where you need to check whether a value is null, then use this string, 
 ```sh
 #title = null;
 
-Research on date {{{date}}} : {{^title}}[This is some title](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+Research on date {{&date}} : {{^title}}[This is some title](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
  
 # MUSTACHE OUTPUT: "Research on date 08/25/2016 : [This is some title](https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC)"
 # MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">This is some title</a></p>\n"
