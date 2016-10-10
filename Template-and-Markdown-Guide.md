@@ -23,7 +23,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render a dropdown download button](#6-to-render-a-dropdown-download-button)
    * [To Render a block as vocabulary](#7-to-render-a-block-as-vocabulary)
    
-## Mustache Templating
+# Mustache Templating
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates).
 
@@ -146,7 +146,7 @@ Research on date {{{date}}} : {{^title}}[This is some title](https://dev.isrd.is
 
 **NOTE**: If the value of any of the columns which are being used in the `markdown_pattern` are either null or empty, then the pattern will fall back on the `show_nulls` display annotation to return respective value.
 
-## Markdown Formatting
+# Markdown Formatting
 
 Once templating is done, the returned string is passed to the markdown renderer. The renderer uses the default markdown syntax with some more features.
 
