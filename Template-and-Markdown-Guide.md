@@ -27,7 +27,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates). To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces `{{COLUMN_NAME}}`. 
 
-**NOTE:** By default Mustache escapes special characters. To disable escaping a particular column value, enclose it in 3 opening and closing curly braces. By escaping I mean, special characters like `/\'"();,><}{[]` are replace with their encoded values.
+**NOTE:** All column values(variables) are HTML-escaped by default. To disable escaping a particular column value, enclose it in 3 opening and closing curly braces. By escaping I mean, HTML special characters like **&<>"'`=/** are replace with their encoded values.
 
 ```
 {{{COLUMN_NAME}}}
