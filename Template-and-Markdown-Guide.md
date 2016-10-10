@@ -14,6 +14,16 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 
 1. [Mustache Templating](#mustache-templating)
+   * [Variables](#variables)
+     * [Usage](#usage)
+     * [Disable HTML escaping](#disable-escaping)
+     * [Encoding variables for URL manipulation](#encoding-variables-for-url-manipulation)
+   * [Samples](#samples)
+     * [Normal replacement - "{{name}}"](#1-normal-replacement---name)
+     * [Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"](#2-replacement-with-url-encoding---encodenameencode)
+     * [Replacement with escaping disabled - "{{{date}}}"](#3-replacement-with-escaping-disabled---date)
+     * [Replacement with null check, disabled escaping and url encoding - "{{#name}}...{{/name}}"](#4-replacement-with-null-check-disabled-escaping-and-url-encoding---namename)
+     * [Replacement with not-null check - "{{^name}}...{{/name}}"](#5-replacement-with-not-null-check---namename)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
@@ -28,6 +38,10 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates).
 
 ## Variables
+
+The most basic tag type is a simple variable. A {{name}} tag renders the value of the name key in the current context.
+
+### Usage
 
 To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces 
 ```
