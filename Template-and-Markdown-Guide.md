@@ -14,7 +14,6 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 
 1. [Mustache Templating](#mustache-templating)
-   * [Reference API](https://github.com/janl/mustache.js#variables)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
@@ -38,7 +37,7 @@ To specifically encode values; for example query strings of a url, you can use t
 ```javascript
 {{#encode}}{{COLUMN_NAME}}{{/encode}}
 ``` 
-Whatever that is present in the opening and closing of the encode block will be URL encoded.
+Whatever that is present in the opening and closing of the encode block will be URL encoded. For more information on variables you can take a look at the [Mustache Variable handling](https://github.com/janl/mustache.js#variables).
 
 **NOTE**: we will be using following object for values
 
