@@ -147,7 +147,7 @@ Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/cha
 
 ### 5. Replacement with negated-null check - "{{^name}}...{{/name}}"
 
-In cases where you need to check whether a value is null, then do this you can use this systax.
+In cases where you need to check whether a value is null, then use this string, you can use this syntax.
 ```sh
 #title = null;
 
