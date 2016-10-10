@@ -27,14 +27,14 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates).
 
-### Variables
+## Variables
 
 To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces 
 ```
 {{COLUMN_NAME}}
 ```
 
-#### Disable Escaping
+### Disable Escaping
 
 **NOTE:** All column values(variables) are HTML-escaped by default.  By escaping I mean, HTML special characters are replace with their encoded values. For more information on variables you can take a look at the [Mustache Variable handling](https://github.com/janl/mustache.js#variables).
 ```
@@ -53,7 +53,7 @@ If you want to render unescaped HTML, use the triple mustache: {{{COLUMN_NAME}}}
 {{{COLUMN_NAME}}}
 ``` 
 
-#### Encoding variables for URL manipulation
+### Encoding variables for URL manipulation
 
 To specifically encode values; for example query strings of a url, you can use the **encode** block section in this way.
 ```javascript
@@ -61,7 +61,7 @@ To specifically encode values; for example query strings of a url, you can use t
 ``` 
 Whatever that is present in the opening and closing of the encode block will be URL encoded. 
 
-### Samples
+## Samples
 
 **NOTE**: we will be using following object for values
 
@@ -73,7 +73,7 @@ Whatever that is present in the opening and closing of the encode block will be 
 }
 ``` 
 
-#### Normal replacement - "{{name}}"
+### Normal replacement - "{{name}}"
 
 ```sh
 
@@ -84,7 +84,7 @@ This is some value in COLUMN **{{name}}**
 ```
 > <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 
-#### Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
+### Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
 
 ```sh
 
@@ -95,7 +95,7 @@ This is some value in COLUMN **{{name}}**
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
-#### Replacement with escaping disabled - "{{{date}}}"
+### Replacement with escaping disabled - "{{{date}}}"
 
 ```sh
 # name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20"
@@ -107,7 +107,7 @@ Research **{{name}}** was conducted on {{{date}}}
 ```
 > <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
 
-#### Replacement with null check, disabled escaping and url encoding - "{{#name}}...{{/name}}"
+### Replacement with null check, disabled escaping and url encoding - "{{#name}}...{{/name}}"
 
 With null value for title
 ```sh
