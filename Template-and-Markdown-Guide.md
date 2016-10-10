@@ -73,7 +73,7 @@ Whatever that is present in the opening and closing of the encode block will be 
 }
 ``` 
 
-### Normal replacement - "{{name}}"
+### 1. Normal replacement - "{{name}}"
 
 ```sh
 
@@ -84,7 +84,7 @@ This is some value in COLUMN **{{name}}**
 ```
 > <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 
-### Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
+### 2. Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
 
 ```sh
 
@@ -95,7 +95,7 @@ This is some value in COLUMN **{{name}}**
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
-### Replacement with escaping disabled - "{{{date}}}"
+### 3. Replacement with escaping disabled - "{{{date}}}"
 
 ```sh
 # name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20"
@@ -107,7 +107,7 @@ Research **{{name}}** was conducted on {{{date}}}
 ```
 > <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
 
-### Replacement with null check, disabled escaping and url encoding - "{{#name}}...{{/name}}"
+### 4. Replacement with null check, disabled escaping and url encoding - "{{#name}}...{{/name}}"
 
 With null value for title
 ```sh
@@ -131,7 +131,7 @@ Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/cha
 ```
 > <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
-### Replacement with not-null check - "{{^name}}...{{/name}}"
+### 5. Replacement with not-null check - "{{^name}}...{{/name}}"
 
 In cases where you need to check whether a value is null, then do this you can use this systax.
 ```sh
