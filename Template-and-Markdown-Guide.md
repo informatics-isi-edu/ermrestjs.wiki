@@ -23,7 +23,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
      * [Replacement with URL encoding](#2-replacement-with-url-encoding---encodenameencode)
      * [Replacement with escaping disabled](#3-replacement-with-escaping-disabled---date)
      * [Replacement with null check, disabled escaping and url encoding](#4-replacement-with-null-check-disabled-escaping-and-url-encoding---namename)
-     * [Replacement with not-null check](#5-replacement-with-not-null-check---namename)
+     * [Replacement with negated null check](#5-replacement-with-negated-null-check---namename)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
@@ -145,7 +145,7 @@ Research on date {{{date}}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/cha
 ```
 > <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
-### 5. Replacement with not-null check - "{{^name}}...{{/name}}"
+### 5. Replacement with negated-null check - "{{^name}}...{{/name}}"
 
 In cases where you need to check whether a value is null, then do this you can use this systax.
 ```sh
