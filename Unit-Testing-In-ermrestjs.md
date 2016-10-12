@@ -165,7 +165,9 @@ Notes:
 - If your test case is not asynchronous, 
   - You don't need to specify `done` as the parameter of your callback in `it`. Leave it blank like [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/tests/01.sample.js#L29,L32) function.
 - If your test case is asynchronous,
-  -  You have to put `done` as a parameter.  Don't forget to call the `done()` function at the end of your test csae. You can also call `done.fail()` to avoid other test cases from running. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/tests/01.sample.js#L13,L27) example.
+  -  You have to put `done` as a parameter.  Don't forget to call the `done()` function at the end of your test case. You can also call `done.fail()` to avoid other test cases from running. Take a look at [this](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/sample/tests/01.sample.js#L13,L27) example.
+  - `done` is used to specify that all asynchronous calls in this test case have completed and the text test with `done` defined as a parameter will be started.
+  - At the end of an asynchronous callback or set of chained callbacks, a `.catch(function (error) {` should be defined. This prevents the callback from swallowing up any jasmine errors.
 - You can use `toHaveSameItems` matcher to compare arrays.
   ```javascript
   expect([1,2,3]).toHaveSameItems([1,3,2], true);   // match arrays without ordering
