@@ -214,7 +214,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 ### 4. To render thumbnail image with aspect ratio and height
 
 ```sh
-# [![alt text](thumbnail-URL)](destination-URL){target=_blank} 
+# [![alt text](thumbnail-URL){height=400}](destination-URL){target=_blank} 
 # With attributes height=400 and target=_blank is to open it in new tab
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){height=400}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
 # OUTPUT: <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" height="400"></a></p>
@@ -225,7 +225,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 #### For Multiple adjacent images
 
 ```sh
-# [![alt text](thumbnail-URL)](destination-URL){target=_blank} 
+# [![alt text](thumbnail-URL){height=200}](destination-URL){target=_blank} 
 # With attributes height=200 and target=_blank is to open it in new tab
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){height=200}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank} [![Image](https://c.fastcompany.net/multisite_files/fastcompany/imagecache/1280/poster/2015/06/3046722-poster-p-1-the-psychology-of-living-in-skyscrapers.jpg){height=200}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
 
@@ -237,8 +237,8 @@ Once templating is done, the returned string is passed to the markdown renderer.
 ### 5. To render thumbnail with link to original image
 
 ```sh
-# [![alt text](thumbnail-URL)](destination-URL){target=_blank} 
-# With attributes width=500, height=400 and target=_blank is to open it in new tab
+# [![alt text](thumbnail-URL){width=500 height=400}](destination-URL){target=_blank} 
+# With attributes width=500, height=400 and target=_blank is to open it in new tab (All of them are optional)
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
 # OUTPUT: <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
 ```
