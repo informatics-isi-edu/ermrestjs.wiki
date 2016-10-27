@@ -215,14 +215,14 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 4. To render image with some style content
 
-**Image with width and max-height and max-width styling: width:500 and style="max-height:300;max-width:800;"**
+**Image with width and max-height and max-width styling: width:500 and style="max-height:300px;max-width:800px;"**
 
 ```sh
-![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){style="max-height:300;max-width:800;"}
-# OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="500" style="max-height:300;max-width:800;"></p>
+![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){style="max-height:300px;max-width:800px;"}
+# OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="500" style="max-height:300px;max-width:800px;"></p>
 ```
 
-> <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="500" style="max-height:300;max-width:800;"></p>
+> <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="500" style="max-height:300px;max-width:800px;"></p>
 
 **NOTE**: You can add any style content to your markdown. For more info on styling you can refer this [tutorial](http://www.w3schools.com/html/html_css.asp)
 
