@@ -28,11 +28,12 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
    * [To render image](#3-to-render-image)
-   * [To render thumbnail image with aspect ratio and height](#4-to-render-thumbnail-image-with-aspect-ratio-and-height)
-   * [To render thumbnail with link to original image](#5-to-render-thumbnail-with-link-to-original-image)
-   * [To render an Iframe](#6-to-render-an-iframe)
-   * [To render a dropdown download button](#7-to-render-a-dropdown-download-button)
-   * [To Render a block as vocabulary](#8-to-render-a-block-as-vocabulary)
+   * [To render image with some style content](#4-to-render-image-with-some-style-content)
+   * [To render thumbnail image with aspect ratio and height](#5-to-render-thumbnail-image-with-aspect-ratio-and-height)
+   * [To render thumbnail with link to original image](#6-to-render-thumbnail-with-link-to-original-image)
+   * [To render an Iframe](#7-to-render-an-iframe)
+   * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
+   * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
    
 # Mustache Templating
 
@@ -195,27 +196,41 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 3. To render Image
 
+**Without any size attributes**
 ```sh
-# Without any size attributes
+
 ![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg)
 # OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image"></p>
 ```
 > <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image"></p>
 
 
+**Image with size attributes: width=800 and height=300**
 ```sh
-# Image with size attributes: width=800 and height=300
 ![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=800 height=300}
 # OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
 ```
 
 > <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
 
-### 4. To render thumbnail image with aspect ratio and height
+### 4. To render image with some style content
+
+**Image with width and max-height and max-width styling: width:500 and style="max-height:300;max-width:800;"**
 
 ```sh
+![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){style="max-height:300;max-width:800;"}
+# OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="500" style="max-height:300;max-width:800;"></p>
+```
+
+> <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="500" style="max-height:300;max-width:800;"></p>
+
+**NOTE**: You can add any style content to your markdown. For more info on styling you can refer this [tutorial](http://www.w3schools.com/html/html_css.asp)
+
+### 5. To render thumbnail image with aspect ratio and height
+
+**With attributes height=400 and target=_blank is to open it in new tab**
+```sh
 # [![alt text](thumbnail-URL){height=400}](destination-URL){target=_blank} 
-# With attributes height=400 and target=_blank is to open it in new tab
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){height=400}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
 # OUTPUT: <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" height="400"></a></p>
 ```
@@ -224,9 +239,9 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 #### For Multiple adjacent images
 
+**With attributes height=200 and target=_blank is to open it in new tab**
 ```sh
 # [![alt text](thumbnail-URL){height=200}](destination-URL){target=_blank} 
-# With attributes height=200 and target=_blank is to open it in new tab
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){height=200}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank} [![Image](https://c.fastcompany.net/multisite_files/fastcompany/imagecache/1280/poster/2015/06/3046722-poster-p-1-the-psychology-of-living-in-skyscrapers.jpg){height=200}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
 
 # OUTPUT: <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" height="200"></a><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="https://c.fastcompany.net/multisite_files/fastcompany/imagecache/1280/poster/2015/06/3046722-poster-p-1-the-psychology-of-living-in-skyscrapers.jpg" alt="Image" height="200"></a></p>
@@ -234,27 +249,27 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 > <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" height="200"></a> <a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="https://c.fastcompany.net/multisite_files/fastcompany/imagecache/1280/poster/2015/06/3046722-poster-p-1-the-psychology-of-living-in-skyscrapers.jpg" alt="Image" height="200"></a></p>
 
-### 5. To render thumbnail with link to original image
+### 6. To render thumbnail with link to original image
 
+**With attributes width=500, height=400 and target=_blank is to open it in new tab (All of them are optional)**
 ```sh
 # [![alt text](thumbnail-URL){width=500 height=400}](destination-URL){target=_blank} 
-# With attributes width=500, height=400 and target=_blank is to open it in new tab (All of them are optional)
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
 # OUTPUT: <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
 ```
 
 > <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
 
-### 6. To render an iframe 
+### 7. To render an iframe 
 
+**Without any attributes (eg: height and width)**
 ```sh
-# Without any attributes (eg: height and width)
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
 # OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" ></iframe></p>
 ```
 
-```sh
-# With attributes width=800, height=300 
+**With attributes width=800, height=300**
+```sh 
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width=800 height=300} \n:::
 # OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300"></iframe></p>
 ```
@@ -265,7 +280,7 @@ If you provide an invalid link then instead of an iframe you will just get the i
 ```
 > <p><em>Invalid</em> <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 
-### 7. To render a dropdown download button
+### 8. To render a dropdown download button
 
 ```sh
 # :::dropdown CPATION [LINKCAPTION1](URL1){download} [LINKCAPTION2](URL2){download}
@@ -277,9 +292,10 @@ The button has an appearance similar to the [Bootstrap dropdown button](http://g
 
 You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsanghvi/57b4b5f94c7bbd13004b43f6). Just scroll down and change the `markdown_pattern` string and `obj` object according to your requirement.
 
-### 8. To Render a block as vocabulary
+### 9. To Render a block as vocabulary
 
 The following markdown pattern turns a bock of text, to a gray bold bubble with color blue.
+
 ```sh
 **some bold term**{.vocab}
 # OUTPUT: <strong class="vocab">some bold term</strong>
