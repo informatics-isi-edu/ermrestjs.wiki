@@ -218,7 +218,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 **Image with width and max-height and max-width styling: width:500 and style="max-height:300px;max-width:800px;"**
 
 ```sh
-![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){style="max-height:300px;max-width:800px;"}
+![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 style="max-height:300px;max-width:800px;"}
 # OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="500" style="max-height:300px;max-width:800px;"></p>
 ```
 
