@@ -30,8 +30,9 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render image](#3-to-render-image)
    * [To render image with some style content](#4-to-render-image-with-some-style-content)
    * [To render thumbnail image with aspect ratio and height](#5-to-render-thumbnail-image-with-aspect-ratio-and-height)
-   * [To render thumbnail with link to original image](#6-to-render-thumbnail-with-link-to-original-image)
+   * [To render thumbnail with link to original image and a caption](#6-to-render-thumbnail-with-link-to-original-image-and-a-caption)
    * [To render an Iframe](#7-to-render-an-iframe)
+     * [Iframe With a linkable caption](#iframe-with-a-linkable-caption)
    * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
    * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
    
@@ -168,15 +169,15 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 1. To render a link
 
+Without attributes
 ```sh
-# Without attributes
 [ChaiseLink](https://dev.isrd.isi.edu/chaise/search)
 #OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
 
+With attribute target="_blank" which will allow it to open in a new tab
 ```sh
-# With attribute target="_blank" which will allow it to open in a new tab
 [ChaiseLink](https://dev.isrd.isi.edu/chaise/search){target=_blank}
 # OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">ChaiseLink</a></p>
 ```
@@ -184,9 +185,8 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 2. To render a Download Button
 
+Download Link with attributes download and target="_blank" which will allow it to open in a new tab with classes .btn and .btn-primary for CSS styling.
 ```sh
-# Download Link with attributes download and target="_blank" which will allow it to open in a new tab
-# with classes .btn and .btn-primary for CSS styling
 [Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary target=_blank}
 # OUTPUT: <p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary" target="_blank">Jquery Download</a></p>
 ```
@@ -196,7 +196,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 3. To render Image
 
-**Without any size attributes**
+Without any size attributes
 ```sh
 
 ![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg)
@@ -205,7 +205,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 > <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image"></p>
 
 
-**Image with size attributes: width=800 and height=300**
+Image with size attributes: width=800 and height=300
 ```sh
 ![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=800 height=300}
 # OUTPUT: <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
@@ -215,7 +215,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 4. To render image with some style content
 
-**Image with width and max-height and max-width styling: width:500 and style="max-height:300px;max-width:800px;"**
+Image with width and max-height and max-width styling: width:500 and style="max-height:300px;max-width:800px;"
 
 ```sh
 ![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 style="max-height:300px;max-width:800px;"}
@@ -228,7 +228,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 ### 5. To render thumbnail image with aspect ratio and height
 
-**With attributes height=400 and target=_blank is to open it in new tab**
+With attributes height=400 and target=_blank is to open it in new tab
 ```sh
 # [![alt text](thumbnail-URL){height=400}](destination-URL){target=_blank} 
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){height=400}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
@@ -239,7 +239,7 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 #### For Multiple adjacent images
 
-**With attributes height=200 and target=_blank is to open it in new tab**
+With attributes height=200 and target=_blank is to open it in new tab
 ```sh
 # [![alt text](thumbnail-URL){height=200}](destination-URL){target=_blank} 
 [![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){height=200}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank} [![Image](https://c.fastcompany.net/multisite_files/fastcompany/imagecache/1280/poster/2015/06/3046722-poster-p-1-the-psychology-of-living-in-skyscrapers.jpg){height=200}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
@@ -249,36 +249,44 @@ Once templating is done, the returned string is passed to the markdown renderer.
 
 > <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" height="200"></a> <a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="https://c.fastcompany.net/multisite_files/fastcompany/imagecache/1280/poster/2015/06/3046722-poster-p-1-the-psychology-of-living-in-skyscrapers.jpg" alt="Image" height="200"></a></p>
 
-### 6. To render thumbnail with link to original image
+### 6. To render thumbnail with link to original image and a caption
 
-**With attributes width=500, height=400 and target=_blank is to open it in new tab (All of them are optional)**
+With attributes width=500, height=400 and a linkable caption to open it in new tab(All of them are optional)
 ```sh
-# [![alt text](thumbnail-URL){width=500 height=400}](destination-URL){target=_blank} 
-[![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}
-# OUTPUT: <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
+# :::image [alt text](thumbnail-URL){width=500 height=400 link=destination-URL} \n::: 
+:::image [Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400 link=https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg} \n:::
+# OUTPUT: <figure class="embed-block" style="display:inline-block;"><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><figcaption class="embed-caption">Skyscrapers</figcaption><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" height="200"  /></a></figure>
 ```
 
-> <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400"></a></p>
+> <figure class="embed-block" style="display:inline-block;"><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><figcaption class="embed-caption">Skyscrapers</figcaption><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" height="200"  /></a></figure>
 
 ### 7. To render an iframe 
 
-**Without any attributes (eg: height and width)**
+Without any attributes (eg: height and width)
 ```sh
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
-# OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" ></iframe></p>
+# OUTPUT: <figure class="embed-block"><figcaption class="embed-caption">CAPTION</figcaption><iframe src="https://dev.isrd.isi.edu/chaise/search"></iframe></figure>
 ```
 
-**With attributes width=800, height=300**
+With attributes width=800, height=300
 ```sh 
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width=800 height=300} \n:::
-# OUTPUT: <p><div class="caption">CAPTION</div><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300"></iframe></p>
+# OUTPUT: <figure class="embed-block"><figcaption class="embed-caption">CAPTION</figcaption><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300" ></iframe></figure>
 ```
+
 If you provide an invalid link then instead of an iframe you will just get the internal markdown rendered
 ```sh
 :::iframe *Invalid [CAPTION](https://dev.isrd.isi.edu/chaise/search) \n:::
 # OUTPUT: <p><em>Invalid</em> <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
 ```
 > <p><em>Invalid</em> <a href="https://dev.isrd.isi.edu/chaise/search">CAPTION</a></p>
+
+#### Iframe With a linkable caption
+
+```sh 
+::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width=800 height=300 link=https://dev.isrd.isi.edu/chaise/search} \n:::
+# OUTPUT: <figure class="embed-block"><figcaption class="embed-caption"><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">CAPTION</a></figcaption><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300"></iframe></figure>
+```
 
 ### 8. To render a dropdown download button
 
