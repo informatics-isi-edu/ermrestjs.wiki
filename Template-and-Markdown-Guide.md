@@ -253,8 +253,8 @@ With attributes height=200 and target=_blank is to open it in new tab
 
 With attributes width=500, height=400 and a linkable caption to open it in new tab(All of them are optional)
 ```sh
-# :::image [alt text](thumbnail-URL){width=500 height=400 link=destination-URL} \n::: 
-:::image [Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400 link=https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg} \n:::
+# :::image [alt text](thumbnail-URL){width=500 height=400 link="destination-URL"} \n::: 
+:::image [Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400 link="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg"} \n:::
 # OUTPUT: <figure class="embed-block" style="display:inline-block;"><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><figcaption class="embed-caption">Skyscrapers</figcaption><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" height="200"  /></a></figure>
 ```
 
@@ -284,7 +284,7 @@ If you provide an invalid link then instead of an iframe you will just get the i
 #### Iframe With a linkable caption
 
 ```sh 
-::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width=800 height=300 link=https://dev.isrd.isi.edu/chaise/search} \n:::
+::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width="800" height="300" link="https://dev.isrd.isi.edu/chaise/search"} \n:::
 # OUTPUT: <figure class="embed-block"><figcaption class="embed-caption"><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">CAPTION</a></figcaption><iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300"></iframe></figure>
 ```
 
