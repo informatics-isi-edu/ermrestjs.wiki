@@ -239,3 +239,17 @@ node test/single-test-runner.js
 ```
 
 The `single-test-runner.js` picks and runs the **support/single.spec.js** file. This file is similar to any spec file, which contains the `testCases` to be run and the `schemaConfigurations` to be used. Change these parameters to execute specific test cases.
+
+
+# Other Useful Information
+
+1. You might come across some test cases that are specific to travis environment or local. To enforce some test cases to just run in a specific environment, you can do the following:
+```javascript
+if (process.env.TRAVIS) {
+  // anything that is specific to TRAVIS
+}
+
+if (!process.env.TRAVIS) {
+  // these test cases will only run locally and not on travis.
+}
+```
