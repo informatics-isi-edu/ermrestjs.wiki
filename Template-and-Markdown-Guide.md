@@ -6,7 +6,7 @@ The annotation is represented as follows:
 ```javascript
 {
    "CONTEXT_NAME" : {
-       "markdown_pattern": "[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{name}})"
+       "markdown_pattern": "[{{{title}}}](https://dev.isrd.isi.edu/chaise/search?name={{{name}}})"
    }
 }
 ```
@@ -42,18 +42,17 @@ The **Mustache** template format can be understood [here](https://github.com/jan
 
 ## Variables
 
-The most basic tag type is a simple variable. A {{name}} tag renders the value of the name key in the current context.
+The most basic tag type is a simple variable. A {{name}} or {{{name}}} tag renders the value of the name key in the current context.
 
-### Usage
+### Usage (@chirag: please check)
+There are two options to replace a column with its value in the template:
 
-To replace a column with its value in the template simply enclose it in 2 opening and closing curly braces 
-```
-{{COLUMN_NAME}}
-```
+* `{{COLUMN_NAME}}` :  The double curly braces will HTML-escape the column value.
+* `{{{COLUMN_NAME}}}` : The triple curly braces will replace the column value as is.  
 
-### Disable Escaping
+### Disable HTML Escaping
 
-**NOTE:** All column values(variables) are HTML-escaped by default.  By escaping I mean, HTML special characters are replace with their encoded values. For more information on variables you can take a look at the [Mustache Variable handling](https://github.com/janl/mustache.js#variables).
+**NOTE:** All double-braces column values(variables) are HTML-escaped by default. This means the HTML special characters are replaced with their encoded values. For more information on variables, take a look at the [Mustache Variable handling](https://github.com/janl/mustache.js#variables).
 ```
 '&': '&amp;',
     '<': '&lt;',
@@ -64,7 +63,7 @@ To replace a column with its value in the template simply enclose it in 2 openin
     '`': '&#x60;',
     '=': '&#x3D;'
 ```
-If you want to render unescaped HTML, use the following syntac : {{&COLUMN_NAME}}. 
+If you want to render unescaped HTML, use the following syntac : {{&COLUMN_NAME}}. (@chirag: does triple braces achieve the same thing)
 
 ```
 {{&COLUMN_NAME}}
@@ -74,11 +73,14 @@ If you want to render unescaped HTML, use the following syntac : {{&COLUMN_NAME}
 
 To specifically encode values; for example query strings of a url, you can use the **encode** block section in this way.
 ```javascript
-{{#encode}}{{COLUMN_NAME}}{{/encode}}
+{{#encode}}{{{COLUMN_NAME}}}{{/encode}}
 ``` 
 Whatever that is present in the opening and closing of the encode block will be URL encoded. 
 
-## Samples
+### Markdown-escape: @chirag: add a section on how to escape the markdown character
+
+
+## Exsamples
 
 **NOTE**: we will be using following object for values
 
@@ -94,12 +96,14 @@ Whatever that is present in the opening and closing of the encode block will be 
 
 ```sh
 
-This is some value in COLUMN **{{name}}**
+- This is some value in COLUMN **{{name}}**
 
 # MUSTACHE OUTPUT: Mustache formatted String - 'This is some value in COLUMN **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC**'
 # MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 ```
 > <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
+
+- @chirag: add an example for **{{{name}}}**
 
 ### 2. Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
 
@@ -162,6 +166,7 @@ Research on date {{&date}} : {{^title}}[This is some title](https://dev.isrd.isi
 > <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">This is some title</a></p>
 
 **NOTE**: If the value of any of the columns which are being used in the `markdown_pattern` are either null or empty, then the pattern will fall back on the `show_nulls` display annotation to return respective value.
+
 
 # Markdown Formatting
 
