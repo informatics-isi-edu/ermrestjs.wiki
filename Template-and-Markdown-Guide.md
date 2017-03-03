@@ -92,7 +92,7 @@ Whatever that is present in the opening and closing of the encode block will be 
 }
 ``` 
 
-### 1. Normal replacement - "{{name}}"
+### 1. Normal replacement - "{{name}}", "{{{name}}}"
 
 ```sh
 
