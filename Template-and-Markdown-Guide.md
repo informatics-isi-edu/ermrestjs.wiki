@@ -42,7 +42,7 @@ The **Mustache** template format can be understood [here](https://github.com/jan
 
 ## Variables
 
-The most basic tag type is a simple variable. A {{name}} or {{{name}}} tag renders the value of the name key in the current context.
+The most basic tag type is a simple variable. A {{{name}}} tag renders the value of the name key in the current context.
 
 ### Usage
 
