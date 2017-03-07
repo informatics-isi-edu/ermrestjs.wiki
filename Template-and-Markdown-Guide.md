@@ -44,30 +44,9 @@ The **Mustache** template format can be understood [here](https://github.com/jan
 
 The most basic tag type is a simple variable. A {{name}} or {{{name}}} tag renders the value of the name key in the current context.
 
-### Usage (@chirag: please check)
-There are two options to replace a column with its value in the template:
+### Usage
 
-* `{{COLUMN_NAME}}` :  The double curly braces will HTML-escape the column value.
 * `{{{COLUMN_NAME}}}` : The triple curly braces will replace the column value as is.  
-
-### Disable HTML Escaping
-
-**NOTE:** All double-braces column values(variables) are HTML-escaped by default. This means the HTML special characters are replaced with their encoded values. For more information on variables, take a look at the [Mustache Variable handling](https://github.com/janl/mustache.js#variables).
-```
-'&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-    '/': '&#x2F;',
-    '`': '&#x60;',
-    '=': '&#x3D;'
-```
-If you want to render unescaped HTML, use the following syntac : {{&COLUMN_NAME}}. (@chirag: does triple braces achieve the same thing)
-
-```
-{{&COLUMN_NAME}}
-``` 
 
 ### Encoding variables for URL manipulation
 
@@ -80,7 +59,7 @@ Whatever that is present in the opening and closing of the encode block will be 
 ### Markdown-escape: @chirag: add a section on how to escape the markdown character
 
 
-## Exsamples
+## Examples
 
 **NOTE**: we will be using following object for values
 
@@ -92,36 +71,34 @@ Whatever that is present in the opening and closing of the encode block will be 
 }
 ``` 
 
-### 1. Normal replacement - "{{name}}", "{{{name}}}"
+### 1. Normal replacement - "{{{name}}}"
 
 ```sh
 
-- This is some value in COLUMN **{{name}}**
+- This is some value in COLUMN **{{{name}}}**
 
-# MUSTACHE OUTPUT: Mustache formatted String - 'This is some value in COLUMN **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC**'
+# MUSTACHE OUTPUT: Mustache formatted String - 'This is some value in COLUMN **BiomassProdBatch for Virus=7782 Target=5HT1B site=USC**'
 # MARKDOWN OUTPUT: <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 ```
 > <p>This is some value in COLUMN <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong></p>
 
-- @chirag: add an example for **{{{name}}}**
-
-### 2. Replacement with URL encoding - "{{#encode}}{{name}}{{/encode}}"
+### 2. Replacement with URL encoding - "{{#encode}}{{{name}}}{{/encode}}"
 
 ```sh
 
 [{{name}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}})
 
-# MUSTACHE OUTPUT: [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC)
-# MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
+# MUSTACHE OUTPUT: [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC)
+# MARKDOWN OUTPUT: <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 ```
-> <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%26%23x3D%3B7782%20Target%26%23x3D%3B5HT1B%20site%26%23x3D%3BUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
+> <p><a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
-### 3. Replacement with escaping disabled - "{{&date}}"
+### 3. Replacement with escaping - "{{date}}"
 
 ```sh
 # name="BiomassProdBatch for Virus=7782 Target=5HT1B site=USC and date=2013-02-11 11:27:20"
 
-Research **{{name}}** was conducted on {{&date}}
+Research **{{name}}** was conducted on {{{date}}}
 
 # MUSTACHE OUTPUT: Research **BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC** was conducted on 08/25/2016
 # MARKDOWN OUTPUT: <p>Research <strong>BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</strong> was conducted on 08/25/2016</p>
@@ -134,7 +111,7 @@ With null value for title
 ```sh
 #title = null;
 
-Research on date {{&date}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+Research on date {{{date}}} : {{#title}}[{{{title}}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{{name}}}{{/encode}}){{/title}}
  
 # MUSTACHE OUTPUT: "Research on date 08/25/2016 : "
 # MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 :</p>\n"
@@ -145,12 +122,12 @@ With non-null value for title and null value for name
 ```sh
 # title = "BiomassProdBatch for Virus=7782 Target=5HT1B site=USC"
 
-Research on date {{&date}} : {{#title}}[{{title}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+Research on date {{{date}}} : {{#title}}[{{{title}}}](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{{name}}}{{/encode}}){{/title}}
  
-# MUSTACHE OUTPUT: Research on date 08/25/2016 : [BiomassProdBatch for Virus&#x3D;7782 Target&#x3D;5HT1B site&#x3D;USC](https://dev.isrd.isi.edu/chaise/search?name=)
-# MARKDOWN OUTPUT: <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
+# MUSTACHE OUTPUT: Research on date 08/25/2016 : [BiomassProdBatch for Virus=7782 Target=5HT1B site=USC](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC)
+# MARKDOWN OUTPUT: <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 ```
-> <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
+> <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC</a></p>
 
 ### 5. Replacement with negated-null check - "{{^name}}...{{/name}}"
 
@@ -158,12 +135,12 @@ In cases where you need to check whether a value is null, then use this string, 
 ```sh
 #title = null;
 
-Research on date {{&date}} : {{^title}}[This is some title](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{name}}{{/encode}}){{/title}}
+Research on date {{{date}}} : {{^title}}[This is some title](https://dev.isrd.isi.edu/chaise/search?name={{#encode}}{{{name}}}{{/encode}}){{/title}}
  
-# MUSTACHE OUTPUT: "Research on date 08/25/2016 : [This is some title](https://dev.isrd.isi.edu/chaise/search?name=">BiomassProdBatch for Virus=7782 Target=5HT1B site=USC)"
-# MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">This is some title</a></p>\n"
+# MUSTACHE OUTPUT: "Research on date 08/25/2016 : [This is some title](https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC)"
+# MARKDOWN OUTPUT: "<p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC">This is some title</a></p>"
 ```
-> <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=">This is some title</a></p>
+> <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC">This is some title</a></p>
 
 **NOTE**: If the value of any of the columns which are being used in the `markdown_pattern` are either null or empty, then the pattern will fall back on the `show_nulls` display annotation to return respective value.
 
