@@ -21,7 +21,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [Samples](#samples)
      * [Normal replacement](#1-normal-replacement---name)
      * [Replacement with URL encoding](#2-replacement-with-url-encoding---encodenameencode)
-     * [Replacement with escaping disabled](#3-replacement-with-escaping-disabled---date)
+     * [Replacement with escaping disabled](#3-replacement-with-escaping---date)
      * [Replacement with null check, disabled escaping and url encoding](#4-replacement-with-null-check-disabled-escaping-and-url-encoding---namename)
      * [Replacement with negated null check](#5-replacement-with-negated-null-check---namename)
 2. [Markdown Templating](#markdown-formatting)
