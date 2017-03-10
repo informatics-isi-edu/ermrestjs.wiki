@@ -15,27 +15,90 @@
 - **Related Reference**:
 
 ## Columns List
-1. If [`visible-columns`](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-visible-columns) annotation is defined for current context:
-    1.1. Avoid duplicate values.
-    1.2. Validate the values to be part of the current table.
-    1.3. In case of related tables, we should ignore the foreign key that has created the link.
-2. Otherwise, go through the defined columns in schema and:
-    2.1. Create a pseudo-column for key if a key with `not-null` columns exists and context is not `detailed`, `entry`, `entry/create`, or `entry/edit`.
-    2.2. Do not add columns that are `serial` typed and part of a simple key.
+
+The logic is as follows:
+
+1. check if visible-column annotation is present for this context, go through the list,
+  1. if it's an array,
+    1. find the corresponding foreign key
+    2. check if it's part of this table.
+    3. avoid duplicate foreign keys.
+    4. make sure it is not hidden(+).
+  2. otherwise find the corresponding column if exits and add it (avoid duplicate).
+
+2.otherwise go through list of table columns
+  1. create a pseudo-column for key if context is not detailed, entry, entry/create, or entry/edit and we have key that is notnull and notHTML
+  2. check if column has not been processed before.
+  3. hide the columns that are part of origFKR.
+  4. if column is serial and part of a simple key hide it.
+  5. if it's not part of any foreign keys add the column.
+  6. go through all of the foreign keys that this column is part of.
+    1. make sure it is not hidden(+).
+    2. if it's simple fk, just create PseudoColumn
+    3. otherwise add the column just once and append just one PseudoColumn (avoid duplicate)
+
+NOTE:
+- If this reference is actually an inbound related reference, we should hide the foreign key (and all of its columns) that created the link.
 
 ## Column
 
-- **displayname**: Use the [display annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display),
+### Displayname
+ANNOTATION DOCUMENT HAS BETTER EXPLANATION FOR THIS
+I AM NOT SURE HOW TO EXPLAIN THIS
 
+### Value
+1. If `markdown_pattern` in [`column display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display) is available, use it to generate the value.
+2. Otherwise return the raw value of column.
+
+NOTE: If the outcome of one of these step is a `null` or empty value, use `show_nulls` defined in [`display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display) to determine the null value.
+
+### Sort
+1. If `column_order` in [`column display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display) is available, use it.
+  1. If its value is false, disable the sort.
+  2. Otherwise use the list of provided columns to sort (validate the columns to avoid duplicate and invalid).
+2. Otherwise, sort based on column's actual value.
 
 ## Pseudo-Column
 
+### Foreign key
 
-### Foreig key
+#### Displayname
+1. If `to_name` in [`foreign key` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-foreign-key) is available, use it as the displayname.
+2. Otherwise,
+  1. If foreign key is simple, use columns' displayname.
+    - If constituent column of foreign key is part of other foreign keys, use column's displayname disambiguated with table's displayname, i.e. `col_1 (table_1)`.
+  1. Otherwise, use table's displayname.
+    - If there are multiple composite foreign keys without `to_name` to the table, use table's displayname disambiguated with columns' displayname, i.e. `table_1 (col_1, col_2)`.
 
+#### Value
+
+
+NOTE: If the outcome of one of these step is a `null` or empty value, use `show_nulls` defined in [`display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display) to determine the null value.
+
+#### Sort
+1. If `column_order` in [`foreign key` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-foreign-key) is available, use it.
+  1. If its value is false, disable the sort.
+  2. Otherwise use the list of provided columns to sort (validate the columns to avoid duplicate and invalid).
+2. Otherwise, If table has `row_order` in [`table display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-table-display), use it.
+3. Otherwise, If simple foreign key use constituent column's sort settings.
+4. Otherwise, disable it.
 
 ### Key
 
+### Displayname
+1. Use [`display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display), if it's available.
+2. Otherwise, append constituent columns displayname with `:`, i.e. `col_1:col_2:col_3`.
+
+### Value
+
+NOTE: If the outcome of one of these step is a `null` or empty value, use `show_nulls` defined in [`display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display) to determine the null value.
+
+#### Sort
+1. If `column_order` in [`key display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2017-key-display) is available, use it.
+  1. If its value is false, disable the sort.
+  2. Otherwise use the list of provided columns to sort (validate the columns to avoid duplicate and invalid).
+2. Otherwise, If key is simple use constituent column's sort settings.
+3. Otherwise, disable it.
 
 ## Related References
 
