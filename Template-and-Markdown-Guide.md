@@ -78,7 +78,7 @@ To access an array column, use the Mustache block scope for the column and acces
 
 ```sh
 {{{_ids}}}
-{{{.}}}
+  {{{.}}}
 {{{/_ids}}}
 ```
 
