@@ -56,7 +56,17 @@ To specifically encode values; for example query strings of a url, you can use t
 ``` 
 Whatever that is present in the opening and closing of the encode block will be URL encoded. 
 
-### Markdown-escape: @chirag: add a section on how to escape the markdown character
+### Escaping content: 
+
+To specifically escape values; for example slashes"/" or hyphens"-" etc , you can use the **escape** block section in this way.
+```javascript
+{{#escape}}{{{COLUMN_NAME}}}{{/escape}}
+``` 
+Whatever that is present in the opening and closing of the escape block will be escape. Escaping is necessary whenever you feel that your content might contains some special characters that might interfere with the markdown compiler. 
+
+These special characters are as follows:
+
+**{,},[,],(,),#,*,!,.,+,-,`,/,>,<**
 
 
 ## Examples
