@@ -65,8 +65,9 @@ To specifically escape values; for example slashes"/" or hyphens"-" etc , you ca
 Whatever that is present in the opening and closing of the escape block will be escape. Escaping is necessary whenever you feel that your content might contains some special characters that might interfere with the markdown compiler. 
 
 These special characters are as follows:
-
-**{ , } , [ , ] , ( , ) , # , * , ! , . , + , - , ` , / , > , < **
+```
+{ , } , [ , ] , ( , ) , # , * , ! , . , + , - , ` , / , > , <
+```
 
 
 ## Examples
