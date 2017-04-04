@@ -48,9 +48,37 @@ The most basic tag type is a simple variable. A {{{name}}} tag renders the value
 
 * `{{{COLUMN_NAME}}}` : The triple curly braces will replace the column value as is.  
 
+### Raw Values:
+
+By default ermrestJS returns formatted values for a column. If you need to access the raw values returned by Ermrest you should prepend the column name with an underscore **"_"** in the template.
+
+```js
+// {{{_COUMN_NAME}}}
+
+{{{_user}}}
+```
+To access inner properties of a JSON column just use Mustache block scope.
+
+```json
+{{{_user}}
+   {{{FirstName}}}
+   {{{LastName}}}
+{{{/_user}}
+```
+
+**NOTE**: Internal properties of a JSON column don't require underscore to be prepended.
+
+To access an array column, use the Mustache block scope for the column and access the value with a `.`. The scope works as an iterator if the value is an array.
+
+```json
+{{{_ids}}}
+{{{.}}}
+{{{/_ids}}}
+```
+
 ### Encoding variables for URL manipulation
 
-To specifically encode values; for example query strings of a url, you can use the **encode** block section in this way.
+To specifically encode values; for example query strings of a url, you can use the **encode** block in this way.
 ```javascript
 {{#encode}}{{{COLUMN_NAME}}}{{/encode}}
 ``` 
@@ -58,11 +86,11 @@ Whatever that is present in the opening and closing of the encode block will be 
 
 ### Escaping content: 
 
-To specifically escape values; for example slashes"/" or hyphens"-" etc , you can use the **escape** block section in this way.
+To specifically escape values; for example slashes "/" or hyphens "-" etc., you can use the **escape** block in this way.
 ```javascript
 {{#escape}}{{{COLUMN_NAME}}}{{/escape}}
 ``` 
-Whatever that is present in the opening and closing of the escape block will be escape. Escaping is necessary whenever you feel that your content might contains some special characters that might interfere with the markdown compiler. 
+Whatever that is present in the opening and closing of the escape block will be escaped. Escaping is necessary whenever you feel that your content might contain some special characters that might interfere with the markdown compiler. 
 
 These special characters are as follows:
 ```
