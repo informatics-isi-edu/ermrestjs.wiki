@@ -14,11 +14,13 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 
 
 1. [Mustache Templating](#mustache-templating)
-   * [Variables](#variables)
-     * [Usage](#usage)
-     * [Disable HTML escaping](#disable-escaping)
-     * [Encoding variables for URL manipulation](#encoding-variables-for-url-manipulation)
-   * [Samples](#samples)
+     * [Variables](#variables)
+        * [Usage](#usage)
+        * [Raw Values](#raw-values)
+        * [Disable HTML escaping](#disable-escaping)
+        * [Encoding variables for URL manipulation](#encoding-variables-for-url-manipulation)
+        * [Escaping Content](#escaping-Content)
+     * [Samples](#samples)
      * [Normal replacement](#1-normal-replacement---name)
      * [Replacement with URL encoding](#2-replacement-with-url-encoding---encodenameencode)
      * [Replacement with escaping disabled](#3-replacement-with-escaping---date)
@@ -48,18 +50,18 @@ The most basic tag type is a simple variable. A {{{name}}} tag renders the value
 
 * `{{{COLUMN_NAME}}}` : The triple curly braces will replace the column value as is.  
 
-### Raw Values:
+### Raw Values
 
 By default ermrestJS returns formatted values for a column. If you need to access the raw values returned by Ermrest you should prepend the column name with an underscore **"_"** in the template.
 
-```js
-// {{{_COUMN_NAME}}}
+```sh
+# {{{_COUMN_NAME}}}
 
 {{{_user}}}
 ```
 To access inner properties of a JSON column just use Mustache block scope.
 
-```json
+```sh
 {{{_user}}
    {{{FirstName}}}
    {{{LastName}}}
@@ -70,7 +72,7 @@ To access inner properties of a JSON column just use Mustache block scope.
 
 To access an array column, use the Mustache block scope for the column and access the value with a `.`. The scope works as an iterator if the value is an array.
 
-```json
+```sh
 {{{_ids}}}
 {{{.}}}
 {{{/_ids}}}
@@ -84,7 +86,7 @@ To specifically encode values; for example query strings of a url, you can use t
 ``` 
 Whatever that is present in the opening and closing of the encode block will be URL encoded. 
 
-### Escaping content: 
+### Escaping Content 
 
 To specifically escape values; for example slashes "/" or hyphens "-" etc., you can use the **escape** block in this way.
 ```javascript
