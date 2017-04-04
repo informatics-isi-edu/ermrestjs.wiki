@@ -66,7 +66,7 @@ Whatever that is present in the opening and closing of the escape block will be 
 
 These special characters are as follows:
 
-**{,},[,],(,),#,*,!,.,+,-,`,/,>,<**
+**{ , } , [ , ] , ( , ) , # , * , ! , . , + , - , ` , / , > , < **
 
 
 ## Examples
