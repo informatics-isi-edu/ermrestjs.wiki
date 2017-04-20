@@ -194,7 +194,7 @@ If the value of any of the columns which are being used in the `markdown_pattern
 
 To make sure that you handle above case, wrap properties which can be null inside null handling blocks as mentioned in last 2 samples.
 
-```
+```js
  [{{#title}}{{{title}}}{{/title}}{{^title}}No title defined{{/title}}]({{{url}}})
 ```
 
