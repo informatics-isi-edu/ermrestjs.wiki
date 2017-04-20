@@ -321,7 +321,7 @@ With attributes width=500, height=400 and a linkable caption to open it in new t
 ```html
 # :::image [alt text](thumbnail-URL){width=500 height=400 link="destination-URL"} \n::: 
 
-:::image [Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400 link="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg"} \n:::
+:::image [Skyscrapers](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400 link="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg"} \n:::
 
 # OUTPUT: 
 <figure class="embed-block" style="display:inline-block;">
