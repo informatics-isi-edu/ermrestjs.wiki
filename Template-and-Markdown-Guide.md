@@ -77,9 +77,9 @@ To access inner properties of a JSON column just use Mustache block scope.
 To access an array column, use the Mustache block scope for the column and access the value with a `.`. The scope works as an iterator if the value is an array.
 
 ```sh
-{{{_ids}}}
+{{#_ids}}
   {{{.}}}
-{{{/_ids}}}
+{{/_ids}}
 ```
 
 ### Encoding variables for URL manipulation
