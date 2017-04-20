@@ -26,6 +26,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
      * [Replacement with escaping disabled](#3-replacement-with-escaping---date)
      * [Replacement with null check, disabled escaping and url encoding](#4-replacement-with-null-check-disabled-escaping-and-url-encoding---namename)
      * [Replacement with negated null check](#5-replacement-with-negated-null-check---namename)
+     * [Null Handling](#6-null-handling)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
@@ -187,8 +188,15 @@ Research on date {{{date}}} : {{^title}}[This is some title](https://dev.isrd.is
 ```
 > <p>Research on date 08/25/2016 : <a href="https://dev.isrd.isi.edu/chaise/search?name=BiomassProdBatch%20for%20Virus%3D7782%20Target%3D5HT1B%20site%3DUSC">This is some title</a></p>
 
-**NOTE**: If the value of any of the columns which are being used in the `markdown_pattern` are either null or empty, then the pattern will fall back on the `show_nulls` display annotation to return respective value.
+### 6. Null Handling
 
+If the value of any of the columns which are being used in the `markdown_pattern` are either null or empty, then the pattern will fall back on the `show_nulls` display annotation to return respective value. For example, if title property in the json object is not defined or null then following template `[{{{title}}}]({{{url}}})` will resolve as null and use the `show_nulls` annotation to determine what should be done.
+
+To make sure that you handle above case, wrap properties which can be null inside null handling blocks as mentioned in last 2 samples.
+
+```sh
+[{{#title}}{{{title}}}{{/title}}{{^title}}No title defined{{/title}}]({{{url}}})
+```
 
 # Markdown Formatting
 
