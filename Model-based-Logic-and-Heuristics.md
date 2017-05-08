@@ -6,13 +6,11 @@
 
 ## Terminology
 
-- **Column**: 
-- **Foreign Key**:
-- **Key**:
-- **Simple vs. Composite**:
-- **Pseudo-Column**:
-- **Reference**: 
+- **Reference**: This object encapsulates the underlying reference to server-side resources. These resources belong to a  Table (Reference represents a table), but are not necessarily all the columns or rows that are available in the database for that table. References are represented by an ERMrest URI. [Find out more](https://github.com/informatics-isi-edu/ermrestjs/blob/master/doc/api.md#ERMrest.Reference)
 - **Related Reference**:
+- **Column**: 
+- **Pseudo-Column**:
+- **Alternative Table**:
 
 ## Columns List
 
@@ -43,8 +41,7 @@ NOTE:
 ## Column
 
 ### Displayname
-ANNOTATION DOCUMENT HAS BETTER EXPLANATION FOR THIS
-I AM NOT SURE HOW TO EXPLAIN THIS
+Refer to [annotation document in ermrest](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display).
 
 ### Value
 1. If `markdown_pattern` in [`column display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display) is available, use it to generate the value.
@@ -101,5 +98,8 @@ NOTE: If the outcome of one of these step is a `null` or empty value, use `show_
 3. Otherwise, disable it.
 
 ## Related References
+
+
+## Alternative Table
 
 
