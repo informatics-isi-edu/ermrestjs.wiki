@@ -37,6 +37,9 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render an Iframe](#7-to-render-an-iframe)
      * [Iframe With a linkable caption](#iframe-with-a-linkable-caption)
      * [Iframe With a linkable caption positioned at its bottom](#iframe-with-a-linkable-caption-positioned-at-its-bottom)
+     * [Iframe with a linkable caption positioned at its bottom with iframe class and style](iframe-with-a-linkable-caption-positioned-at-its-bottom-with-iframe-class-and-style)
+     * [Iframe with caption positioned at its bottom with caption class and style](iframe-with-caption-positioned-at-its-bottom-with-caption-class-and-style)
+     * [Iframe with iframe class, style, caption class and style](iframe-with-iframe-class-style-caption-class-and-style)
    * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
    * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
    
@@ -394,7 +397,7 @@ If you provide an invalid link then instead of an iframe you will just get the i
 </figure>
 ```
 
-### Iframe with a linkable caption positioned at its bottom
+#### Iframe with a linkable caption positioned at its bottom
 ```html
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width="800" height="300" link="https://dev.isrd.isi.edu/chaise/search" pos="bottom" } \n:::
 
@@ -407,7 +410,7 @@ If you provide an invalid link then instead of an iframe you will just get the i
 </figure>
 ```
 
-### Iframe with a linkable caption positioned at its bottom with iframe class and style
+#### Iframe with a linkable caption positioned at its bottom with iframe class and style
 
 To style the whole iframe enclosing block you can either specify classes using `iframe-class` or CSS style using `iframe-style`.
 
@@ -423,7 +426,7 @@ To style the whole iframe enclosing block you can either specify classes using `
 </figure>
 ```
 
-### Iframe with caption positioned at its bottom with caption class and style
+#### Iframe with caption positioned at its bottom with caption class and style
 
 To style the caption of an iframe you can either specify classes using `caption-class` or CSS style using `caption-style`.
 
@@ -437,7 +440,7 @@ To style the caption of an iframe you can either specify classes using `caption-
 </figure>
 ```
 
-### Iframe with iframe class, style, caption class and style
+#### Iframe with iframe class, style, caption class and style
 
 ```html
 ::: iframe [CAPTION](https://example.com){pos="bottom" iframe-class="iclass" iframe-style="border:1px solid;" caption-class="cclass" caption-style="font-weight:500;"  link="https://example.com} \n:::
