@@ -37,9 +37,9 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render an Iframe](#7-to-render-an-iframe)
      * [Iframe With a linkable caption](#iframe-with-a-linkable-caption)
      * [Iframe With a linkable caption positioned at its bottom](#iframe-with-a-linkable-caption-positioned-at-its-bottom)
-     * [Iframe with a linkable caption positioned at its bottom with iframe class and style](iframe-with-a-linkable-caption-positioned-at-its-bottom-with-iframe-class-and-style)
-     * [Iframe with caption positioned at its bottom with caption class and style](iframe-with-caption-positioned-at-its-bottom-with-caption-class-and-style)
-     * [Iframe with iframe class, style, caption class and style](iframe-with-iframe-class-style-caption-class-and-style)
+     * [Iframe with a linkable caption positioned at its bottom with iframe class and style](#iframe-with-a-linkable-caption-positioned-at-its-bottom-with-iframe-class-and-style)
+     * [Iframe with caption positioned at its bottom with caption class and style](#iframe-with-caption-positioned-at-its-bottom-with-caption-class-and-style)
+     * [Iframe with iframe class, style, caption class and style](#iframe-with-iframe-class-style-caption-class-and-style)
    * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
    * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
    
