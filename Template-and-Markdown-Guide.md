@@ -36,6 +36,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    * [To render thumbnail with link to original image and a caption](#6-to-render-thumbnail-with-link-to-original-image-and-a-caption)
    * [To render an Iframe](#7-to-render-an-iframe)
      * [Iframe With a linkable caption](#iframe-with-a-linkable-caption)
+     * [Iframe With a linkable caption positioned at its bottom](#iframe-with-a-linkable-caption-positioned-at-its-bottom)
    * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
    * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
    
@@ -393,7 +394,7 @@ If you provide an invalid link then instead of an iframe you will just get the i
 </figure>
 ```
 
-### Iframe with clickable title in the bottom
+### Iframe with a linkable caption positioned at its bottom
 ```html
 ::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width="800" height="300" link="https://dev.isrd.isi.edu/chaise/search" pos="bottom" } \n:::
 
