@@ -393,6 +393,19 @@ If you provide an invalid link then instead of an iframe you will just get the i
 </figure>
 ```
 
+### Iframe with clickable title in the bottom
+```html
+::: iframe [CAPTION](https://dev.isrd.isi.edu/chaise/search){width="800" height="300" link="https://dev.isrd.isi.edu/chaise/search" pos="bottom" } \n:::
+
+# OUTPUT: 
+<figure class="embed-block">
+	<iframe src="https://dev.isrd.isi.edu/chaise/search" width="800" height="300"></iframe>
+        <figcaption class="embed-caption">
+		<a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">CAPTION</a>
+	</figcaption>
+</figure>
+```
+
 ### 8. To render a dropdown download button
 
 ```sh
