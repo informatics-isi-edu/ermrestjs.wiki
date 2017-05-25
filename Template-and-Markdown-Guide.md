@@ -407,6 +407,48 @@ If you provide an invalid link then instead of an iframe you will just get the i
 </figure>
 ```
 
+### Iframe with a linkable caption positioned at its bottom with iframe class and style
+
+To style the whole iframe enclosing block you can either specify classes using `iframe-class` or CSS style using `iframe-style`.
+
+```html
+::: iframe [CAPTION](https://example.com){pos="bottom" iframe-class="iclass" iframe-style="border:1px solid;"  link="https://example.com} \n:::
+
+# OUTPUT: 
+<figure class="embed-block iclass">
+	<figcaption class="embed-caption">
+		<a href="https://example.com" target="_blank">CAPTION</a>
+	</figcaption>
+	<iframe src="https://example.com" width="800" height="300"></iframe>
+</figure>
+```
+
+### Iframe with caption positioned at its bottom with caption class and style
+
+To style the caption of an iframe you can either specify classes using `caption-class` or CSS style using `caption-style`.
+
+```html
+::: iframe [CAPTION](https://example.com){pos="bottom" caption-class="cclass" caption-style="font-weight:500;"  link="https://example.com} \n:::
+
+# OUTPUT: 
+<figure class="embed-block">
+	<figcaption class="embed-caption cclass" style="font-weight:500;">CAPTION</a></figcaption>
+	<iframe src="https://example.com" width="800" height="300"></iframe>
+</figure>
+```
+
+### Iframe with iframe class, style, caption class and style
+
+```html
+::: iframe [CAPTION](https://example.com){pos="bottom" iframe-class="iclass" iframe-style="border:1px solid;" caption-class="cclass" caption-style="font-weight:500;"  link="https://example.com} \n:::
+
+# OUTPUT: 
+<figure class="embed-block iclass" style="border:1px solid;">
+	<figcaption class="embed-caption cclass" style="font-weight:500;">CAPTION</a></figcaption>
+	<iframe src="https://example.com" width="800" height="300"></iframe>
+</figure>
+```
+
 ### 8. To render a dropdown download button
 
 ```sh
