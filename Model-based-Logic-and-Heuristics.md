@@ -38,6 +38,15 @@ The logic is as follows:
 NOTE:
 - If this reference is actually an inbound related reference, we should hide the foreign key (and all of its columns) that created the link.
 
+
+## Table
+
+### rowname
+1. If `row_markdown_pattern` was defined under `row_name` context in [table-display annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-table-display), use it as rowname.
+2. Otherwise, if table has any of 'title', 'name', 'term', 'label', 'accession_id', or 'accession_number' columns; use value of that as rowname.
+3. Otherwise, if there is a `id` column that is not `int` or `serial` typed; use value of that as rowname.
+4. Otherwise, append value of shortest key with `:` and use that as rowname.
+
 ## Column
 
 ### Displayname
@@ -69,8 +78,13 @@ NOTE: If the outcome of one of these step is a `null` or empty value, use `show_
 
 #### Value
 
+Since foreign key is representing a row in another table, it's value should reflect that. Therefore the logic is:
 
-NOTE: If the outcome of one of these step is a `null` or empty value, use `show_nulls` defined in [`display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display) to determine the null value.
+1. Use table's [rowname](#rowname).
+2. If rowname was empty, append foreign key constituent column values with `:`, i.e. `col_1:col_2` where `col_1` and `col_2` are value of foreign key columns.
+
+NOTE: 
+1. If the outcome of one of these step is a `null` or empty value, use `show_nulls` defined in [`display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2015-display) to determine the null value.
 
 #### Sort
 1. If `column_order` in [`foreign key` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-foreign-key) is available, use it.
