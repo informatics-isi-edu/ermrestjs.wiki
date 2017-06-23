@@ -45,7 +45,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
    
 # Mustache Templating
 
-The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates).
+The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates). Once templating is done, the returned string is passed to the markdown renderer. To learn about the markdown syntax please refer to the [markdown Formatting](#markdown-formatting) section.
 
 ## Variables
 
@@ -204,7 +204,7 @@ To make sure that you handle above case, wrap properties which can be null insid
 
 # Markdown Formatting
 
-Once templating is done, the returned string is passed to the markdown renderer. The renderer uses the default markdown syntax with some more features.
+The renderer that we use, supports the default markdown syntax with some more features. Please refer to [markdown reference sheet](http://commonmark.org/help/) for markdown syntax. Following are the extra features with some examples.
 
 ### 1. To render a link
 
