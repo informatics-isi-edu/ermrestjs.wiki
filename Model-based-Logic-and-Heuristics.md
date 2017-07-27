@@ -6,10 +6,28 @@
 
 ## Terminology
 
-- **Reference**: This object encapsulates the underlying reference to server-side resources. These resources belong to a  Table (Reference represents a table), but are not necessarily all the columns or rows that are available in the database for that table. References are represented by an ERMrest URI. [Find out more](https://github.com/informatics-isi-edu/ermrestjs/blob/master/doc/api.md#ERMrest.Reference)
+- **Reference**: 
+
+    This object encapsulates the underlying reference to server-side resources. These resources belong to a  Table (Reference represents a table), but are not necessarily all the columns or rows that are available in the database for that table. References are represented by an ERMrest URI. Find out more about the API in [here](https://github.com/informatics-isi-edu/ermrestjs/blob/master/doc/api.md#ERMrest.Reference).
+
 - **Related Reference**:
-- **Column**: 
+
+    As its name suggests, a Related Reference is defined based on a relationship with another reference. Let's assume that current Reference (`R1`) is encapsulating the Table `T1`. Then related References for this `R1` encapsulates all the tables that have foreign key to `T1`. 
+
+    Current implementation of related references also supports [associative entities](https://en.wikipedia.org/wiki/Associative_entity) which are entities in another table that establish _many-to-many_ relationships between entities. To illustrate this, let's assume table `A` has two foreign keys, one to table `B` and another to `C` (`B <- A -> C`). Then we can say that `C` and `B` are in associative relationship and for a reference that encapsulates `B`, a reference that encapsulates `C` is a related reference. Table `A` must have the following properties to be counted as associative table:
+    1. Should have only two foreign keys (binary).
+    2. Must have a unique constraint key of the foreign key columns.
+    3. Cannot have any other unique constraint key (As an exception to this rule, table can have an extra key that is made of one `serial` type column.).
+
+- **Column**:  
+    Actual column in the database.
+
 - **Pseudo-Column**:
+    Pseudo column has been used when we want to add something to the list of columns that is not an actual database column. `PseudoColumn` usually encapsulate one or more columns. Current Pseudo-Column types are:
+    1. Foreign Key
+    2. Key
+    3. Inbound Foreign Key
+
 - **Alternative Table**:
 
 ## Columns List
