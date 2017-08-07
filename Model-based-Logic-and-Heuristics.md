@@ -89,10 +89,10 @@ NOTE: If the outcome of one of these step is a `null` or empty value, use `show_
 #### Displayname
 1. If `to_name` in [`foreign key` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-foreign-key) is available, use it as the displayname.
 2. Otherwise,
-  1. If foreign key is simple, use columns' displayname.
-    - If constituent column of foreign key is part of other foreign keys, use column's displayname disambiguated with table's displayname, i.e. `col_1 (table_1)`.
-  1. Otherwise, use table's displayname.
-    - If there are multiple composite foreign keys without `to_name` to the table, use table's displayname disambiguated with columns' displayname, i.e. `table_1 (col_1, col_2)`.
+   1. If foreign key is simple, use columns' displayname.
+      - If constituent column of foreign key is part of other foreign keys, use column's displayname disambiguated with table's displayname, i.e. `col_1 (table_1)`.
+   2. Otherwise, use table's displayname.
+      - If there are multiple composite foreign keys without `to_name` to the table, use table's displayname disambiguated with columns' displayname, i.e. `table_1 (col_1, col_2)`.
 
 #### Value
 
