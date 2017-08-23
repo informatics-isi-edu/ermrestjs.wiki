@@ -476,6 +476,7 @@ The following markdown pattern turns a bock of text, to a gray bold bubble with 
 
 ### 10. To Render a video
 The following markdown pattern turns a video URL, to a playable video content.
+
 Without any attributes (eg: height and width)
 ```html
 ::: video [CAPTION]({{{http://techslides.com/demos/sample-videos/small.mp4}}})\n:::
