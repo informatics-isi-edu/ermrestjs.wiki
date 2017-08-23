@@ -476,7 +476,39 @@ The following markdown pattern turns a bock of text, to a gray bold bubble with 
 
 ### 10. To Render a video
 The following markdown pattern turns a video URL, to a playable video content.
+Without any attributes (eg: height and width)
+```html
+::: video [CAPTION]({{{http://techslides.com/demos/sample-videos/small.mp4}}})\n:::
+# OUTPUT:
+<video controls>
+      <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+</video>
+```
 
-```sh
-"markdown_pattern": "::: video [CAPTION]({{{url}}}){height=500 width=600 loop} \n:::"
-# OUTPUT: "<video controls loop><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video>"
+With attributes width=400, height=300
+```html
+::: video [CAPTION]({{{http://techslides.com/demos/sample-videos/small.mp4}}}){width=400 height 300}\n:::
+# OUTPUT:
+<video controls width=400 height=300>
+      <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+</video>
+```
+
+With attributes like muted, autoplay, autoload
+```html
+::: video [CAPTION]({{{http://techslides.com/demos/sample-videos/small.mp4}}}){autoload muted}\n:::
+# OUTPUT:
+<video controls autoload muted>
+      <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+</video>
+```
+
+If you provide any invalid attribute to the attribute list, those will be simply ignored
+```html
+::: video [CAPTION]({{{http://techslides.com/demos/sample-videos/small.mp4}}}){preplay mute}\n:::
+`preplay and mute being invalid attribute`
+# OUTPUT:
+<video controls>
+      <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+</video>
+```
