@@ -42,7 +42,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
      * [Iframe with iframe class, style, caption class and style](#iframe-with-iframe-class-style-caption-class-and-style)
    * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
    * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
-   * [To Render a video](10-to-render-a-video)
+   * [To Render a video](#10-to-render-a-video)
    
 # Mustache Templating
 
