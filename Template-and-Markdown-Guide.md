@@ -42,6 +42,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
      * [Iframe with iframe class, style, caption class and style](#iframe-with-iframe-class-style-caption-class-and-style)
    * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
    * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
+   * [To Render a video](10-to-render-a-video)
    
 # Mustache Templating
 
@@ -472,3 +473,10 @@ The following markdown pattern turns a bock of text, to a gray bold bubble with 
 **some bold term**{.vocab}
 # OUTPUT: <strong class="vocab">some bold term</strong>
 ```
+
+### 10. To Render a video
+The following markdown pattern turns a video URL, to a playable video content.
+
+```sh
+"markdown_pattern": "::: video [CAPTION]({{{url}}}){height=500 width=600 loop} \n:::"
+# OUTPUT: "<video controls loop><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video>"
