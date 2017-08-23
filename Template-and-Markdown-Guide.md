@@ -513,3 +513,13 @@ If you provide any invalid attribute to the attribute list, those will be simply
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
 </video>
 ```
+
+Valid attributes after a set of invalid attributes will be used while templating
+```html
+::: video [CAPTION]({{{http://techslides.com/demos/sample-videos/small.mp4}}}){muted=3 height=300}\n:::
+`muted beign a boolean swtich for video tag, muted=3 makes it an invalid attribute but height is treated as a valid attribute here`
+# OUTPUT:
+<video controls height=300>
+      <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+</video>
+```
