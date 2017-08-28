@@ -478,7 +478,7 @@ The following markdown pattern turns a bock of text, to a gray bold bubble with 
 
 Without any attributes (eg: height and width)
 ```html
-::: video []({{{http://techslides.com/demos/sample-videos/small.mp4}}})\n:::
+::: video [](http://techslides.com/demos/sample-videos/small.mp4)\n:::
 # OUTPUT:
 <video controls>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
@@ -487,7 +487,7 @@ Without any attributes (eg: height and width)
 
 With attributes width=400, height=300
 ```html
-::: video []({{{http://techslides.com/demos/sample-videos/small.mp4}}}){width=400 height 300}\n:::
+::: video [](http://techslides.com/demos/sample-videos/small.mp4){width=400 height 300}\n:::
 # OUTPUT:
 <video controls width=400 height=300>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
@@ -496,7 +496,7 @@ With attributes width=400, height=300
 
 With attributes like muted, autoplay, autoload
 ```html
-::: video []({{{http://techslides.com/demos/sample-videos/small.mp4}}}){autoload muted}\n:::
+::: video [](http://techslides.com/demos/sample-videos/small.mp4){autoload muted}\n:::
 # OUTPUT:
 <video controls autoload muted>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
@@ -505,7 +505,7 @@ With attributes like muted, autoplay, autoload
 
 If you provide any invalid attribute to the attribute list, those will be simply ignored
 ```html
-::: video []({{{http://techslides.com/demos/sample-videos/small.mp4}}}){preplay mute}\n:::
+::: video [](http://techslides.com/demos/sample-videos/small.mp4){preplay mute}\n:::
 `preplay and mute being invalid attribute`
 # OUTPUT:
 <video controls>
@@ -515,7 +515,7 @@ If you provide any invalid attribute to the attribute list, those will be simply
 
 Valid attributes after a set of invalid attributes will be used while templating
 ```html
-::: video []({{{http://techslides.com/demos/sample-videos/small.mp4}}}){muted=3 height=300}\n:::
+::: video [](http://techslides.com/demos/sample-videos/small.mp4){muted=3 height=300}\n:::
 `muted beign a boolean swtich for video tag, muted=3 makes it an invalid attribute but height is treated as a valid attribute here`
 # OUTPUT:
 <video controls height=300>
