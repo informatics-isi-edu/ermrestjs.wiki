@@ -476,52 +476,68 @@ The following markdown pattern turns a bock of text, to a gray bold bubble with 
 
 ### 10. To Render a video
 ```
-markdown syntax: ::: video [<caption>](<source>)[{attribute list}] \n:::
-<caption> : The caption provides a short description of the video
-<source> : The address to the location of the video
-<attribute list>: The attributes supported will be (height, width, preload, loop, muted, autoload)
+markdown syntax: '::: video [<caption>](<source>)[{attribute list}] \n:::'
 ```
-Without any attributes (eg: height and width)
+- **caption**: The caption provides a short description of the video
+- **source**: The address to the location of the video
+- **attribute list:** The attributes supported will be (height, width, preload, loop, muted, autoload)
+    - height: Sets the height of the video player
+    - width: Sets the width of the video player
+    - preload: Specifies if and how the author thinks the video should be loaded when the page loads
+    - loop: Specifies that the video will start over again, every time it is finished
+    - muted: Specifies that the audio output of the video should be muted
+
+**Examples**
+- Without any attributes
 ```html
-::: video [](http://techslides.com/demos/sample-videos/small.mp4)\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4)\n:::
+
 # OUTPUT:
+<p>This is sample video</p>
 <video controls>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
 </video>
 ```
 
-With attributes width=400, height=300
+- With attributes width=400, height=300
 ```html
-::: video [](http://techslides.com/demos/sample-videos/small.mp4){width=400 height 300}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){width=400 height 300}\n:::
+
 # OUTPUT:
+<p>This is sample video</p>
 <video controls width=400 height=300>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
 </video>
 ```
 
-With attributes like muted, autoplay, autoload
+- With boolean attributes muted, autoload, loop, preload
 ```html
-::: video [](http://techslides.com/demos/sample-videos/small.mp4){autoload muted}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){autoload muted loop preload}\n:::
+
 # OUTPUT:
-<video controls autoload muted>
+<p>This is sample video</p>
+<video controls autoload muted loop preload>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
 </video>
 ```
-
-If you provide any invalid attribute to the attribute list, those will be simply ignored
+- With invalid attributes
+Invalid attributes provided to the attribute list will be simple ignored.
 ```html
-::: video [](http://techslides.com/demos/sample-videos/small.mp4){preplay mute}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){preplay mute}\n:::
 `preplay and mute being invalid attribute`
+
 # OUTPUT:
+<p>This is sample video</p>
 <video controls>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
 </video>
 ```
 
-Valid attributes after a set of invalid attributes will be used while templating
+- Valid attributes after a set of invalid attributes will be used while templating
 ```html
-::: video [](http://techslides.com/demos/sample-videos/small.mp4){muted=3 height=300}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){muted=3 height=300}\n:::
 `muted beign a boolean swtich for video tag, muted=3 makes it an invalid attribute but height is treated as a valid attribute here`
+
 # OUTPUT:
 <video controls height=300>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
