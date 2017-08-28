@@ -467,14 +467,6 @@ You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsan
 
 ### 9. To Render a block as vocabulary
 
-```
-markdown syntax: ::: video [<caption>]{<source>}[{attribute list}] \n:::
-<caption> : 
-<source> : 
-<attribute list>: 
-```
-
-
 The following markdown pattern turns a bock of text, to a gray bold bubble with color blue.
 
 ```sh
@@ -483,7 +475,12 @@ The following markdown pattern turns a bock of text, to a gray bold bubble with 
 ```
 
 ### 10. To Render a video
-
+```
+markdown syntax: ::: video [<caption>](<source>)[{attribute list}] \n:::
+<caption> : The caption provides a short description of the video
+<source> : The address to the location of the video
+<attribute list>: The attributes supported will be (height, width, preload, loop, muted, autoload)
+```
 Without any attributes (eg: height and width)
 ```html
 ::: video [](http://techslides.com/demos/sample-videos/small.mp4)\n:::
