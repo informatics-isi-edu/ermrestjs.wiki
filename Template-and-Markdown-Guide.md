@@ -467,6 +467,14 @@ You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsan
 
 ### 9. To Render a block as vocabulary
 
+```
+markdown syntax: ::: video [<caption>]{<source>}[{attribute list}] \n:::
+<caption> : 
+<source> : 
+<attribute list>: 
+```
+
+
 The following markdown pattern turns a bock of text, to a gray bold bubble with color blue.
 
 ```sh
