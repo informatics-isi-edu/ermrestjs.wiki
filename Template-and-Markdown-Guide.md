@@ -539,6 +539,7 @@ Invalid attributes provided to the attribute list will be simple ignored.
 `muted beign a boolean swtich for video tag, muted=3 makes it an invalid attribute but height is treated as a valid attribute here`
 
 # OUTPUT:
+<p>This is sample video</p>
 <video controls height=300>
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
 </video>
