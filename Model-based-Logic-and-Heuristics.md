@@ -27,8 +27,11 @@
     1. Foreign Key
     2. Key
     3. Inbound Foreign Key
+    4. Asset
 
 - **Alternative Table**:
+
+- **Facet Column**: The facets that will be displayed for filtering the results.
 
 ## Columns List
 
