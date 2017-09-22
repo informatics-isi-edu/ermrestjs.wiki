@@ -41,7 +41,7 @@ Even if we are faceting on a vocabulary concept and just want the user to pick v
 ### entity v.s. scalar facet
  If the facet can be treated as entity (the column that is being used for facet is key of the table), setting `entity` attribute to `false` will force the facet to show scalar mode.
 
-    "entity": true
+    "entity": false
 
 ### Displayname
 
