@@ -10,10 +10,10 @@ The overall structure of filters is as follows. Each facet term combines a data 
 
 <TERM>:     { <logical-operator>: <TERMSET> } 
             or
-            { "source": <data-source>, <constraint(s)> }
+            { "source": <data-source>, <constraint(s)>, <extra-attribute(s)> }
 ```
 
-In the following sections each of location operators, data source, and constraints are explained.
+In the following sections each of location operators, data source, constraints, and extra attributes are explained. You can also find some examples at the end of this document.
 
 ## Logical operators
 
@@ -38,24 +38,20 @@ Even if we are faceting on a vocabulary concept and just want the user to pick v
 
 > Based on this, we are not supporting filtering on foreign keys with composite keys.
 
-### entity v.s. scalar facet
- If the facet can be treated as entity (the column that is being used for facet is key of the table), setting `entity` attribute to `false` will force the facet to show scalar mode.
-
-    "entity": false
-
-### Displayname
-
-To change the default displayname of facets, `markdown_name` can be used.
-
-    "markdown_name": "**new name**"
-
 
 ### Specific occurrences of rows
 
-If we ever need to model a set of constraints where the same related entity  row must simultaneously satisfy multiple facet constraints, we could add an optional instance identifier to the path elements:
+If we ever need to model a set of constraints where the same related entity  row must simultaneously satisfy multiple facet constraints, we could add these optional instance identifier to the path elements:
 
-    [{"alias": "child A", "inbound": ["S1", "FK1"]}, "Column2"]
-    [{"alias": "child A", "inbound": ["S1", "FK1"]}, "Column3"]
+- `"context"` which can reference a table instance alias other than the default which is the one immediately left of it in the path.  This is analogous to the `$Alias` path reset notation in ERMrest join paths.
+
+- `"alias"` which can assign an alias to the newly joined table instance.  This is analogous to the `Alias:=` binding notation in ERMrest join paths.
+
+So, a completely explicit path example might look like this in the future:
+
+    [{"inbound": ["S1", "FK1"], "alias": "A"}, {"context": "A", "outbound": ["S2", "FK2"]}, "My Column"]
+
+the binding and use of "A" above wouldn't actually change the meaning unless another facet definition also included the same first element, in which case they would both share the same table instance "A" instead of each one joining on a separate copy via the same foreign key.
 
 When querying ERMrest, we would detect that the same instance ID is in use and map these to constrain the *same* joined table instance in the query. By default, each path element without a pre-assigned ID should get a new, unique ID assigned. Thus, every source path would imply a different joined table instance for each separate constraint.
 
@@ -77,13 +73,28 @@ Conceptually, this should correspond to three possible syntactic forms:
 
 A half-open range might be `{"min" lower}` or `{"max": upper}`.
 
-### Mix-ins
+## Extra Attributes
 
+
+
+#### entity v.s. scalar facet
+ If the facet can be treated as entity (the column that is being used for facet is key of the table), setting `entity` attribute to `false` will force the facet to show scalar mode.
+
+    "entity": false
+
+#### Mix-ins
 If a multi-modal facet control UX is available, we might even mix-in several forms of constraint on the same source. We also probably need a way to specify the preferred `ux_mode` when the facets are first rendered. For now, these options are `choices`, `search`, or `range`. We can change these values when we are done withe the UX. :
 
     {"source": "Column1", "choices": ["outlier"], "search": ["sub"], "ranges": [{"min": "xylephone"], "ux mode":"choices"}
 
 The mixing of several constraints would be disjunctive to be consistent with the disjunctive list of options in each constraint.
+
+
+#### Displayname
+
+To change the default displayname of facets, `markdown_name` can be used.
+
+    "markdown_name": "**new name**"
 
 
 
