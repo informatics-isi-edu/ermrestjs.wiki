@@ -520,6 +520,12 @@ markdown syntax: '::: video [<caption>](<source>)[{attribute list}] \n:::'
       <source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
 </video>
 ```
+- To put the video caption at bottom or top, use the `pos` attribute (bootom or top)
+```html
+::: video [My Caption](http://techslides.com/demos/sample-videos/small.mp4){pos=bottom loop preload}\n:::
+# Output:
+<figure><video controls><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video><figcaption>My Caption</figcaption></figure>
+```
 - With invalid attributes
 Invalid attributes provided to the attribute list will be simple ignored.
 ```html
