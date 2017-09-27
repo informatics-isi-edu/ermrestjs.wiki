@@ -480,12 +480,13 @@ markdown syntax: '::: video [<caption>](<source>)[{attribute list}] \n:::'
 ```
 - **caption**: The caption provides a short description of the video
 - **source**: The address to the location of the video
-- **attribute list:** The attributes supported will be (height, width, preload, loop, muted, autoload)
+- **attribute list:** The attributes supported will be (height, width, preload, loop, muted, autoload, pos)
     - height: Sets the height of the video player
     - width: Sets the width of the video player
     - preload: Specifies if and how the author thinks the video should be loaded when the page loads
     - loop: Specifies that the video will start over again, every time it is finished
     - muted: Specifies that the audio output of the video should be muted
+    - pos: Specifies where the caption of video should appear (`top` or `bottom`)
 
 **Examples**
 - Without any attributes
