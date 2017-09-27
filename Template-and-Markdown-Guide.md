@@ -525,6 +525,7 @@ markdown syntax: '::: video [<caption>](<source>)[{attribute list}] \n:::'
 ```
 - To put the video caption at bottom or top, use the `pos` attribute (bootom or top)
 ```html
+
 ::: video [My Caption](http://techslides.com/demos/sample-videos/small.mp4){pos=bottom loop preload}\n:::
 # Output:
 <figure>
