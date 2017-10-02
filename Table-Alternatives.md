@@ -33,7 +33,11 @@ If the annotation was not defined, ermrsetjs will apply the following logic for 
         - If we don't have any alternative tables for `detailed` context: Create facets for related entities of the main table.
         - If we have alternative table defined for `detailed` context: Since alternative tables don't have any related entities, no extra facet control will be added.
 
-As an example, take a look at the following schema definition. In this example, table `base` has a related table `related_table`, and an alternative table in `compact` context called `compact alt`. As you can see, we have defined the facet list on the alternative table, and the path starts from `compact alt`.
+As an example, take a look at the following schema definition. In this example, table `base` has a related table `related_table`, and an alternative table in `compact` context called `compact alt`. As you can see, we have defined the facet list on the alternative table, and the path starts from `compact alt`. This is the facet list that would be created in different scenarios:
+
+1. [Current scenario](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) - `related_ID` (`related_table` table) - `compact col` (`comp alt` table)
+2. [Without faceting annotation, having alternative table for `detailed`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34155/schema:base):`compact col` (`comp alt` table)
+2. [Without faceting annotation, without alternative table for `detailed`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34150/schema:base): `compact col` (`comp alt` table) - `related_ID` (`related_table` table).
 
 ```json
 {
