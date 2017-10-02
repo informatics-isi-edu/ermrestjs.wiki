@@ -29,9 +29,9 @@ In chaise, we are using `compact` context for recordset app, which has the facet
 If the annotation was not defined, ermrsetjs will apply the following logic for generating the facet list:
 
    1. Create facet for visible columns in `compact` context.
-2. Create facet for related entities in `detailed` context. 
+   2. Create facet for related entities in `detailed` context. 
         - If we don't have any alternative tables for `detailed` context: Create facets for related entities of the main table.
-        - If we have alternative table defined for `detailed` context: Since alternative tables don't have any related entites, no facet extra control will be added.
+        - If we have alternative table defined for `detailed` context: Since alternative tables don't have any related entites, no extra facet control will be added.
 
 As an example, take a look at the following schema definition. In this example, table `base` has a related table `related_table`, and an alternative table in `compact` context called `compact alt`. As you can see, we have defined the facet list on the alternative table, and the path starts from `compact alt`.
 
