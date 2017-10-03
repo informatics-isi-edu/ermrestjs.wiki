@@ -190,6 +190,8 @@ As an example, take a look at the following schema definition. In this example, 
 
 Entity Relationship Diagram:
 ![ER Diagram 02](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_1_1.png)
+
+
 Facet List for table `main`:
 ```json
 "filter": {
@@ -198,7 +200,11 @@ Facet List for table `main`:
     ]
 }
 ```
-Since we're going to show the table in `compact/select`, instead of seeing `base`, you will see `compact alt` in your list of facets. ERMrestjs is capable of doing this automatically since we defined our filter based on the key column that is being used by alternative table. Therefore in the following scenario, ERMrestjs cannot change the table and will just ignore this entry from facet list.
+
+Since we're going to show the table in `compact/select`, instead of seeing `base`, you will see `compact alt` in your list of facets. ERMrestjs is capable of doing this automatically since we defined our filter based on the key column that is being used by alternative table. 
+
+**In-valid facet source path**
+In the following scenario, ERMrestjs cannot change the table and will just ignore this entry from facet list.
 
 ![ER Diagram 03](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_1_2.png)
 ```json
@@ -209,7 +215,7 @@ Since we're going to show the table in `compact/select`, instead of seeing `base
 }
 ```
 
-#### Scenario 2: Table With Alternative For compact/select, Facet on Another Alternative Table
+#### Scenario 2: Table With Alternative For compact/select, Facet on Another Alternative Table (Not supported)
 
 Entity Relationship Diagram:
 ![ER Diagram 04](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_3.png)
@@ -222,7 +228,7 @@ Entity Relationship Diagram:
 ```
 In this scenario, we are faceting based on `detailed alt` table. ERMrestjs is not supporting this case, and if encounters this scenario will ignore this entry from facet list.
 
-#### Scenario 3: Table Without Alternative For compact/select, Facet on Another Alternative Table
+#### Scenario 3: Table Without Alternative For compact/select, Facet on Another Alternative Table (Not supported)
 
 Entity Relationship Diagram:
 ![ER Diagram 04](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_2.png)
@@ -234,3 +240,5 @@ Entity Relationship Diagram:
 }
 ```
 In this scenario, we are faceting based on `detailed alt` table. ERMrestjs is not supporting this case, and if encounters this scenario will ignore this entry from facet list.
+
+**All not-supported cases and invalid cases will be ignored!**
