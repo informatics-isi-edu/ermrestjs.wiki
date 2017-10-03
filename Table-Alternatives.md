@@ -39,9 +39,9 @@ If the annotation was not defined, ermrsetjs will apply the following heuristics
 
 As an example, take a look at the following schema definition. In this example, table `base` has a related table `related_table`, and an alternative table in `compact` context called `compact alt`. As you can see, we have defined the facet list on the alternative table, and the path starts from `compact alt`. This is the facet list that would be created in different scenarios:
 
-1. [Current scenario](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) , `related_ID` (`related_table` table) , `compact col` (`comp alt` table) 
+1. [With faceting annotation, having alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) , `related_ID` (`related_table` table) , `compact col` (`comp alt` table) 
 2. [Without faceting annotation, having alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34155/schema:base):`compact col` (`comp alt` table)
-2. [Without faceting annotation, without alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34150/schema:base): `compact col` (`comp alt` table) , `related_ID` (`related_table` table). [Aref: if alternative table is not defined, then shouldn't the columns are from the base table? yes, but it's not implemented yet!]
+2. [Without faceting annotation, without alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34150/schema:base): `compact col` (`comp alt` table) , `related_ID` (`related_table` table). [Aref: if alternative table is not defined, then shouldn't the columns are from the base table?]
 
 ![ER Diagram 01](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_main.png)
 
