@@ -39,7 +39,7 @@ If the annotation was not defined, ermrsetjs will apply the following heuristics
 
 As an example, take a look at the following schema definition. In this example, table `base` has a related table `related_table`, and an alternative table in `compact` context called `compact alt`. As you can see, we have defined the facet list on the alternative table, and the path starts from `compact alt`. This is the facet list that would be created in different scenarios:
 
-1. [Current scenario](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) - `related_ID` (`related_table` table) - `compact col` (`comp alt` table) [aref: I am confused about the `-`.. Is this the same as `,`? If so, either use `,` or turn them into a bullet list.]
+1. [Current scenario](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) - `related_ID` (`related_table` table) - `compact col` (`comp alt` table) [aref: I am confused about the `-` symbol. Is this the same as `,`? If so, either use `,` or turn them into a bullet list. Question2: this scenario should not be listed in the document, correct?]
 2. [Without faceting annotation, having alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34155/schema:base):`compact col` (`comp alt` table)
 2. [Without faceting annotation, without alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34150/schema:base): `compact col` (`comp alt` table) - `related_ID` (`related_table` table). [Aref: if alternative table is not defined, then shouldn't the columns are from the base table?]
 
