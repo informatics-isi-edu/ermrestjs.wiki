@@ -22,20 +22,26 @@ Some of the ERMrestjs APIs are working based on relationship of different tables
 
 ## Faceting
 
-In chaise, we are using `compact` context for recordset app, which has the faceting features. If you have defined an alternative table for `compact` context and navigate to the base table, the facet list comes from the list defined on the alternative table. Therefore you have to define the facet list on the alternative table.
+### An alternative table is defined for the main entity (e.g. the result set table)
 
-If the annotation was not defined, ermrsetjs will apply the following logic for generating the facet list:
+In chaise, we are using `compact` context for recordset app, which has the faceting features. If you have defined an alternative table for the `compact` context and navigate to the base table, the facet list comes from the list defined on the alternative table. Therefore you have to define the facet list on the **alternative table**. The facet list on the base table will be ignored.
 
-   1. Create facet for visible columns in `compact` context.
-   2. Create facet for related entities in `detailed` context. 
-        - If we don't have any alternative tables for `detailed` context: Create facets for related entities of the main table.
-        - If we have alternative table defined for `detailed` context: Since alternative tables don't have any related entities, no extra facet control will be added.
+The `filter` context is not supported under the `alternative-table` annotation.
+
+If the annotation was not defined, ermrsetjs will apply the following heuristics for generating the facet list:
+
+   1. Create facets for visible columns in `compact` context. Columns participating in outbound fks will be presented as an entity facet (instead of scalar facet). [Aref: check this]
+   2. Create facets for related entities in `detailed` context. For each of the related tables R, 
+        - If there isn't an alternative table defined for `detailed` context: Create an entity facet based on R.
+        - If there is an alternative table defined for `detailed` context: Since alternative tables don't have any related entities, no extra facet control will be added (until we change the heuristics to automatically derived proper related tables based on the base table mentioned above).
+
+#### Example
 
 As an example, take a look at the following schema definition. In this example, table `base` has a related table `related_table`, and an alternative table in `compact` context called `compact alt`. As you can see, we have defined the facet list on the alternative table, and the path starts from `compact alt`. This is the facet list that would be created in different scenarios:
 
-1. [Current scenario](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) - `related_ID` (`related_table` table) - `compact col` (`comp alt` table)
-2. [Without faceting annotation, having alternative table for `detailed`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34155/schema:base):`compact col` (`comp alt` table)
-2. [Without faceting annotation, without alternative table for `detailed`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34150/schema:base): `compact col` (`comp alt` table) - `related_ID` (`related_table` table).
+1. [Current scenario](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) - `related_ID` (`related_table` table) - `compact col` (`comp alt` table) [aref: I am confused about the `-`.. Is this the same as `,`? If so, either use `,` or turn them into a bullet list.]
+2. [Without faceting annotation, having alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34155/schema:base):`compact col` (`comp alt` table)
+2. [Without faceting annotation, without alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34150/schema:base): `compact col` (`comp alt` table) - `related_ID` (`related_table` table). [Aref: if alternative table is not defined, then shouldn't the columns are from the base table?]
 
 ```json
 {
@@ -172,3 +178,6 @@ As an example, take a look at the following schema definition. In this example, 
     }
 }
 ```
+### A related table has an alternative table defined [Aref: fill in the detail]
+
+#### Example:
