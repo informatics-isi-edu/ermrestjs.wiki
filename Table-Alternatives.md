@@ -31,7 +31,7 @@ The following sections are based on this Entity Relationship diagram, and also t
 ```json
 "tag:isrd.isi.edu,2016:table-alternatives": {
     "compact": [ "schema", "compact alt"],
-    "compact": [ "schema", "detailed alt"]
+    "detailed": [ "schema", "detailed alt"]
 }
 ```
 Therefore we have to show `compact alt` in `compact`, and `detailed alt` in `detailed` context.
@@ -96,7 +96,7 @@ In our example for 2.1, with no facet annotation, you will see two facets:  `com
 ```json
 "tag:isrd.isi.edu,2016:table-alternatives": {
     "compact": [ "schema", "compact alt"],
-    "compact": [ "schema", "detailed alt"]
+    "detailed": [ "schema", "detailed alt"]
 }
 ```
 
