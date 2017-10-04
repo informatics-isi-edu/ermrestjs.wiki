@@ -51,7 +51,7 @@ The following is an example of how we can define facet annotation in alternative
                     "markdown_name": "Column in Main Table"
                 },
                 {
-                    "source": [{"outbound": ["schema", "fk1"]},  {"inbound": ["schema", "fk3"]}, "related_ID"], 
+                    "source": [{"outbound": ["schema", "fk1"]},  {"inbound": ["schema", "fk3"]}, "baseID"], 
                     "markdown_name": "Related Entity"
                 },
                 {
@@ -63,7 +63,7 @@ The following is an example of how we can define facet annotation in alternative
     }
 }
 ```
-This will result in showing three facets: `col` (from `base` table), `related_ID` (from `related_table` table) , `compact col` (from `comp alt` table).
+This will result in showing three facets: `col` (from `base` table), `baseID` (from `related_table` table) , `compact col` (from `comp alt` table).
 
 #### Scenario 2 - Heuristics (Without Faceting annotation)
 
@@ -74,7 +74,7 @@ If the annotation was not defined, ermrsetjs will apply the following heuristics
         - If there isn't an alternative table defined for `detailed` context: Create an entity facet based on R.
         - If there is an alternative table defined for `detailed` context: Since alternative tables don't have any related entities, no extra facet control will be added (until we change the heuristics to automatically derived proper related tables based on the base table mentioned above).
 
-Hence, in our given example if you don't use facet annotation you will see two facets:  `compact col` (from `comp alt` table), `related_ID` (from `related_table` table).
+Hence, in our given example if you don't use facet annotation you will see two facets:  `compact col` (from `comp alt` table), `baseID` (from `related_table` table).
 
 #### Scenario 3 - Heuristics (Without Faceting annotation), With Alternative Table for `detailed`
 
