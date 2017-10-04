@@ -15,6 +15,17 @@ The following are constraints for alternative tables:
 - Alternative tables should not be considered as related entities of the base table.
 - Since alternative table cannot have any inbound foreignkeys, the related entities for an alternative table always returns an empty list (In the future we can change this behavior to return the related entities of the base table).
 
+## Understanding Recordset
+
+To understand the impact of different annotations and heuristics, it is helpful to imagine that the `recordset` application proceeds with a sequence of decisions:
+
+1. The application is started on a given tablename encoded in the URL.
+2. If the tablename in the URL has an alternative table declared for the `compact` context, the application presents results from this alternative table instead of the base table named in the URL.
+3. The visible columns annotation for the `filter` context of the results table is consulted to populate the filtering sidebar, and heuristics are applied to the results table if no matching annotation is found.
+   - So, if a `compact` alternative table is being presented, facets are chosen for this alternative table.
+4. All facet definitions MUST be expressed in terms of the results table from which they are derived. I.e. the `source` of the facet MUST be a column of the result table or a path beginning with a foreign key connected to the result table.
+   - Since alternative tables have only one foreign key, a facet path from an alternative table MUST first traverse the foreign key connecting it to the base table, then continue on any further path through the model as desired.
+5. Each facet which is in entity-selection mode will consider the `compact/select` context presentation instructions of the facet table (e.g. the rightmost table in the facet's source path). This MAY introduce another alternative table used to present the choices visible in the facet widget and the entity selection modal.
 
 ## ERMrestJS Restrictions 
 
