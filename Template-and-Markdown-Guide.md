@@ -478,6 +478,8 @@ The following markdown pattern turns a bock of text, to a gray bold bubble with 
 ```
 markdown syntax: '::: video [<caption>](<source>)[{attribute list}] \n:::'
 ```
+**There must be a space before `\n:::`**.
+
 - **caption**: The caption provides a short description of the video
 - **source**: The address to the location of the video
 - **attribute list:** The attributes supported will be (height, width, preload, loop, muted, autoload, pos)
@@ -503,42 +505,42 @@ markdown syntax: '::: video [<caption>](<source>)[{attribute list}] \n:::'
 
 - With attributes width=400, height=300
 ```html
-::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){width=400 height 300}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){width=400 height 300} \n:::
 
 # OUTPUT:
 <figure>
     <figcaption>This is sample video</figcaption>
-    <video controls ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+    <video controls width=400 height=300 ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
     </video>
 </figure>"
 ```
 
 - With boolean attributes muted, autoload, loop, preload
 ```html
-::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){autoload muted loop preload}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){autoload muted loop preload} \n:::
 
 # OUTPUT:
 <figure>
     <figcaption>This is sample video</figcaption>
-    <video controls ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+    <video controls autoload muted loop preload ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
     </video>
 </figure>
 ```
 - To put the video caption at bottom or top, use the `pos` attribute (bootom or top)
 ```html
 
-::: video [My Caption](http://techslides.com/demos/sample-videos/small.mp4){pos=bottom loop preload}\n:::
+::: video [My Caption](http://techslides.com/demos/sample-videos/small.mp4){pos=bottom loop preload} \n:::
 # Output:
 <figure>
-    <figcaption>My Caption</figcaption>
-    <video controls ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+    <video controls loop preload><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
     </video>
+    <figcaption>My Caption</figcaption>
 </figure>
 ```
 - With invalid attributes
 Invalid attributes provided to the attribute list will be simple ignored.
 ```html
-::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){preplay mute}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){preplay mute} \n:::
 `preplay and mute being invalid attribute`
 
 # OUTPUT:
@@ -551,13 +553,13 @@ Invalid attributes provided to the attribute list will be simple ignored.
 
 - Valid attributes after a set of invalid attributes will be used while templating
 ```html
-::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){muted=3 height=300}\n:::
+::: video [This is sample video](http://techslides.com/demos/sample-videos/small.mp4){muted=3 height=300} \n:::
 `muted beign a boolean swtich for video tag, muted=3 makes it an invalid attribute but height is treated as a valid attribute here`
 
 # OUTPUT:
 <figure>
     <figcaption>This is sample video</figcaption>
-    <video controls ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
+    <video controls height=300 ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4">
     </video>
 </figure>
 ```
