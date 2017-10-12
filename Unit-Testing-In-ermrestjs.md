@@ -188,11 +188,12 @@ expect([schema, catalog, 213]).toHaveSameItems([schema, 213, catalog], true);
 
 # How To Run Tests
 
-Before running the test cases you need to set `ERMREST_URL` and `AUTH_COOKIE`  environment variables.
+Before running the test cases you need to set `ERMREST_URL`, `AUTH_COOKIE`, and `RESTRICTED_AUTH_COOKIE`  environment variables.
 
 ```sh
 export ERMREST_URL=YOUR_ERMREST_URL
 export AUTH_COOKIE=YOUR_ERMREST_COOKIE
+export RESTRICTED_AUTH_COOKIE=YOUR_SECOND_USER_ERMREST_COOKIE
 ```
 
 To execute test case run the following command
@@ -218,6 +219,7 @@ $ node test/jasmine-runner.js
 ```sh
 export ERMREST_URL="https://dev.isrd.isi.edu/ermrest" # No trailing `/`
 export AUTH_COOKIE="webauthn=PutYourCookieHere;"; # You have to put `webauthn=` at the beginging and `;` at the end.
+export RESTRICTED_AUTH_COOKIE="webauthn=AnotherCookie;"
 ```
 
 # Debugging
