@@ -27,6 +27,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
      * [Replacement with null check, disabled escaping and url encoding](#4-replacement-with-null-check-disabled-escaping-and-url-encoding---namename)
      * [Replacement with negated null check](#5-replacement-with-negated-null-check---namename)
      * [Null Handling](#6-null-handling)
+     * [Using Pre-defined Attributes](#using-pre-defined-attributes)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
@@ -201,6 +202,52 @@ To make sure that you handle above case, wrap properties which can be null insid
 
 ```js
  [{{#title}}{{{title}}}{{/title}}{{^title}}No title defined{{/title}}]({{{url}}})
+```
+
+### Using Pre-defined Attributes
+
+Ermrestjs now allows users to access some pre-defined variables in the template environment for ease. You need to make sure that you don't use these variables as column-names in your tables to avoid them being overridden in the environment.  
+
+One of those variable is `$moment`.
+
+#### $moment Usage
+
+`$moment` is a datetime object which will give you access to date and time when the app was loaded. For instance if the app was loaded at Thu Oct 19 2017 16:04:46 GMT-0700 (PDT), it will contain following properties
+
+* date: 19
+* day: 4
+* month: 10
+* year: 2017
+* dateString: Thu Oct 19 2017
+* hours: 16
+* minutes: 4
+* seconds: 14
+* milliseconds: 873
+* timeString: 16:04:46 GMT-0700 (PDT)
+* ISOString: 2017-10-19T23:04:46.873Z
+* GTMString: Thu, 19 Oct 2017 23:04:46 GMT
+* UTCString: Thu, 19 Oct 2017 23:04:46 GMT
+* LocaleDateString: 10/19/2017
+* LocaleTimeString: 4:04:46 PM
+* LocalString: 10/19/2017, 4:04:46 PM
+
+The `$moment` object can be referred directly in the Mustache environment
+
+**Examples**
+```js
+Todays date is {{$moment.month}}/{{$moment.date}}/{{$moment.year}}
+```
+```js
+Current time is {{$moment.hours}}:{{$moment.minutes}}:{{$moment.seconds}}:{{$moment.milliseconds}}
+```
+```js
+UTC datetime is {{$moment.UTCString}}
+```
+```js
+Locale datetime is {{$moment.LocaleString}}
+```
+```js
+ISO datetime is {{$moment.ISOString}}
 ```
 
 # Markdown Formatting
