@@ -28,7 +28,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
      * [Replacement with negated null check](#5-replacement-with-negated-null-check---namename)
      * [Null Handling](#6-null-handling)
      * [Using Pre-defined Attributes](#using-pre-defined-attributes)
-       * [$moment(date) Usage](#$moment-usage)
+       * [$moment(date) Usage](#moment-usage)
 2. [Markdown Templating](#markdown-formatting)
    * [To render a link](#1-to-render-a-link)
    * [To render a download button](#2-to-render-a-download-button)
