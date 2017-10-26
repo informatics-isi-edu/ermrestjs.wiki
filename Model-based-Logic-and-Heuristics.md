@@ -83,7 +83,8 @@ NOTE: If the outcome of one of these step is a `null` or empty value, use `show_
 1. If `column_order` in [`column display` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display) is available, use it.
   1. If its value is false, disable the sort.
   2. Otherwise use the list of provided columns to sort (validate the columns to avoid duplicate and invalid).
-2. Otherwise, sort based on column's actual value.
+2. Otherwise, it column is `json` or `jsonb` type, disable the sort. 
+3. Otherwise, sort based on column's actual value.
 
 ## Pseudo-Column
 
