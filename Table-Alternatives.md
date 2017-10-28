@@ -113,7 +113,7 @@ In our example for 2.1, with no facet annotation, you will see two facets:  `com
 
 Based on the explanation of previous scenario, *since alternative tables don't have any related entities, no extra facet control will be added (until we change the heuristics to automatically derived proper related tables based on the base table mentioned above)*. So you will only see `compact col` (`comp alt` table) in the list of facets.
 
-### Alternative Table in Facet List
+### 2. Alternative Table in Facet List
 
 **In entity mode**, what users will see is some rows from the table that you have defined a path to in the annotation. The context that is being used to generate these rows is **compact/select**. Therefore, if you have defined an alternative table for one of the facet tables in this context, we are going to show the alternative table. 
 
