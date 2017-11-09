@@ -3,6 +3,7 @@
   - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)  
   - [Facets JSON Structure](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure): What the facet filter looks like.
   - [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives): Which scnearios we are supporting.
+  - [ACLs In ERMrestJS and Chaise](https://github.com/informatics-isi-edu/ermrestjs/wiki/ACLs-In-ERMrestJS-and-Chaise)
   - [Model-based Logic and Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Model-based-Logic-and-Heuristics): Heuristic and logic for different models.
 
 - Chaise/ERMrestJS Dev Guides
