@@ -72,10 +72,10 @@ By default ermrestJS returns formatted values for a column. If you need to acces
 To access inner properties of a JSON column just use Mustache block scope.
 
 ```sh
-{{{_user}}
+{{#_user}}
    {{{FirstName}}}
    {{{LastName}}}
-{{{/_user}}
+{{/_user}}
 ```
 
 **NOTE**: Internal properties of a JSON column don't require underscore to be prepended.
