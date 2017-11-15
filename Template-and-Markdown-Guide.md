@@ -71,7 +71,7 @@ By default ermrestJS returns formatted values for a column. If you need to acces
 #### JSON
 To access inner properties of a JSON column just use Mustache block scope.
 
-```sh
+```
 {{#_user}}
    {{{FirstName}}}
    {{{LastName}}}
@@ -84,7 +84,7 @@ To access inner properties of a JSON column just use Mustache block scope.
 
 To access an array column, use the Mustache block scope for the column and access the value with a `.`. The scope works as an iterator if the value is an array.
 
-```sh
+```
 {{#_ids}}
   {{{.}}}
 {{/_ids}}
