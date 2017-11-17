@@ -17,6 +17,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
      * [Variables](#variables)
         * [Usage](#usage)
         * [Raw Values](#raw-values)
+        * [Foreign Key Values](#foreign-key-values)
         * [Disable HTML escaping](#disable-escaping)
         * [Encoding variables for URL manipulation](#encoding-variables-for-url-manipulation)
         * [Escaping Content](#escaping-Content)
@@ -67,6 +68,27 @@ By default ermrestJS returns formatted values for a column. If you need to acces
 
 {{{_user}}}
 ```
+
+### Foreign Key Values
+
+You can access table's outbound foreign key data using `$fkeys` variable. To do so, you can use the constraint name of the foreign key. For instance having `["schema", "constraint"]` as schema-constraint pair for the foreign key, you can use `$fkeys.schema.constraint` to access its attributes. The following are available attributes for foreign keys:
+
+1. `values`: An object containing values of the table that the foreign key refers to. Both formatted and unformatted column values will be available here. For instance `$fkeys.schema.const.values.col1` will give you the formatted value for the `col1` and `$fkeys.schema.const.values._col1` the unformatted.
+2. `rowName`: Row-name of the foreign key.
+3. `uri.detailed`: a uri to the foreign key in `detailed` context (record app).
+
+```
+# Create a link to Foreign key:
+
+{{#$fkeys.schema.constraint}}
+  [{{rowName}}]({{{uri.detailed}}})
+{{/$fkeys.schema.constraint}}
+
+# Access column values of a foreign key:
+
+{{$fkeys.schema.constraint.values.col1}} - {{$fkeys.schema.constraint.values.col2}}
+```
+
 
 #### JSON
 To access inner properties of a JSON column just use Mustache block scope.
