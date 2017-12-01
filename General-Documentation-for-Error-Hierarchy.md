@@ -1,7 +1,7 @@
 ## ERMRESTJS
 
-* [ERMrest Error](#ERMrest) : <code>object</code>
-   * [.ConflictError](#ERMrest.Server) : All _409_ type error
+* [ERMrest Error](../blob/formatted_error/doc/api.md#ERMrest) : <code>object</code>
+   * [.ConflictError](../blob/formatted_error/doc/api.md#ERMrest.ConflictError) : All _409_ type error
         * [.IntegrityConflictError](../blob/formatted_error/doc/api.md#ermrestintegrityconflicterror)
 
            This subtype is defined to check following error types: 
