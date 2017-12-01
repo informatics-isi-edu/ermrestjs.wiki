@@ -4,7 +4,7 @@
    * [.ConflictError](../blob/formatted_error/doc/api.md#ERMrest.ConflictError) : All _409_ type error
         * [.IntegrityConflictError](../blob/formatted_error/doc/api.md#ermrestintegrityconflicterror)
 
-           This subtype is defined to check following error types: 
+           This subtype is defined to check following use case: 
             > 409 Conflict The request conflicts with the state of the server. update or delete on table "experiment_type" violates foreign key constraint "dataset_experiment_type_experiment_type_fkey" on table "dataset_experiment_type"
 DETAIL: Key (term)=(Confocal microscope images) is still referenced from table "dataset_experiment_type".
 
@@ -15,7 +15,7 @@ DETAIL: Key (term)=(Confocal microscope images) is still referenced from table "
 
         * [.DuplicateConflictError](../blob/formatted_error/doc/api.md#ermrestduplicateconflicterror)
 
-           This subtype is defined to check following error types: 
+           This subtype is defined to check following use case: 
             > duplicate keys
 'Error 409 Conflict The request conflicts with the state of the server. Input data violates model. ERROR: duplicate key value violates unique constraint "cpm_uri_key" '
 custom constraint checking. 
