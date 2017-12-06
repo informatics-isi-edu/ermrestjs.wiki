@@ -31,22 +31,22 @@ The placeholders in the format string are marked by `%` and are followed by one 
 ### Flags field: 
 
 The Flags field can be zero or more (in any order) of:
+
 ```
-   - (minus) Left-align the output of this placeholder. (The default is to right-align the output.). 
-             This is used in conjunction with width field.
+- (minus) Left-align the output of this placeholder. (The default is to right-align the output.). 
+          This is used in conjunction with width field.
 
-   + (plus)  Prepends a plus for positive signed-numeric types. positive = +, negative = -
-             (The default doesn't prepend anything in front of positive numbers.)
++ (plus)  Prepends a plus for positive signed-numeric types. positive = +, negative = -
+          (The default doesn't prepend anything in front of positive numbers.)
 
-   0 (zero)  When the 'width' option is specified, prepends zeros for numeric types. (The default prepends spaces.)
-             For example, printf("%2X",3) produces  3, while printf("%02X",3) produces in 03.
+0 (zero)  When the 'width' option is specified, prepends zeros for numeric types. (The default prepends spaces.)
+          For example, printf("%2X",3) produces  3, while printf("%02X",3) produces in 03.
 
-   ' (quote) It separates numeric types by thousands using a comman(,) or other characters accroding to localization 
+' (quote) It separates numeric types by thousands using a comman(,) or other characters accroding to localization 
 
-   #{char}   An optional padding specifier that says what character to use for padding (if specified). 
-             Possible values are any other character precedeed by a # (hash). print("%#_5d",10) produces ___10
+#{char}   An optional padding specifier that says what character to use for padding (if specified). 
+          Possible values are any other character precedeed by a # (hash). print("%#_5d",10) produces ___10
 ```
-
 ### Width field 
 ```
 The Width field specifies a minimum number of characters to output, and is typically used to pad fixed-width fields, 
