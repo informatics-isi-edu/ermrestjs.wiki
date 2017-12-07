@@ -130,7 +130,7 @@ output =>
 | '%d'| '2' | '2' |
 | '%i'| '2' | '2' |
 | '%j'| { foo: 'bar' } | '{"foo":"bar"}' |
-| '%j'| foo|bar | '["foo","bar"]' |
+| '%j'| [foo|bar] | '["foo","bar"]' |
 | '%e'| 2 | '2e+0' |
 | '%u'| 2 | '2' |
 | '%u'| -2 | '4294967294' |
@@ -141,7 +141,7 @@ output =>
 | '%s'| '%s' | '%s' |
 | '%X'| 255 | 'FF' |
 | '%X'| -255 | 'FFFFFF01' |
-| 'Hello %(whos!'| { who: 'world' } | 'Hello world!' |
+| 'Hello %(who)s!'| { who: 'world' } | 'Hello world!' |
 | '%t'| true | 'true' |
 | '%.1t'| true | 't' |
 | '%t'| 'true' | 'true' |
