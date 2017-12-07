@@ -17,8 +17,8 @@ The annotation is represented as follows:
 }
 ```
 The `pre_format` parameter of the annotation accepts an object with 3 properties. 
-1. `format`: (MANDATORY) It is the actual formatting string which is passed the column value and is mandatory. It uses POSIX standard to format strings. 
-2. `bool_true_value` and `bool_false_value`: (OPTIONAL) These properties help to swap values of boolean true and false with relevant string values.
+1. **format**: (MANDATORY) It is the actual formatting string which is passed the column value and is mandatory. It uses POSIX standard to format strings. 
+2. **bool_true_value** and **bool_false_value**: (OPTIONAL) These properties help to swap values of boolean true and false with relevant string values.
 
 ## Syntax
 
