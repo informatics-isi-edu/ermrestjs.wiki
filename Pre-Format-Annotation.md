@@ -43,7 +43,7 @@ The Flags field can be zero or more (in any order) of:
 0 (zero)  When the 'width' option is specified, prepends zeros for numeric types. (The default prepends spaces.)
           For example, printf("%2X",3) produces  3, while printf("%02X",3) produces in 03.
 
-' (quote) It separates numeric types by thousands using a comman(,) or other characters accroding to localization 
+' (quote) It separates numeric types by thousands using a comma (,) or other characters according to localization 
 
 #{char}   An optional padding specifier that says what character to use for padding (if specified). 
           Possible values are any other character precedeed by a # (hash). print("%#_5d",10) produces ___10
