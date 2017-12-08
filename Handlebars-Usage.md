@@ -20,6 +20,19 @@ All the other `encode`, `decode` helpers also change accordingly.
 
 # Notable differences between Mustache and Handlebars
 
+* [Handlebar Paths](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#handlebars-paths)
+* [Block Helpers](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#block-helpers)
+   * [If](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#if-helper)
+   * [Unless](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#unless-helper)
+   * [Each](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#each-helper)
+   * [With](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#with-helper)
+   * [Encode](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#encode-helper)
+   * [Escape](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#escape-helper)
+* [Accessing keys with spaces and special characters](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#accessing-keys-with-spaces-and-special-characters)
+* [Subexpressions](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#subexpressions)
+* [Additional Helpers for Comparison](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#additional-helpers-for-comparision)
+
+
 ## Handlebars Paths
 
 Handlebars supports simple paths, just like Mustache.
@@ -264,7 +277,7 @@ In addition you can provide multiple inputs too which're concatenated and then e
 for context `key="**somevalue ] which is ! special" and value="John"` will result in `\*\*somevalue \] which is \! special\-John`
 
 
-### Accessing keys with spaces and special characters
+## Accessing keys with spaces and special characters
 
 Handlebars allows you to access keys/variables which have spaces ` ` or special characters like `{}` in their names. You needs to enclose those variables in square brackets.
 
@@ -280,7 +293,7 @@ To access these variables in another block helper
 {{#escape [str with a space]}}{{/escape}}
 ```
 
-### Subexpressions:
+## Subexpressions:
 
 Handlebars offers support for `subexpressions`, which allows you to invoke multiple helpers within a single mustache `{{}}`, and pass in the results of inner helper invocations as arguments to outer helpers. Subexpressions are delimited by parentheses.
 
@@ -290,7 +303,9 @@ Handlebars offers support for `subexpressions`, which allows you to invoke multi
 
 In this case, `encode` will get invoked with the string argument `arg1`, and whatever the encode function returns will get passed in as the first argument to escape (and `arg2` will get passed in as the second argument to escape).
 
-### Additional Helpers for Comparision
+## Additional Helpers
+
+### Comparison helper
 
 You can use following helper to check for specific equality checks using the default `if` helper
 
