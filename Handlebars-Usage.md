@@ -269,3 +269,67 @@ Handlebars offers support for `subexpressions`, which allows you to invoke multi
 ```
 
 In this case, `encode` will get invoked with the string argument `arg1`, and whatever the encode function returns will get passed in as the first argument to escape (and `arg2` will get passed in as the second argument to escape).
+
+### Additional Helpers for Comparision
+
+You can use following helper to check for specific equality checks using the default `if` helper
+
+```
+{{#if (eq var1 var2)}}
+	.. content
+{{/if}}
+```
+
+```
+{{#if (ne var1 var2)}}
+	.. content
+{{/if}}
+```
+
+```
+{{#if (lt var1 var2)}}
+	.. content
+{{/if}}
+```
+
+```
+{{#if (gt var1 var2)}}
+	.. content
+{{/if}}
+```
+
+```
+{{#if (lte var1 var2)}}
+	.. content
+{{/if}}
+```
+
+```
+{{#if (gte var1 var2)}}
+  .. content
+{{/if}}
+```
+
+```
+{{#if (and var1 var2)}}
+  .. content
+{{/if}}
+```
+
+```
+{{#if (and var1 var2)}}
+  .. content
+{{/if}}
+```
+
+### IfCond Helper
+
+It accepts 2 arguments. First one and last one are the values and second one is the comparison operator..
+
+```
+{{#ifCond value "===" value2}}
+    Values are equal!
+{{else}}
+    Values are different!
+{{/ifCond}}
+```
