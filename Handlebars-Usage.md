@@ -31,6 +31,8 @@ All the other `encode`, `decode` helpers also change accordingly.
 * [Accessing keys with spaces and special characters](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#accessing-keys-with-spaces-and-special-characters)
 * [Subexpressions](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#subexpressions)
 * [Additional Helpers for Comparison](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#additional-helpers-for-comparision)
+  * [Comparison](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#comparison-helper)
+  * [Ifcond](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage#ifcond-helper)
 
 
 ## Handlebars Paths
