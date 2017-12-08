@@ -262,7 +262,7 @@ To access these variables in another block helper
 
 ### Subexpressions:
 
-Handlebars offers support for `subexpressions`, which allows you to invoke multiple helpers within a single mustache, and pass in the results of inner helper invocations as arguments to outer helpers. Subexpressions are delimited by parentheses.
+Handlebars offers support for `subexpressions`, which allows you to invoke multiple helpers within a single mustache `{{}}`, and pass in the results of inner helper invocations as arguments to outer helpers. Subexpressions are delimited by parentheses.
 
 ```
 {{#escape (encode arg1) arg2}}{{/escape}}
