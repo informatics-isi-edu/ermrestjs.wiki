@@ -1,3 +1,6 @@
+> **Disclaimer**:
+> We are only supporting mustache features that are explained in this document. We are not responsible for other features that Mustache is supporting. Those features might or might not work in context of ermrestjs.
+
 For information on the annotation **tag:isrd.isi.edu,2016:column-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display)
 
 
@@ -50,9 +53,6 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
 # Mustache Templating
 
 The **Mustache** template format can be understood [here](https://github.com/janl/mustache.js#templates). Once templating is done, the returned string is passed to the markdown renderer. To learn about the markdown syntax please refer to the [markdown Formatting](#markdown-formatting) section.
-
-> **Disclaimer**:
-> We are only supporting mustache features that are explained in this document. We are not responsible for other features that Mustache is supporting. Those features might or might not work in context of ermrestjs.
 
 ## Variables
 
