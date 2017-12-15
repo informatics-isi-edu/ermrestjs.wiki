@@ -91,6 +91,13 @@ You can access table's outbound foreign key data using `$fkeys` variable. To do 
 
 {{$fkeys.schema.constraint.values.col1}} - {{$fkeys.schema.constraint.values.col2}}
 ```
+The current implementation of `$fkeys` has the following limitations:
+
+- Using $fkeys you can only access data from tables that are one level away from the current table. This can cause problem when you are using $fkeys in your `row_markdown_pattern` annotation. Let's say the following is the ERD of your database.
+
+![$fkeys example](https://dev.isrd.isi.edu/~ashafaei/wiki-images/fkeys_1.png)
+
+And you have defined the `row_markdown_pattern` of table A as `{{$fkeys.schema.fk1.values.term}}`. If you navigate to record app for any records of A, the rowname will be displayed as you expect it. But if you go to the table C, the rowname of A won't be as you expected since we don't have access to the table B's data.
 
 
 #### JSON
