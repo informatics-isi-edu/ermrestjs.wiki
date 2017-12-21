@@ -64,12 +64,14 @@ There are three kinds of constraint right now:
 1. Discrete choice e.g. maps to a checklist or similar UX
 2. Half-open or closed intervals, e.g. maps to a slider or similar UX
 3. Substring search, e.g. maps to a search box UX
+4. Match any record with value (not-null).
 
 Conceptually, this should correspond to three possible syntactic forms:
 
     {"choices": [ value, ... ]}
     {"ranges": [ {"min": lower, "max": upper}, ...]}
     {"search": [ "box content" ]}
+    {"not_null": true}
 
 A half-open range might be `{"min" lower}` or `{"max": upper}`.
 
