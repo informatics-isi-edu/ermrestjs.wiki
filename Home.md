@@ -5,6 +5,7 @@
   - [Facet Examples](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facet-Examples)
   - [Facets JSON Structure](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure): What the facet filter looks like.
   - [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives): Which scnearios we are supporting.
+  - [Logging](https://github.com/informatics-isi-edu/chaise/wiki/Logging)
   - [ACLs In ERMrestJS and Chaise](https://github.com/informatics-isi-edu/ermrestjs/wiki/ACLs-In-ERMrestJS-and-Chaise)
   - [Model-based Logic and Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Model-based-Logic-and-Heuristics): Heuristic and logic for different models.
 
