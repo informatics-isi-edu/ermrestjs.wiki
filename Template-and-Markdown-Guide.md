@@ -98,6 +98,7 @@ The current implementation of `$fkeys` has the following limitations:
   ![$fkeys example](https://dev.isrd.isi.edu/~ashafaei/wiki-images/fkeys_1.png)
 
   And you have defined the `row_markdown_pattern` of table A as `{{$fkeys.schema.fk1.values.term}}`. If you navigate to record app for any records of A, the rowname will be displayed as you expect it. But if you go to the table C, the rowname of A won't be as you expected since we don't have access to the table B's data.
+   Therefore it's advised to use `$fkeys` only for the `column-display` annotation (or any other annotation that is controlling data for the same table).
 
 
 #### JSON
