@@ -23,7 +23,7 @@
     Actual column in the database.
 
 - **Pseudo-Column**:
-    Pseudo column has been used when we want to add something to the list of columns that is not an actual database column. `PseudoColumn` usually encapsulate one or more columns. Current Pseudo-Column types are:
+    Pseudo column has been used when we want to add something to the list of columns that is not an actual database column. `PseudoColumn` usually encapsulate one or more columns. To define a general pseudo-column, you need to be familiar with the [facet `data source` syntax](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure#data-source). [Here](TODO link to PseudoColumn) is the document for these type of columns. Other more specific pseudo-column types are:
     1. Foreign Key
     2. Key
     3. Inbound Foreign Key
@@ -38,11 +38,15 @@
 The logic is as follows:
 
 1. check if visible-column annotation is present for this context, go through the list,
-  1. if it's an array,
-    1. find the corresponding foreign key
-    2. check if it's part of this table.
+  1. if it's an array (constraint name),
+    1. find the corresponding foreign key or key.
+    2. check if it's part of the table and valid.
     3. avoid duplicate foreign keys.
     4. make sure it is not hidden(+).
+  2. If it's an object (JSON),
+    1. Make sure it has a valid syntax and path.
+    2. Generate a hash name based on its `source` and `entity` fields. Make sure this hash 1. is not name of a column, 2. has not been seen before in the visible columns list.
+    3. Create a PseudoColumn for it.
   2. otherwise find the corresponding column if exits and add it (avoid duplicate).
 
 2.otherwise go through list of table columns
@@ -87,6 +91,11 @@ NOTE: If the outcome of one of these step is a `null` or empty value, use `show_
 3. Otherwise, sort based on column's actual value.
 
 ## Pseudo-Column
+
+### General Pseudo Column
+
+
+1.
 
 ### Foreign key
 
