@@ -1,0 +1,93 @@
+Previously we had very specific pseudo columns, ForeignKey, Key, and InboundForeignKey. But we always wanted to be able to express more than just these three specific cases. That's when the general pseudo columns come into place. Using the syntax you can still express those specific pseudo column types. If you want to just look at some examples, go [here](#examples).
+
+## Data Source
+To define a pseudo column, you need an object with at least the `source` attribute. Please refer to [facet `data source` syntax](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure#data-source) for more information about data source.
+
+## Extra Attributes
+
+#### entity v.s. scalar facet
+ If the pseudo column can be treated as entity (the column that is defined in data source is key of the table), setting `entity` attribute to `false` will force the scalar mode. This will affect different logic and heuristics.
+
+    "entity": false
+
+
+#### Displayname
+
+To change the default displayname of facets, `markdown_name` can be used.
+
+    "markdown_name": "**new name**"
+
+## Logic And Heuristics
+
+In this section, we will summarize the heuristics and logic of pseudo column attributes. To make it easier to read, they all are written in the steps and the first applicable will be used. The following are some of the general rules that are being used for all the attributes:
+
+1. If the data-source is not a path and is in entity mode, it's the same as having a Key pseudo-column. So the same heuristics should be applied.
+2. If the data-source is an all-outbound path and is in scalar mode, the underlying column logic should be applied. 
+
+#### Displayname
+1. Use the defined `markdown_name`.
+2. If data-source is not a path (from same table),
+
+    2.1. If in entity mode, use the key displayname settings.
+
+    2.2. Use the base column's displayname settings.
+
+3. If it's all-outbound and in scalar mode, user the base column's displayname settings.
+4. If last foreignkey is inbound and has `from_name`, use it.
+5. If last foreignkey is outbound and has `to_name`, use it.
+6. Return the table displayname (in non-entity mode attach the column name too).
+
+#### Value
+1. Return null in entry mode, or for the paths that are not all-outbound (It's not applicable in these cases).
+2. If data-source is not a path (from same table),
+
+    2.1. If in entity mode, return the key presentation value.
+
+    2.2. Return the base column's presentation value.
+
+3. If it's all-outbound and in scalar mode, return the base column's presentation value.
+4. (all outbound and entity mode) Return the presentation value of the last foreignkey in the path.
+
+#### Sort
+1. If data-source is not a path (from same table),
+
+    1.1. If in entity mode, return the key sort settings.
+
+    1.2. Return the base column's sort settings.
+
+2. If all-outbound,
+
+    2.1. In entity mode, use the foreignkey sort settings first, if not available use the row-order.
+
+    2.2. Return the base column's sort settings.
+3. Disable the sort.
+
+## Examples
+
+Let's assume the following is the ERD of our database. In all the examples we're defining column list for the `Main` table (assuming `S` is the schema name). 
+
+![ERD](https://dev.isrd.isi.edu/~ashafaei/wiki-images/pseudo_col_erd.png)
+
+#### Specific Pseudo Columns
+As we mentioned, you can define the specific pseudo columns using the general syntax for pseudo-columns. If you use the both syntax, one of them will be ignored (the one that comes first in the column list will be used. The only implication currently is that you cannot use the general pseudo columns in entry contexts). The following are alternative syntaxes for specific and general pseudo column definition:
+
+1. ForeignKey Pseudo Column:
+```
+["S", "fk1_cons"]   ==   {"source":[ {"outbound": ["S", "fk1_cons"]}, "f1_id" ]}
+["S", "fk1_cons"]   =/=  {"source":[ {"outbound": ["S", "fk1_cons"]}, "f1_id" ], "entity": false}
+["S", "fk1_cons"]   =/=  {"source":[ {"outbound": ["S", "fk1_cons"]}, "f1_text" ]}  
+```
+2. Inbound ForeignKey Pseudo Column:
+```
+["S", "fk2_cons"]   ==   {"source":[ {"inbound": ["S", "fk2_cons"]}, "f2_id"]}
+["S", "fk2_cons"]   =/=  {"source":[ {"inbound": ["S", "fk2_cons"]}, "f2_id"], "entity": false}
+["S", "fk2_cons"]   =/=  {"source":[ {"inbound": ["S", "fk2_cons"]}, "f2_text"]}
+
+["S", "fk3_cons"]   ==   {"source":[ {"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, "f3_id"}
+["S", "fk3_cons"]   =/=   {"source":[ {"inbound": ["S", "fk3_cons"]}, "main_f3_id"} 
+```
+3. Key Pseudo Column: 
+```
+["S", "main_key_constraint"] ==  {"source": "id"}
+["S", "main_key_constraint"] =/= {"source": "id", "entity": false}
+```
