@@ -200,3 +200,30 @@ Value => { name: 'John Doe', age: 24, school: { name: 'USC',  location: 'Los Ang
 Output => 'My name is John Doe. My age is 24 years and I study at USC located in Los Angeles CA. My GPA is 3.98'
 
 ```
+## Syntax for Dates and Timestamp[tz]s
+[String + Formats](https://momentjs.com/docs/#/parsing/string-format/) as defined in moment.js documentation
+
+### Most common Year, Month, and Day tokens:
+
+| Input      | Example         | Description |
+| ---------- | --------------- | ----------- |
+| `YYYY`     | `2014`          | 4 digit year |
+| `YY`       | `14`            | 2 digit year |
+| `M MM`     | `1..12`         | Month number |
+| `MMM MMMM` | `Jan..December` |  Month name in locale |
+| `D DD`     | `1..31`         | Day of month |
+| `Do`       | `1st..31st`     | Day of month with ordinal |
+| `DDD DDDD` | `1..365`        | Day of year |
+
+### Most common Hour, minute, second, millisecond, and offset tokens:
+
+| Input      | Example  | Description |
+| ---------- | -------- | ----------- |
+| `H HH`     | `0..23`  | Hours (24 hour time) |
+| `h hh`     | `1..12`  | Hours (12 hour time used with `a A`.) |
+| `k kk`     | `1..24`  | Hours (24 hour time from 1 to 24) |
+| `a A`      | `am pm`  | Post or ante meridiem (Note the one character `a p` are also considered valid) |
+| `m mm`     | `0..59`  | Minutes |
+| `s ss`     | `0..59`  | Seconds |
+| `S SS SSS` | `0..999` | Fractional seconds |
+| `Z ZZ`     | `+12:00` | Offset from UTC as `+-HH:mm`, `+-HHmm`, or `Z` |
