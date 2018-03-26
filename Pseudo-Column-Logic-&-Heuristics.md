@@ -1,4 +1,4 @@
-Previously we had very specific pseudo columns, ForeignKey, Key, and InboundForeignKey. But we always wanted to be able to express more than just these three specific cases. That's when the general pseudo columns come into place. Using the syntax you can still express those specific pseudo column types. If you want to just look at some examples, go [here](#examples).
+Previously we had very specific pseudo columns, ForeignKey, Key, and InboundForeignKey. But we always wanted to be able to express more than just these three specific cases. This is where the general pseudo columns come into place. Using the syntax that we will explain you can still express those specific pseudo column types. If you want to just look at some examples, go [here](#examples).
 
 ## Data Source
 To define a pseudo column, you need an object with at least the `source` attribute. Please refer to [facet `data source` syntax](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure#data-source) for more information about data source.
@@ -17,12 +17,17 @@ To change the default displayname of facets, `markdown_name` can be used.
 
     "markdown_name": "**new name**"
 
+## Where To Use
+
+You can use pseudo-columns while defining list of [visible columns](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-visible-columns) and [visible foreign keys](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-visible-foreign-keys). You can use any type of pseudo-columns in your list of visible columns, but only the pseudo-columns that have a path to another table will be allowed for visible foreign keys.
+
 ## Logic And Heuristics
 
 In this section, we will summarize the heuristics and logic of pseudo column attributes. To make it easier to read, they all are written in the steps and the first applicable will be used. The following are some of the general rules that are being used for all the attributes:
 
 1. If the data-source is not a path and is in entity mode, it's the same as having a Key pseudo-column. So the same heuristics should be applied.
 2. If the data-source is an all-outbound path and is in scalar mode, the underlying column logic should be applied. 
+3. If the data-source is defining an inbound foreign key path of length one (or pure and binary association path), it should behave the same as having the constraint name of foreign key in the list of columns.
 
 #### Displayname
 1. Use the defined `markdown_name`.
@@ -31,8 +36,8 @@ In this section, we will summarize the heuristics and logic of pseudo column att
     2.1. If in entity mode, use the key displayname settings.
 
     2.2. Use the base column's displayname settings.
-
-3. If it's all-outbound and in scalar mode, user the base column's displayname settings.
+3. If it's inbound foreign key path of length one (or pure and binary association path), use the same logic as inbound foreign key.
+3. If it's all-outbound and in scalar mode, use the base column's displayname settings.
 4. If last foreignkey is inbound and has `from_name`, use it.
 5. If last foreignkey is outbound and has `to_name`, use it.
 6. Return the table displayname (in non-entity mode attach the column name too).
@@ -68,6 +73,27 @@ Let's assume the following is the ERD of our database. In all the examples we're
 
 ![ERD](https://dev.isrd.isi.edu/~ashafaei/wiki-images/pseudo_col_erd.png)
 
+#### Visible Column List
+
+1. To show scalar values of a foreignkey column in the main table:
+```
+{"source": [{"outbound": ["S", "fk1_cons"]}, "f1_text"]}
+{"source": [{"outbound": ["S", "fk1_cons"]}, "f1_id"], "entity": false}
+```
+2. To show link to a row that main has foreignkey to.
+```
+{"source": [{"outbound": ["S", "fk1_cons"]}, "f1_id"], "entity": false}
+```
+3. To show list (table) of related entities: 
+```
+{"source": [{"inbound": ["S", "fk3_cons"]}, "main_f3_id"]}
+{"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, "f3_id"]}
+{"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, {"inbound": ["S", "f4_cons"]}, "f4_id"]}
+```
+
+
+#### Visible ForeignKey List
+
 #### Specific Pseudo Columns
 As we mentioned, you can define the specific pseudo columns using the general syntax for pseudo-columns. If you use the both syntax, one of them will be ignored (the one that comes first in the column list will be used. The only implication currently is that you cannot use the general pseudo columns in entry contexts). The following are alternative syntaxes for specific and general pseudo column definition:
 
@@ -80,8 +106,6 @@ As we mentioned, you can define the specific pseudo columns using the general sy
 2. Inbound ForeignKey Pseudo Column:
 ```
 ["S", "fk2_cons"]   ==   {"source":[ {"inbound": ["S", "fk2_cons"]}, "f2_id"]}
-["S", "fk2_cons"]   =/=  {"source":[ {"inbound": ["S", "fk2_cons"]}, "f2_id"], "entity": false}
-["S", "fk2_cons"]   =/=  {"source":[ {"inbound": ["S", "fk2_cons"]}, "f2_text"]}
 
 ["S", "fk3_cons"]   ==   {"source":[ {"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, "f3_id"}
 ["S", "fk3_cons"]   =/=   {"source":[ {"inbound": ["S", "fk3_cons"]}, "main_f3_id"} 
