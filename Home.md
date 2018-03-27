@@ -2,6 +2,7 @@
   - [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md) 
   - [Preformat Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pre-Format-Annotation)
   - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)  
+  - [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
   - [Facet Examples](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facet-Examples)
   - [Facets JSON Structure](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure): What the facet filter looks like.
   - [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives): Which scnearios we are supporting.
