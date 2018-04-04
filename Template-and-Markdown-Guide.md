@@ -89,7 +89,7 @@ You can access table's outbound foreign key data using `$fkeys` variable. To do 
 
 # Access column values of a foreign key:
 
-{{$fkeys.schema.constraint.values.col1}} - {{$fkeys.schema.constraint.values.col2}}
+{{{$fkeys.schema.constraint.values.col1}}} - {{{$fkeys.schema.constraint.values.col2}}}
 ```
 The current implementation of `$fkeys` has the following limitations:
 
