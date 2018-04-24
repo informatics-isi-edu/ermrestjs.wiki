@@ -75,6 +75,20 @@ Let's assume the following is the ERD of our database. In all the examples we're
 
 #### Visible Column List
 
+The following summarizes the different types of columns and syntaxes that are acceptable:
+
+| Type                                     | Old Syntax                               | New Syntax                                                                                                                                            | Acceptable Contexts |                                                    |
+|------------------------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------|----------------------------------------------------|
+| Normal Columns                           | `"col"`, `"id"`                          | `{"source": "col"}`, `{"source": "id", "entity": false}`                                                                                              | All                 |                                                    |
+| Asset Columns                            | `"asset_col"`                            | `{"souce": "asset_col"}`                                                                                                                              | All                 | dl button in read-only upload in edit mode         |
+| Key Columns                              | `["s", "key_cons"]`                      | `{"source": "id"}`                                                                                                                                    | read-only           | self-link                                          |
+| ForeignKey Columns                       | `["s", "fk1_cons"]`                      | `{"source": [{"outbound": ["s", "fk1_cons"]}, "f1_id"]}`                                                                                              | All                 | Link to row in read-only Modal picker in edit mode |
+| Inbound ForeignKey Columns               | `["s", "fk2_cons"]`, `["s", "fk3_cons"]` | `{"source": [{"inbound": ["s", "fk2_cons"]}, "f2_id"]}`, `{"source": [{"inbound": ["s", "fk3_cons"]}, {"outbound": ["s", "main_f3_cons"]}, "f3_id"]}` | detailed            | Inline Table                                       |
+| Pseudo Column (entity mode with inbound) | N.A.                                     | `{"source":  <any acceptable source with inbound in path and in entity mode>}`                                                                        | detauled            | Inline Table                                       |
+| Pseudo Column (Aggregate)                | N.A.                                     | `{"source": <any acceptable source>, "aggregate": <any acceptable agg function>}`                                                                     | read-only           | Aggregated value                                   |
+| Pseudo Column (All outbound)             | N.A.                                     | `{"source": <any acceptable source with only outbound fks>}`                                                                                          | read-only           | entity mode: link to row scalar mode: scalar value |
+
+Other examples:
 1. To show scalar values of a foreignkey column in the main table:
 ```
 {"source": [{"outbound": ["S", "fk1_cons"]}, "f1_text"]}
