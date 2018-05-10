@@ -109,24 +109,23 @@ exports.execute = function (options) {
 
         // Test Cases:
         it('should introspect catalog', function(done) {
-            expect(server.catalogs).toBeDefined();
-            expect(server.catalogs.get).toBeDefined();
+            expect(server.catalogs).toBeDefined("catalogs undefined");
+            expect(server.catalogs.get).toBeDefined("catalogs.get undefined");
             server.catalogs.get(catalogId).then(function(response) {
                 catalog = response;
-                expect(catalog).toBeDefined();
-                expect(catalog.schemas).toBeDefined();
-                expect(catalog.schemas.get).toBeDefined();
+                expect(catalog).toBeDefined("catalog undefined");
+                expect(catalog.schemas).toBeDefined("schemas undefined");
+                expect(catalog.schemas.get).toBeDefined("schemas.get undefined");
                 schema = catalog.schemas.get(schemaName);
                 done();
             }, function(err) {
-                console.dir(err);
-                done.fail();
+                done.fail(err);
             });
         });
 
         it('Should have schema name', function () {
-            expect(schema).toBeDefined();
-            expect(schema.name).toBe(schemaName);
+            expect(schema).toBeDefined("schema undefined");
+            expect(schema.name).toBe(schemaName, "schema name missmatch");
         });
 
         it('should have catalog id', function () {
@@ -155,6 +154,7 @@ options = {
 
 Notes:
 - Separate specific test cases into different `it` functions.
+- If you have multiple `expect` in your `it`, make sure they have their own error message.
 - Avoid using too generic or too specific descriptions for test cases.
 
   ```javascript
@@ -224,14 +224,7 @@ export RESTRICTED_AUTH_COOKIE="webauthn=AnotherCookie;"
 
 # Debugging
 
-You can debug your specs using logging or the node debugger.
-
-## Node Debugger
-
-To debug your test cases using Chrome developer tools, you need to run following command
-```sh
-$ node-debug test/jasmine-runner.js
-```
+You can debug your specs using [node inspector](https://github.com/node-inspector/node-inspector), [node built-in inspector](https://nodejs.org/docs/latest-v7.x/api/debugger.html#debugger_v8_inspector_integration_for_node_js), or simply logging. 
 
 ## Test Single Spec File
 
