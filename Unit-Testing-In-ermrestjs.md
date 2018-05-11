@@ -14,7 +14,7 @@ $ npm update
 # Terminology
 - Test Spec: Another name for [Test Suite](https://en.wikipedia.org/wiki/Test_suite). In jasmine terminology, test spec is a `describe` that can contains hierarchy of `describe` and multiple `it`.
 - [Test Case](https://en.wikipedia.org/wiki/Test_case): The small unit tests. In definition each test spec contains several test cases. In jasmine terminology, test case can be several`it`, or a `describe` that contains several `it`.
-- Schema: The exact schema that we have in ermrest. It contains the definition of all tables. For example this [file](https://dev.isrd.isi.edu/ermrest/catalog/1/schema/public) defines a schema.
+- Schema: The exact schema that we have in ermrest. It contains the definition of all tables. You can find some example of schema documents [here].
 
 # File Structure
 All files that are related to automated testing can be found under [`test`](https://github.com/informatics-isi-edu/ermrestjs/tree/testframework_changes/test) folder. UPPER CASE are actual developer-defined names while lower cases are literal values and should not be changed. You can have multiple of these UPPER CASE files and folders.
