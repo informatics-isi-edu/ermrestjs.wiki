@@ -18,6 +18,7 @@
 ](https://github.com/informatics-isi-edu/ermrestjs/wiki/Extend-Javascript-Array)
   - [Towards a style guide](https://github.com/informatics-isi-edu/chaise/wiki/Towards-a-style-guide): CSS Style guide, needs update
   - [ERMrest Howto](https://github.com/informatics-isi-edu/chaise/wiki/Ermrest-Howto-(set-ACL,-cookies))
+  - [Simplified ERMrest](https://github.com/informatics-isi-edu/ermrestjs/wiki/Simplified-ERMrest)
 
 
 - Test Guides
