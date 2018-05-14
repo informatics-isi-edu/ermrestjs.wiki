@@ -1,4 +1,4 @@
-In this document we try to summarize some parts of ERMres and how ERMrestJS is communicating with it. We try to keep the explanation simple and short. To find more about ERMrest you can refer to the [ERMrest repository and documents](https://github.com/informatics-isi-edu/ermrest).
+In this document we try to summarize some parts of ERMrest and how ERMrestJS is communicating with it. We try to keep the explanation simple and short. To find more about ERMrest you can refer to the [ERMrest repository and documents](https://github.com/informatics-isi-edu/ermrest).
 
 > - This document is written by ERMrestJS/Chaise developers and from the point of view of these applications. Some of the points that we are explaining here might not be the complete set of features in ERMrest. The terminology used to explain some parts might not be what is exactly used in ERMrest, but we tried to keep it aligned. The point of this document is to provide a simple ERMrest explanation.
 
