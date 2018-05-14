@@ -1,4 +1,4 @@
-In this document we try to summarize some parts of ERMrest and how ERMrestJS is communicating with it. We try to keep the explanation simple and short. To find more about ERMrest you can refer to the [ERMrest repository and documents](https://github.com/informatics-isi-edu/ermrest).
+In this document we try to summarize some parts of ERMrest and how ERMrestJS is communicating with it. We are trying to keep the explanation simple and short. To find more about ERMrest you can refer to the [ERMrest repository and documents](https://github.com/informatics-isi-edu/ermrest).
 
 > - This document is written by ERMrestJS/Chaise developers and from the point of view of these applications. Some of the points that we are explaining here might not be the complete set of features in ERMrest. The terminology used to explain some parts might not be what is exactly used in ERMrest, but we tried to keep it aligned. The point of this document is to provide a simple ERMrest explanation.
 
@@ -8,11 +8,11 @@ ERMrest (rhymes with "earn rest") is a general relational data storage service f
 
 # Terminology
 
-To find the complete list of terminologies in ermrest please refer to [this document](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/index.md#graph-of-web-resources), in the following we will explain some of them.
+To find the complete list of terminology in ermrest please refer to [this document](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/index.md#graph-of-web-resources), in the following we will explain some of them.
 
 - **Catalog**: a particular dataset. A catalog can have multiple schemas.
 - **Schema**: entire data model of a dataset. A schema can have multiple tables. In ermrest, schemas can be defined with a JSON object. To find some examples please refer to schema document
-- **Model Annotation**: machine-readable documentation. In other words, in some cases we want to tell the client (in our case ermrestjs/chaise) to interpret the model in a different way. The annotations don't affect the behavior of ERMres but merely inform clients about intended use beyond that captured in the entity-relationship model. For example, assume that you don't want to change the column name in database, but you want users to see another name for the column. You could use apporpriate annotations to achieve this. For more information please refer to [annotation document in ermrest](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md).
+- **Model Annotation**: machine-readable documentation. In other words, in some cases we want to tell the client (in our case ermrestjs/chaise) to interpret the model in a different way. The annotations don't affect the behavior of ERMrest but merely inform clients about intended use beyond that captured in the entity-relationship model. For example, assume that you don't want to change the column name in database but you want users to see another name for the column, you could use appropriate annotations to achieve this. For more information please refer to [annotation document in ermrest](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md).
 - **Entity**: a set of data tuples corresponding to a (possibly filtered) table.
 - **Attribute**: a set of data tuples corresponding to a (possibly filtered) projection of a table
 - **Attribute group**: a set of data tuples corresponding to a (possibly filtered) projection of a table grouped by group keys. 
@@ -59,17 +59,18 @@ You can find a better and more in-depth explanation of schema document in the [T
 
 # ERMrest API Usage
 
-ERMrest has a lot of in depth documentations about its huge amount of features. You can always refer to [those](https://github.com/informatics-isi-edu/ermrest/tree/master/api-doc) for more information. Here we will list some of the more common usages of model and data API in ermrest. 
+ERMrest has a lot of in depth documentations about its huge amount of features. You can always refer to [those](https://github.com/informatics-isi-edu/ermrest/tree/master/api-doc) for more information. Here we will list some of the more common usages of the model and the data API in ERMrest. 
 
-Since ERMrset model resources belong to a specific catalog, they always start with the catalog ID. Both model and data retrieval resources are following this rule. The resources are always under `SERVICE/catalog/CATALOG_ID/`.
+Since ERMrest model resources belong to a specific catalog, they always start with the catalog ID. Both model and data retrieval resources are following this rule. The resources are always under `SERVICE/catalog/CATALOG_ID/`.
 
 ## Model Retrieval
 
 You can use ERMrest REST API to take a glance at your model definitions. To access your model definitions you can follow the hierarical pattern of models:
 
 - `SERVICE/catalog/CATALOG_ID/schema`: definition of all the schemas in catalog.
-- `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME`: defintion of the schema.
-- `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME/table/TABLE_NAME`: defnition of table.
+- `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME`: definition of the schema.
+- `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME/table`: definition of all the tables in the schema.
+- `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME/table/TABLE_NAME`: definition of the table.
 - To find more refer to [ERMrest document](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/model/naming.md).
 
 Examples:
@@ -192,7 +193,7 @@ The root element or any entity link element may be decorated with an alias prefi
 	ALIAS:=TABLE_NAME
 	ALIAS:=(COL_NAME,...)
 
-This denotes the same entity set as the plain element but also binds the alias as a way to reference a particular table instance from other path elements to the right of the alias binding. All aliases bound in a single path must be distinct. The alias can form a convenient short-hand to avoid repeating long table names, and also enables expression of more complex concepts not otherwise possible. In ERMrestJS, we are using heavily using aliases. 
+This denotes the same entity set as the plain element but also binds the alias as a way to reference a particular table instance from other path elements to the right of the alias binding. All aliases bound in a single path must be distinct. The alias can form a convenient short-hand to avoid repeating long table names, and also enables expression of more complex concepts not otherwise possible. In ERMrestJS, we are heavily using aliases. 
 
 To [reset a path](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#path-context-reset) to one of the defined aliases, you can use `$ALIAS`. This has no effect on the overall joining structure nor filtering of the parent path but changes the denoted entity set to be that of the aliased table instance. It also changes the column resolution logic to attempt to resolve unqualified column names within the aliased table instance rather than right-most entity link element within parent path.
 
