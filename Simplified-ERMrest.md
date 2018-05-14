@@ -80,14 +80,7 @@ Examples:
 
 ## Data Retrieval
 
-Data retrival resources are a bit more complicated. The resources are under `SERVICE/catalog/CATALOG_ID/ERMREST_API` where `ERMREST_API` can be any of 
-
-- `entity`
-- `aggregate`
-- `attribute`
-- `attributegroup`
-
-Depending on the API used, the resources will be in different paths.
+Data retrival resources are a bit more complicated. The resources are under `SERVICE/catalog/CATALOG_ID/ERMREST_API` where `ERMREST_API` can be any of `entity`, `aggregate`, `attribute`, or `attributegroup`. Depending on the API used, the resources will be in different locations.
 
 ### Entity
 
