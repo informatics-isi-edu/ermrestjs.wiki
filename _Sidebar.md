@@ -1,0 +1,11 @@
+- General Guides
+  - [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md) 
+  - [Preformat Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pre-Format-Annotation)
+  - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)  
+  - [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
+  - [Facet Examples](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facet-Examples)
+  - [Facets JSON Structure](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure)
+  - [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives)
+  - [Logging](https://github.com/informatics-isi-edu/chaise/wiki/Logging)
+  - [ACLs In ERMrestJS and Chaise](https://github.com/informatics-isi-edu/ermrestjs/wiki/ACLs-In-ERMrestJS-and-Chaise)
+  - [Model-based Logic and Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Model-based-Logic-and-Heuristics)
