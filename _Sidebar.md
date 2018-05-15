@@ -31,7 +31,7 @@
 * [Unit Test Guide in chaise](https://github.com/informatics-isi-edu/chaise/wiki/Unit-Test-Guide)
 * [Unit Testing in ermrestjs](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
 
-# Others:
+# Other Guides
 * [ERMrestJS Whishlist](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
 * [Chaise Whishlit](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
 * [Privacy Policy](https://github.com/informatics-isi-edu/chaise/wiki/Privacy-Policy)
