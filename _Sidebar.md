@@ -10,7 +10,7 @@
   - [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives)
   - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
 
-- Chaise/ERMrestJS Dev Guides
+- Dev Guides
   - [Chaise Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
   - [Dev Onboarding](https://github.com/informatics-isi-edu/chaise/wiki/Dev-Onboarding)
   - [ERMrest 101](https://github.com/informatics-isi-edu/ermrestjs/wiki/ERMrest-101)
@@ -23,13 +23,13 @@
 - Test Guides
   - [Automated Testing FAQ](https://github.com/informatics-isi-edu/chaise/wiki/Automated-Testing-FAQ's)
   - [E2E tests guide in chaise](https://github.com/informatics-isi-edu/chaise/wiki/E2E-tests-guide)
-  - [KEDB(Test Cases Fail Count)](https://github.com/informatics-isi-edu/chaise/wiki/KEDB-(Test-Cases-Fail-Count)
+  - [KEDB(Test Cases Fail Count)](https://github.com/informatics-isi-edu/chaise/wiki/KEDB-(Test-Cases-Fail-Count))
   - [Manual UX and E2E Testing
 ](https://github.com/informatics-isi-edu/chaise/wiki/Manual-UX-and-E2E-Testing)
   - [Unit Test Guide in chaise](https://github.com/informatics-isi-edu/chaise/wiki/Unit-Test-Guide)
   - [Unit Testing in ermrestjs](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
   
-- Other:
+- Others:
   - [ERMrestJS Whishlist](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
   - [Chaise Whishlit](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
   - [Privacy Policy](https://github.com/informatics-isi-edu/chaise/wiki/Privacy-Policy)
