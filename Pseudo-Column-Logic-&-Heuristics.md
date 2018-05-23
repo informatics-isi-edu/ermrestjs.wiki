@@ -21,7 +21,9 @@ To change the default displayname, `markdown_name` can be used.
 
 To change the default tooltip for the columns, `comment` can be used.
 
-   "comment": "New comment"
+
+    "comment": "New comment"
+
 
 #### Aggregate
 
