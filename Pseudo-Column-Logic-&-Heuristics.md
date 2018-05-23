@@ -91,7 +91,7 @@ Let's assume the following is the ERD of our database. In all the examples we're
 
 The following summarizes the different types of columns and syntaxes that are acceptable:
 
-| Type                                     | Old Syntax                               | New Syntax                                                                                                                                            | Acceptable Contexts |                                                    |
+| Type                                     | Old Syntax                               | New Syntax                                                                                                                                            | Acceptable Contexts |                     Behavior                           |
 |------------------------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------|----------------------------------------------------|
 | Normal Columns                           | `"col"`, `"id"`                          | `{"source": "col"}`, `{"source": "id", "entity": false}`                                                                                              | All                 |                                                    |
 | Asset Columns                            | `"asset_col"`                            | `{"souce": "asset_col"}`                                                                                                                              | All                 | dl button in read-only upload in edit mode         |
