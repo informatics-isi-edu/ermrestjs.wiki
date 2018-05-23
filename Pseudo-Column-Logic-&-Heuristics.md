@@ -5,7 +5,7 @@ To define a pseudo column, you need an object with at least the `source` attribu
 
 ## Extra Attributes
 
-#### entity v.s. scalar facet
+#### entity v.s. scalar
  If the pseudo column can be treated as entity (the column that is defined in data source is key of the table), setting `entity` attribute to `false` will force the scalar mode. This will affect different logic and heuristics.
 
     "entity": false
@@ -13,9 +13,21 @@ To define a pseudo column, you need an object with at least the `source` attribu
 
 #### Displayname
 
-To change the default displayname of facets, `markdown_name` can be used.
+To change the default displayname, `markdown_name` can be used.
 
     "markdown_name": "**new name**"
+
+#### Tooltip
+
+To change the default tooltip for the columns, `comment` can be used.
+
+   "comment": "New comment"
+
+#### Aggregate
+
+This is only applicable in visible columns definition (Not applicable in Facet definition). You can use this attribute to get aggregate values instead of a table. The available functions are `cnt`, `cnt_d`, `max`, `min`, and `array`.
+- `min` and `max` are only applicable in scalar mode.
+- `array` will return ALL the values including duplicates associated with the specified columns. For data types that are sortable (e.g integer, text), the values will be sorted alphabetically or numerically. Otherwise, it displays values in the order that it receives from ERMrest. There is no paging mechanism to limit what's shown in the aggregate column, therefore please USE WITH CARE as it can incur performance overhead and ugly presentation.
 
 ## Where To Use
 
@@ -103,6 +115,13 @@ Other examples:
 {"source": [{"inbound": ["S", "fk3_cons"]}, "main_f3_id"]}
 {"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, "f3_id"]}
 {"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, {"inbound": ["S", "f4_cons"]}, "f4_id"]}
+```
+
+3. To show aggregate values:
+```
+{"source": [{"inbound": ["S", "fk3_cons"]}, "main_f3_id"], "aggregate": "cnt_d"}
+{"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, "f3_id"], "aggregate": "array"}
+{"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, {"inbound": ["S", "f4_cons"]}, "f4_id"], "entity": false, "aggregate": "min"}
 ```
 
 #### Visible ForeignKey List
