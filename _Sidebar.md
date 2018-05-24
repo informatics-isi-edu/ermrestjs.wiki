@@ -12,7 +12,7 @@
 * [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives)
 * [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
 
-- Dev Guides
+# Dev Guides
 * [Chaise Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
 * [Dev Onboarding](https://github.com/informatics-isi-edu/chaise/wiki/Dev-Onboarding)
 * [ERMrest 101](https://github.com/informatics-isi-edu/ermrestjs/wiki/ERMrest-101)
