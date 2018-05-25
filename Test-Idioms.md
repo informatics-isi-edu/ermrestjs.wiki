@@ -7,7 +7,7 @@ In this document we try to summarize what are the best practices while writing t
 - If your test case is related to one of the currently implemented test specs,
 	- If they can share the same schema, you can modify its schema to cover your case too and add your test case to the corresponding test spec (Instead of creating a new configuration and test spec).
 	- (More applicable in ERMrestJS)Although it's preferable to not modify other schemas and create your very own schema that covers some specific test cases.
-- If you have multiple expect in your it, make sure they have their own error message.
+- If you have multiple expect in your `it`, make sure they have their own error message.
 
 - Separate specific test cases into different `it` functions.
 	- In E2E tests you might find some test units that are huge, previously they were written that way because of the promise chaining. But you actually can break the chain, and resume again in the next spec. To do so, you should use `done`. Use your judgement on when you should break the test into different `it`s.
