@@ -73,7 +73,7 @@ Conceptually, this should correspond to three possible syntactic forms:
     {"search": [ "box content" ]}
     {"not_null": true}
 
-A half-open range might be `{"min" lower}` or `{"max": upper}`.
+A half-open range might be `{"min" lower}` or `{"max": upper}`. By default both `min` and `max` are inclusive. To use exclusive ranges you can use `min_exclusive:true` or `max_exclusive: true`.
 
 ## Extra Attributes
 
