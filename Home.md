@@ -16,6 +16,7 @@
   - [Chaise Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
   - [Extend Javascript Array
 ](https://github.com/informatics-isi-edu/ermrestjs/wiki/Extend-Javascript-Array)
+  - [Custom CSS guide](https://github.com/informatics-isi-edu/chaise/wiki/Custom-CSS-Styling-tips)
   - [Towards a style guide](https://github.com/informatics-isi-edu/chaise/wiki/Towards-a-style-guide): CSS Style guide, needs update
   - [ERMrest Howto](https://github.com/informatics-isi-edu/chaise/wiki/Ermrest-Howto-(set-ACL,-cookies))
   - [ERMrest 101](https://github.com/informatics-isi-edu/ermrestjs/wiki/ERMrest-101)
