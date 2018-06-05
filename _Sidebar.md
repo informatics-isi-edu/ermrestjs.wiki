@@ -20,6 +20,7 @@
 * [ERMrestJS Dev Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/ERMrestJS-Dev-Guide)
 * [Extend Javascript Array
 ](https://github.com/informatics-isi-edu/ermrestjs/wiki/Extend-Javascript-Array)
+* [Custom CSS guide](https://github.com/informatics-isi-edu/chaise/wiki/Custom-CSS-Styling-tips)
 * [Towards a style guide](https://github.com/informatics-isi-edu/chaise/wiki/Towards-a-style-guide)
 
 # Test Guides
