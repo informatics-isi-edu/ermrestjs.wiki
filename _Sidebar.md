@@ -29,6 +29,7 @@
 * [KEDB(Test Cases Fail Count)](https://github.com/informatics-isi-edu/chaise/wiki/KEDB-(Test-Cases-Fail-Count))
 * [Manual UX and E2E Testing
 ](https://github.com/informatics-isi-edu/chaise/wiki/Manual-UX-and-E2E-Testing)
+* [Test Idioms](https://github.com/informatics-isi-edu/ermrestjs/wiki/Test-idioms)
 * [Unit Test Guide in chaise](https://github.com/informatics-isi-edu/chaise/wiki/Unit-Test-Guide)
 * [Unit Testing in ermrestjs](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
 
