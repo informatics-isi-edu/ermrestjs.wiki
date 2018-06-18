@@ -45,41 +45,29 @@ In this section, we will summarize the heuristics and logic of pseudo column att
 
 #### Displayname
 1. Use the defined `markdown_name`.
-2. If data-source is not a path (from same table),
-
-    2.1. If in entity mode, use the key displayname settings.
-
-    2.2. Use the base column's displayname settings.
-3. If it's inbound foreign key path of length one (or pure and binary association path), use the same logic as inbound foreign key.
-3. If it's all-outbound and in scalar mode, use the base column's displayname settings.
-4. If last foreignkey is inbound and has `from_name`, use it.
-5. If last foreignkey is outbound and has `to_name`, use it.
-6. Return the table displayname (in non-entity mode attach the column name too).
+2. If the given data-path is defining a more specific pseudo-column type (Key, ForeignKey, or Inbound-Foreignkey) then the value that is returned will be based on that type.
+3. Otherwise if `aggregate` is defined, it will be returning a value in the `<Agg-Fn> <col-displayname>` format. The `<Agg-Fn>` map is as follows:
+```
+min   -> Min
+max   -> Max
+cnt   -> #
+cnt_d -> #
+```
+4. In entity mode, return the table's displayname.
+5. In scalar mode, return the column's displayname.
 
 #### Value
-1. Return null in entry mode, or for the paths that are not all-outbound (It's not applicable in these cases).
-2. If data-source is not a path (from same table),
-
-    2.1. If in entity mode, return the key presentation value.
-
-    2.2. Return the base column's presentation value.
-
-3. If it's all-outbound and in scalar mode, return the base column's presentation value.
-4. (all outbound and entity mode) Return the presentation value of the last foreignkey in the path.
+1. Return null in entry mode, the paths that are not all-outbound (It's not applicable in these cases), and when aggregate is defined.
+2. If the given data-path is defining a more specific pseudo-column type (Key, ForeignKey, or Inbound-Foreignkey) then the value that is returned will be based on that type.
+3. In scalar mode, return the column's value.
+4. In entity mode, return the end foreign key value.
 
 #### Sort
-1. If data-source is not a path (from same table),
+1. If the given data-path is defining a more specific pseudo-column type (Key, ForeignKey, or Inbound-Foreignkey), use the logic of the more specific pseudo-column.
+2. Disable sort if the given pseudo-column has aggregate, or it not all-outbound.
+3. In entity mode, use the last foreignkey's logic for sorting.
+4. In scalar mode, use the constituent column's logic for sorting.
 
-    1.1. If in entity mode, return the key sort settings.
-
-    1.2. Return the base column's sort settings.
-
-2. If all-outbound,
-
-    2.1. In entity mode, use the foreignkey sort settings first, if not available use the row-order.
-
-    2.2. Return the base column's sort settings.
-3. Disable the sort.
 
 ## Examples
 
