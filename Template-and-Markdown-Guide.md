@@ -16,39 +16,49 @@ The annotation is represented as follows:
 The `markdown_pattern` parameter of the annotation accepts a markdown string which can contain templated columns for replacing them with their formatted values. It uses [Mustache](https://github.com/janl/mustache.js) for templating and returns a markdown string.
 
 
-1. [Mustache Templating](#mustache-templating)
-     * [Variables](#variables)
-        * [Usage](#usage)
-        * [Raw Values](#raw-values)
-        * [Foreign Key Values](#foreign-key-values)
-        * [Disable HTML escaping](#disable-escaping)
-        * [Encoding variables for URL manipulation](#encoding-variables-for-url-manipulation)
-        * [Escaping Content](#escaping-Content)
-     * [Samples](#samples)
-     * [Normal replacement](#1-normal-replacement---name)
-     * [Replacement with URL encoding](#2-replacement-with-url-encoding---encodenameencode)
-     * [Replacement with escaping disabled](#3-replacement-with-escaping---date)
-     * [Replacement with null check, disabled escaping and url encoding](#4-replacement-with-null-check-disabled-escaping-and-url-encoding---namename)
-     * [Replacement with negated null check](#5-replacement-with-negated-null-check---namename)
-     * [Null Handling](#6-null-handling)
-     * [Using Pre-defined Attributes](#using-pre-defined-attributes)
-       * [$moment(date) Usage](#moment-usage)
-2. [Markdown Templating](#markdown-formatting)
-   * [To render a link](#1-to-render-a-link)
-   * [To render a download button](#2-to-render-a-download-button)
-   * [To render image](#3-to-render-image)
-   * [To render image with some style content](#4-to-render-image-with-some-style-content)
-   * [To render thumbnail image with aspect ratio and height](#5-to-render-thumbnail-image-with-aspect-ratio-and-height)
-   * [To render thumbnail with link to original image and a caption](#6-to-render-thumbnail-with-link-to-original-image-and-a-caption)
-   * [To render an Iframe](#7-to-render-an-iframe)
-     * [Iframe With a linkable caption](#iframe-with-a-linkable-caption)
-     * [Iframe With a linkable caption positioned at its bottom](#iframe-with-a-linkable-caption-positioned-at-its-bottom)
-     * [Iframe with a linkable caption positioned at its bottom with iframe class and style](#iframe-with-a-linkable-caption-positioned-at-its-bottom-with-iframe-class-and-style)
-     * [Iframe with caption positioned at its bottom with caption class and style](#iframe-with-caption-positioned-at-its-bottom-with-caption-class-and-style)
-     * [Iframe with iframe class, style, caption class and style](#iframe-with-iframe-class-style-caption-class-and-style)
-   * [To render a dropdown download button](#8-to-render-a-dropdown-download-button)
-   * [To Render a block as vocabulary](#9-to-render-a-block-as-vocabulary)
-   * [To Render a video](#10-to-render-a-video)
+# Table of Contents
+
+- [Mustache Templating](#mustache-templating)
+  * [Variables](#variables)
+    + [Usage](#usage)
+    + [Raw Values](#raw-values)
+    + [Foreign Key Values](#foreign-key-values)
+      - [JSON](#json)
+      - [Array](#array)
+    + [Encoding variables for URL manipulation](#encoding-variables-for-url-manipulation)
+    + [Escaping Content](#escaping-content)
+  * [Examples](#examples)
+    + [1. Normal replacement - "{{{name}}}"](#1-normal-replacement---name)
+    + [2. Replacement with URL encoding - "{{#encode}}{{{name}}}{{/encode}}"](#2-replacement-with-url-encoding---encodenameencode)
+    + [3. Replacement with escaping - "{{date}}"](#3-replacement-with-escaping---date)
+    + [4. Replacement with null check, disabled escaping and url encoding - "{{#name}}...{{/name}}"](#4-replacement-with-null-check-disabled-escaping-and-url-encoding---namename)
+    + [5. Replacement with negated-null check - "{{^name}}...{{/name}}"](#5-replacement-with-negated-null-check---namename)
+    + [6. Null Handling](#6-null-handling)
+      - [Limitations](#limitations)
+    + [Using Pre-defined Attributes](#using-pre-defined-attributes)
+      - [$moment Usage](#-moment-usage)
+- [Markdown Formatting](#markdown-formatting)
+  * [Inline Vs. Block](#inline-vs-block)
+  * [Attributes](#attributes)
+  * [Examples](#examples-1)
+    + [1. Link (Anchor)](#1-link-anchor-)
+    + [2. Download Button](#2-download-button)
+    + [3. Image](#3-image)
+    + [4. Thumbnail Image With Aspect Ratio and Height](#4-thumbnail-image-with-aspect-ratio-and-height)
+      - [Multiple Adjacent Images](#multiple-adjacent-images)
+    + [5. Thumbnail With Link To Original Image And A caption](#5-thumbnail-with-link-to-original-image-and-a-caption)
+    + [6. Iframe](#6-iframe)
+      - [Iframe With a linkable caption](#iframe-with-a-linkable-caption)
+      - [Iframe with a linkable caption positioned at its bottom](#iframe-with-a-linkable-caption-positioned-at-its-bottom)
+      - [Iframe with a linkable caption positioned at its bottom with iframe class and style](#iframe-with-a-linkable-caption-positioned-at-its-bottom-with-iframe-class-and-style)
+      - [Iframe with caption positioned at its bottom with caption class and style](#iframe-with-caption-positioned-at-its-bottom-with-caption-class-and-style)
+      - [Iframe with iframe class, style, caption class and style](#iframe-with-iframe-class--style--caption-class-and-style)
+    + [7. Dropdown download button](#7-dropdown-download-button)
+    + [8. Vocabulary](#8-vocabulary)
+    + [9. Video](#9-video)
+    + [10. Subscript](#10-subscript)
+    + [11. Superscript](#11-superscript)
+    + [12. Span (Attach Attributes To Text)](#12-span-attach-attributes-to-text)
    
 # Mustache Templating
 
@@ -291,11 +301,66 @@ ISO datetime is {{$moment.ISOString}}
 
 # Markdown Formatting
 
-The renderer that we use, supports the default markdown syntax with some more features. Please refer to [markdown reference sheet](http://commonmark.org/help/) for markdown syntax. Following are the extra features with some examples.
+The renderer that we use ([markdown-it](https://github.com/markdown-it/markdown-it)), supports the default markdown syntax with some extra features. Please refer to [markdown reference sheet](http://commonmark.org/help/) for markdown syntax.
 
-### 1. To render a link
 
-Without attributes
+## Inline Vs. Block
+
+In HTML we have block and inline elements. Block elements usually add a newline and extra spaces around the content, while inline elements will only take up as much width as is needed to display the content. Paragraphs `<p>`, headers `<h#>`, and division `<div>` are some of the common block elements. Span `<span>`, images `<img>`, and anchors `<a>` are examples for inline blocks.
+
+This concept exists in markdown-it too. If we parse the content as a block, if the given markdown value does not produce a proper block element, it will be wrapped in a `<p>` tag.  While rendering it inline, will not add the `<p>` tag. Also newline (`\n`) is not acceptable in values of inline elements.
+
+```html
+[caption](http://example.com)
+
+#inline output
+<a href="http://example.com">caption</a>
+
+#block output
+<p>
+  <a href="http://example.com">caption</a>
+</p>
+```
+
+Therefore sometimes we prefer to render the value as inline. markdown-it also has different set of rules for inline and block. All the inline tags are acceptable while rendering a block, but not the other way around. For example you cannot have a header in inline. So you need to be careful while using the blocks. The following are different places that we are rendering inline. Other parts of code accept block elements.
+
+- row-name logic. More specifcally the logic for processing `row_markdown_pattern`.
+- While processing `markdown_name` (used on facets, columns, tables, and schemas).
+
+
+## Attributes
+
+You can attach attributes to any element in your markdown. Generally you can attach the attributes in `{}` to your element. For example if you want to add attributes to a link, you can use the `[caption](link){attributes}` template. The acceptable format for attributes:
+
+- Any attribute that starts with a `.` will be treated as class name.
+```html
+[class example](http://example.com){.test}
+
+#OUTPUT
+<p>
+  <a href="http://example.com" class="test">class example</a>
+</p>
+```
+> <p><a href="http://example.com" class="test">class example</a></p>
+
+- If you want to define multiple attributes just seperate them with space.
+
+```html
+**Multiple attributes Example**{.test .cls-2 val=1 disabled}
+
+#OUTPUT
+<p>
+  <strong class="test cls-2" val="1" disabled="">Multiple attributes Example</strong>
+</p>
+```
+> <p><strong class="test cls-2" val="1" disabled="">Multiple attributes Example</strong></p>
+
+
+## Examples
+
+### 1. Link (Anchor)
+
+This is part of commonMark specification. Links are [inline](#inline-vs.-block) elements.
 ```html
 [ChaiseLink](https://dev.isrd.isi.edu/chaise/search)
 
@@ -304,9 +369,11 @@ Without attributes
    <a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a>
 </p>
 ```
+
+
 > <p><a href="https://dev.isrd.isi.edu/chaise/search">ChaiseLink</a></p>
 
-With attribute target="_blank" which will allow it to open in a new tab
+You can attach attributes to the link.
 ```html
 [ChaiseLink](https://dev.isrd.isi.edu/chaise/search){target=_blank}
 
@@ -317,9 +384,9 @@ With attribute target="_blank" which will allow it to open in a new tab
 ```
 > <p><a href="https://dev.isrd.isi.edu/chaise/search" target="_blank">ChaiseLink</a></p>
 
-### 2. To render a Download Button
+### 2. Download Button
 
-Download Link with attributes download and target="_blank" which will allow it to open in a new tab with classes .btn and .btn-primary for CSS styling.
+Download button is a link with some predefined attributes. You can use these attributes to ensure consistent display for the download buttons.`download` and `target="_blank"` which will allow it to open in a new tab with classes `.btn` and `.btn-primary` for CSS styling.
 ```html
 [Jquery Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary target=_blank}
 
@@ -332,9 +399,9 @@ Download Link with attributes download and target="_blank" which will allow it t
 
 **NOTE:** please stick to the above format only to generate a download link.
 
-### 3. To render Image
+### 3. Image
 
-Without any size attributes
+By adding `!` at the begining of a link definition, it will display the image. Images are [inline](#inline-vs.-block) elements.
 ```html
 ![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg)
 
@@ -346,7 +413,8 @@ Without any size attributes
 > <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image"></p>
 
 
-Image with size attributes: width=800 and height=300
+You can define the `width` and `height` attributes for an image.
+
 ```html
 ![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=800 height=300}
 
@@ -358,9 +426,8 @@ Image with size attributes: width=800 and height=300
 
 > <p><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300"></p>
 
-### 4. To render image with some style content
 
-Image with width and max-height and max-width styling: width:500 and style="max-height:300px;max-width:800px;"
+You can also add extra styles to the image to ensure it is displayed correctly.
 
 ```html
 ![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 style="max-height:300px;max-width:800px;"}
@@ -375,7 +442,7 @@ Image with width and max-height and max-width styling: width:500 and style="max-
 
 **NOTE**: You can add any style content to your markdown. For more info on styling you can refer this [tutorial](http://www.w3schools.com/html/html_css.asp)
 
-### 5. To render thumbnail image with aspect ratio and height
+### 4. Thumbnail Image With Aspect Ratio and Height
 
 With attributes height=400 and target=_blank is to open it in new tab
 ```html
@@ -393,7 +460,7 @@ With attributes height=400 and target=_blank is to open it in new tab
 
 > <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" height="400"></a></p>
 
-#### For Multiple adjacent images
+#### Multiple Adjacent Images
 
 With attributes height=200 and target=_blank is to open it in new tab
 ```html
@@ -414,7 +481,9 @@ With attributes height=200 and target=_blank is to open it in new tab
 
 > <p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" height="200"></a> <a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="https://c.fastcompany.net/multisite_files/fastcompany/imagecache/1280/poster/2015/06/3046722-poster-p-1-the-psychology-of-living-in-skyscrapers.jpg" alt="Image" height="200"></a></p>
 
-### 6. To render thumbnail with link to original image and a caption
+### 5. Thumbnail With Link To Original Image And A caption
+
+This is not part of commonMark specification and it will result in a [block](#inline-vs-block). You have to follow the syntax completely (notice the newline in the closing tag). 
 
 With attributes width=500, height=400 and a linkable caption to open it in new tab(All of them are optional)
 ```html
@@ -434,7 +503,9 @@ With attributes width=500, height=400 and a linkable caption to open it in new t
 
 > <figure class="embed-block" style="display:inline-block;"><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><figcaption class="embed-caption">Skyscrapers</figcaption><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" height="200"  /></a></figure>
 
-### 7. To render an iframe 
+### 6. Iframe 
+
+This is not part of commonMark specification and it will result in a [block](#inline-vs-block). You have to follow the syntax completely (notice the newline in the closing tag).
 
 Without any attributes (eg: height and width)
 ```html
@@ -539,7 +610,9 @@ To style the caption of an iframe you can either specify classes using `caption-
 </figure>
 ```
 
-### 8. To render a dropdown download button
+### 7. Dropdown download button
+
+This is not part of commonMark specification and it will result in a [block](#inline-vs-block). You have to follow the syntax completely (notice the newline in the closing tag). 
 
 ```sh
 # :::dropdown CPATION [LINKCAPTION1](URL1){download} [LINKCAPTION2](URL2){download}
@@ -551,16 +624,19 @@ The button has an appearance similar to the [Bootstrap dropdown button](http://g
 
 You can test the `markdown_pattern` string [here](https://tonicdev.com/chiragsanghvi/57b4b5f94c7bbd13004b43f6). Just scroll down and change the `markdown_pattern` string and `obj` object according to your requirement.
 
-### 9. To Render a block as vocabulary
+### 8. Vocabulary
 
-The following markdown pattern turns a bock of text, to a gray bold bubble with color blue.
+To show text as vocabulary, you can use the predefined `vocab` class. The following markdown pattern turns a bock of text, to a gray bold bubble with color blue.
 
 ```sh
 **some bold term**{.vocab}
 # OUTPUT: <strong class="vocab">some bold term</strong>
 ```
 
-### 10. To Render a video
+### 9. Video
+
+This is not part of commonMark specification and it will result in a [block](#inline-vs-block). You have to follow the syntax completely (notice the newline in the closing tag). 
+
 ```
 markdown syntax: '::: video [<caption>](<source>)[{attribute list}] \n:::'
 ```
@@ -649,3 +725,86 @@ Invalid attributes provided to the attribute list will be simple ignored.
     </video>
 </figure>
 ```
+
+### 10. Subscript
+
+This is not part of commonMark specification and it will result in an [inline](#inline-vs-block) element. 
+
+```html
+~This~ should be subscript.
+
+# OUTPUT:
+<p>
+	<sub>This</sub> should be subscript.
+</p>
+```
+> <p><sub>This</sub> should be subscript.</p>
+
+With attributes
+
+```html
+
+~This~{.class-name} should be subscript.
+
+# OUTPUT:
+<p>
+	<sub class="class-name">This</sub> should be subscript.
+</p>
+```
+> <p> <sub class="class-name">This</sub> should be subscript.</p>
+
+
+### 11. Superscript
+
+This is not part of commonMark specification and it will result in an [inline](#inline-vs-block) element. 
+
+Without attributes
+
+```html
+~This~ should be superscript.
+
+# OUTPUT:
+<p>
+	<sup>This</sup> should be superscript.
+</p>
+```
+> <p><sup>This</sup> should be superscript.</p>
+
+
+With attributes
+
+```html
+^This^{.class-name} should be superscript.
+
+# OUTPUT:
+<p>
+	<sup class="class-name">This</sup> should be superscript.
+</p>
+```
+> <p> <sup class="class-name">This</sup> should be superscript.</p>
+
+### 12. Span (Attach Attributes To Text)
+
+This is not part of commonMark specification and it will result in an [inline](#inline-vs-block) element.  Openning tag is `:span:` and closing is `:/span:`.
+
+```html
+This :span:text:/span:{.cl-name style="color:red"} has new color.
+
+# OUTPUT:
+<p>
+	This <span class="cl-name" style="color:red">text</span> has new color.
+</p>
+```
+>This <span class="cl-name" style="color:red">text</span> has new color.</p>
+
+You can also have empty span. You can use this to display glyphicons.
+
+```html
+:span::/span:{.glyphicon .glyphicon-download-alt}
+
+# OUTPUT:
+<p>
+	<span class="glyphicon glyphicon-download-alt"></span>
+</p>
+```
+> <p><span class="glyphicon glyphicon-download-alt"></span></p>
