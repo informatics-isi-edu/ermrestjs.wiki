@@ -355,6 +355,28 @@ You can attach attributes to any element in your markdown. Generally you can att
 ```
 > <p><strong class="test cls-2" val="1" disabled="">Multiple attributes Example</strong></p>
 
+ - Attach attributes to markdown table
+
+```html
+|header|\n|-|\n|text|{.class-name}
+
+#OUTPUT
+<table class="class-name">
+  <thead>
+    <tr>
+      <th>heading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>text</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+> <table class="class-name"><thead><tr><th>heading</th></tr></thead><tbody><tr><td>text</td></tr></tbody></table>
+
 
 ## Examples
 
