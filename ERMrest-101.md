@@ -8,7 +8,7 @@ ERMrest (rhymes with "earn rest") is a general relational data storage service f
 
 # Terminology
 
-To find the complete list of terminology in ermrest please refer to [this document](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/index.md#graph-of-web-resources), in the following we will explain some of them.
+To find the complete list of terminology in ermrest please refer to [this document](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/index.md#graph-of-web-resources), in the following we will explain some of them.
 
 - **Catalog**: a particular dataset. A catalog can have multiple schemas.
 - **Schema**: entire data model of a dataset. A schema can have multiple tables. In ermrest, schemas can be defined with a JSON object. To find some examples please refer to schema document
@@ -71,7 +71,7 @@ You can use ERMrest REST API to take a glance at your model definitions. To acce
 - `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME`: definition of the schema.
 - `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME/table`: definition of all the tables in the schema.
 - `SERVICE/catalog/CATALOG_ID/schema/SCHEMA_NAME/table/TABLE_NAME`: definition of the table.
-- To find more refer to [ERMrest document](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/model/naming.md).
+- To find more refer to [ERMrest document](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/model/naming.md).
 
 Examples:
  - https://dev.facebase.org/ermrest/catalog/1/schema/isa
@@ -93,7 +93,7 @@ Examples:
  - https://dev.facebase.org/ermrest/catalog/1/entity/isa:dataset
  - https://dev.facebase.org/ermrest/catalog/1/entity/isa:dataset/isa:project
 
-ERMrest resources: [Entity Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/rest.md#entity-retrieval)
+ERMrest resources: [Entity Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/rest.md#entity-retrieval)
 
 ### Attribute
     
@@ -104,7 +104,7 @@ To find more information about path, please refer to [Data Path](#data-path) sec
 Examples:
  - https://dev.facebase.org/ermrest/catalog/1/attribute/isa:dataset/project
 
-ERMrest resources: [Attribute Names](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#attribute-names), [Attribute Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/rest.md#attribute-retrieval)
+ERMrest resources: [Attribute Names](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#attribute-names), [Attribute Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/rest.md#attribute-retrieval)
 
 
 ### Attribute Group
@@ -120,7 +120,7 @@ The `GROUP_KEYS` list elements use the same notation as the column reference ele
 Examples:
  - [Getting data for facet](https://dev.facebase.org/ermrest/catalog/1/attributegroup/M:=vocab:gene_terms/dbxref=facebase%3A383%3A/F2:=left(dbxref)=(data_commons:cvterm:dbxref)/$M/F1:=left(cv)=(data_commons:cv:name)/$M/dbxref;M:=array(M:*),F2:=array(F2:*),F1:=array(F1:*)@sort(dbxref)?limit=2)
 
-ERMrest resources: [Attribute Group Names](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#attribute-group-names), [Attribute Group Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/rest.md#attribute-group-retrieval)
+ERMrest resources: [Attribute Group Names](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#attribute-group-names), [Attribute Group Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/rest.md#attribute-group-retrieval)
 
 ### Aggregate
 
@@ -129,11 +129,11 @@ To find more information about path, please refer to [Data Path](#data-path) sec
 Examples:
  - https://dev.facebase.org/ermrest/catalog/1/aggregate/M:=isa:dataset/left(id)=(isa:dataset_gene:dataset_id)/left(gene)=(vocab:gene_terms:dbxref)/dbxref=facebase%3A383%3A/$M/0:=cnt_d(RID)
 
-ERMrest resources: [Aggregate Names](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#aggregate-names), [Aggregate Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/rest.md#aggregate-retrieval)
+ERMrest resources: [Aggregate Names](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#aggregate-names), [Aggregate Retrieval](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/rest.md#aggregate-retrieval)
 
 ### Data Path
 
-[ERMrest introduces](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#data-paths) a general path-based syntax for naming data resources with idioms for navigation and filtering of entity sets. The path element of the data resource name always denotes a set of entities or joined entities. The path must be interpreted from left to right in order to understand its meaning. The denoted entity set is understood upon reaching the right-most element of the path and may be modified by the resource space or api under which the path occurs.
+[ERMrest introduces](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#data-paths) a general path-based syntax for naming data resources with idioms for navigation and filtering of entity sets. The path element of the data resource name always denotes a set of entities or joined entities. The path must be interpreted from left to right in order to understand its meaning. The denoted entity set is understood upon reaching the right-most element of the path and may be modified by the resource space or api under which the path occurs.
 
 #### Path Root
 
@@ -147,7 +147,7 @@ A path consisting of only one table reference denotes the entities within that t
 
 #### Path Filter
 
-In order to retrieve a filtered subset of the entities denoted by parent path, you can use the [filter language](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#filter-language) of ERMrest. Example:
+In order to retrieve a filtered subset of the entities denoted by parent path, you can use the [filter language](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#filter-language) of ERMrest. Example:
 
 - [https://dev.facebase.org/ermrest/catalog/1/entity/dataset/id=6513](https://dev.facebase.org/ermrest/catalog/1/entity/dataset/id=6513)
 - [https://dev.facebase.org/ermrest/catalog/1/entity/isa:dataset/id=6513](https://dev.facebase.org/ermrest/catalog/1/entity/isa:dataset/id=6513)
@@ -156,18 +156,18 @@ In order to retrieve a filtered subset of the entities denoted by parent path, y
 
 As we mentioned the path should be written from left to right. The path always starts with a table, in order to get to another table through joins, you can use the entity linking syntax of ERMrest.
 
-- [Linkage by Explicit Column Mapping](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#linkage-by-explicit-column-mapping) (_used in ERMrestJS_):
+- [Linkage by Explicit Column Mapping](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#linkage-by-explicit-column-mapping) (_used in ERMrestJS_):
 
 		PARENT_PATH /(LEFT_COL, ... )=(RIGHT_TABLE:RIGHT_COL, ... )
 		
 		PARENT_PATH /(LEFT_COL, ... )=(RIGHT_SCHEMA:RIGHT_TABLE:RIGHT_COL, ... )
 		
 		
-	- This would produce an inner join. By [adding `left`, `right`, or `full`](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#outer-join-linkage-by-column-mapping) you can do outer-join.
+	- This would produce an inner join. By [adding `left`, `right`, or `full`](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#outer-join-linkage-by-column-mapping) you can do outer-join.
 	- Examples:
 	  - [Request for getting facet data](https://dev.facebase.org/ermrest/catalog/1/attributegroup/T:=isa:dataset/left(id)=(isa:dataset_gene:dataset_id)/M:=left(gene)=(vocab:gene_terms:dbxref)/F2:=left(dbxref)=(data_commons:cvterm:dbxref)/$M/F1:=left(cv)=(data_commons:cv:name)/$M/name,RID;M:=array(M:*),F2:=array(F2:*),F1:=array(F1:*)@sort(name,RID)?limit=11)
 	
-- [Linkage by Foreign-key Endpoint](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#linkage-by-foreign-key-endpoint):
+- [Linkage by Foreign-key Endpoint](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#linkage-by-foreign-key-endpoint):
 	
 		PARENT_PATH/(COLUMN_NAME,..)
 		
@@ -175,7 +175,7 @@ As we mentioned the path should be written from left to right. The path always s
 		
 		PARENT_PATH/(SCHEMA_NAME:TABLE_NAME:COLUMN_NAME,..)
 
-- [Implicit Linkage](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#entity-links):
+- [Implicit Linkage](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#entity-links):
 
 		PARENT_PATH/SCHEMA_NAME:TABLE_NAME
 		
@@ -195,7 +195,7 @@ The root element or any entity link element may be decorated with an alias prefi
 
 This denotes the same entity set as the plain element but also binds the alias as a way to reference a particular table instance from other path elements to the right of the alias binding. All aliases bound in a single path must be distinct. The alias can form a convenient short-hand to avoid repeating long table names, and also enables expression of more complex concepts not otherwise possible. In ERMrestJS, we are heavily using aliases. 
 
-To [reset a path](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#path-context-reset) to one of the defined aliases, you can use `$ALIAS`. This has no effect on the overall joining structure nor filtering of the parent path but changes the denoted entity set to be that of the aliased table instance. It also changes the column resolution logic to attempt to resolve unqualified column names within the aliased table instance rather than right-most entity link element within parent path.
+To [reset a path](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#path-context-reset) to one of the defined aliases, you can use `$ALIAS`. This has no effect on the overall joining structure nor filtering of the parent path but changes the denoted entity set to be that of the aliased table instance. It also changes the column resolution logic to attempt to resolve unqualified column names within the aliased table instance rather than right-most entity link element within parent path.
 
 Examples:
 
@@ -204,4 +204,4 @@ Examples:
 
 #### Modifiers
 
-Optional sorting and paging modifiers can modify the ordering and results. Please refer to ERMrest [Sort Modifier](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#sort-modifier) and [Paging Modifiers](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/data/naming.md#paging-modifiers) documentations for more.
+Optional sorting and paging modifiers can modify the ordering and results. Please refer to ERMrest [Sort Modifier](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#sort-modifier) and [Paging Modifiers](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#paging-modifiers) documentations for more.
