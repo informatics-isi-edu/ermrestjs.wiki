@@ -5,7 +5,7 @@
 * [Facet Examples](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facet-Examples)
 * [Facets JSON Structure](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure)
 * [Logging](https://github.com/informatics-isi-edu/chaise/wiki/Logging)
-* [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md) 
+* [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/user-doc/annotation.md) 
 * [Model-based Logic and Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Model-based-Logic-and-Heuristics)
 * [Preformat Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pre-Format-Annotation)
 * [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
