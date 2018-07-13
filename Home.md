@@ -1,5 +1,5 @@
 - General Guides
-  - [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md) 
+  - [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/user-doc/annotation.md) 
   - [Preformat Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pre-Format-Annotation)
   - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)  
   - [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
