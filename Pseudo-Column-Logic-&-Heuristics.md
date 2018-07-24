@@ -1,12 +1,10 @@
-~Previously we had very specific pseudo columns, ForeignKey, Key, and InboundForeignKey. But we always wanted to be able to express more than just these three specific cases. This is where the general pseudo columns come into place. Using the syntax that we will explain you can still express those specific pseudo column types. If you want to just look at some examples, go [here](#examples).~
-
-Ermrestjs **pseudo columns** refer to virtual columns created from key and foreign key constraints in the model, as well as aggregation function of those entities/columns. Ermrestjs supports the following categories of pseudo columns: 
+ERMrestJS **pseudo columns** refer to virtual columns created from key and foreign key constraints in the model, as well as aggregation function of those entities/columns. ERMrestJS supports the following categories of pseudo columns: 
 * Key
 * Outbound ForeignKey (single- and multi-hops)
 * Inbound ForeignKey (single- and multi-hops)
 * Aggregate columns
 
-If you want to just look at some examples, go [here](#examples).~
+If you want to just look at some examples, go [here](#examples).
 
 ## Where To Use
 
@@ -15,7 +13,7 @@ You can use pseudo-columns while defining list of [visible columns](https://gith
 
 ## Syntax
 
-Ermrestjs supports both Simple syntax and General syntax. The Simple syntax only supports a small set of pseudo columns including keys, immediate outbound foreign keys, immediate inbound foreign keys, and immediate inbound foreign key of pure and binary association tables. The General syntax supports all types of psuedo-columns mentioned above.      
+ERMrestJS supports both Simple syntax and General syntax. The Simple syntax only supports a small set of pseudo columns including keys, immediate outbound foreign keys, immediate inbound foreign keys, and immediate inbound foreign key of pure and binary association tables. The General syntax supports all types of psuedo-columns mentioned above.      
  
 ### Simple Syntax
 ```
