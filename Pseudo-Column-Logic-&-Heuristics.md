@@ -1,39 +1,74 @@
-Previously we had very specific pseudo columns, ForeignKey, Key, and InboundForeignKey. But we always wanted to be able to express more than just these three specific cases. This is where the general pseudo columns come into place. Using the syntax that we will explain you can still express those specific pseudo column types. If you want to just look at some examples, go [here](#examples).
+~Previously we had very specific pseudo columns, ForeignKey, Key, and InboundForeignKey. But we always wanted to be able to express more than just these three specific cases. This is where the general pseudo columns come into place. Using the syntax that we will explain you can still express those specific pseudo column types. If you want to just look at some examples, go [here](#examples).~
 
-## Data Source
-To define a pseudo column, you need an object with at least the `source` attribute. Please refer to [facet `data source` syntax](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure#data-source) for more information about data source.
+Ermrestjs **pseudo columns** refer to virtual columns created from key and foreign key constraints in the model, as well as aggregation function of those entities/columns. Ermrestjs supports the following categories of pseudo columns: 
+* Key
+* Outbound ForeignKey (single- and multi-hops)
+* Inbound ForeignKey (single- and multi-hops)
+* Aggregate columns
 
-## Extra Attributes
-
-#### entity v.s. scalar
- If the pseudo column can be treated as entity (the column that is defined in data source is key of the table), setting `entity` attribute to `false` will force the scalar mode. This will affect different logic and heuristics. In a nutshell, entity-mode means we try to provide a UX around a set of entities (table rows).  Scalar mode means we try to provide a UX around a set of values like strings, integers, etc.
-
-    "entity": false
-
-
-#### Displayname
-
-To change the default displayname, `markdown_name` can be used.
-
-    "markdown_name": "**new name**"
-
-#### Tooltip
-
-To change the default tooltip for the columns, `comment` can be used.
-
-
-    "comment": "New comment"
-
-
-#### Aggregate
-
-This is only applicable in visible columns definition (Not applicable in Facet definition). You can use this attribute to get aggregate values instead of a table. The available functions are `cnt`, `cnt_d`, `max`, `min`, and `array`.
-- `min` and `max` are only applicable in scalar mode.
-- `array` will return ALL the values including duplicates associated with the specified columns. For data types that are sortable (e.g integer, text), the values will be sorted alphabetically or numerically. Otherwise, it displays values in the order that it receives from ERMrest. There is no paging mechanism to limit what's shown in the aggregate column, therefore please USE WITH CARE as it can incur performance overhead and ugly presentation.
+If you want to just look at some examples, go [here](#examples).~
 
 ## Where To Use
 
 You can use pseudo-columns while defining list of [visible columns](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-visible-columns) and [visible foreign keys](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-visible-foreign-keys). You can use any type of pseudo-columns in your list of visible columns, but only the pseudo-columns that have a path to another table will be allowed for visible foreign keys.
+
+
+## Syntax
+
+Ermrestjs supports both Simple syntax and General syntax. The Simple syntax only supports a small set of pseudo columns including keys, immediate outbound foreign keys, immediate inbound foreign keys, and immediate inbound foreign key of pure and binary association tables. The General syntax supports all types of psuedo-columns mentioned above.      
+ 
+### Simple Syntax
+```
+  <column name> 
+```
+or 
+```
+  [<schema name>, <constraint name>]
+```
+
+where
+* `<Column name>` is the name of the scalar columns
+* `<schema name>` is the name of the schema. For Ermrest psuedo-constraint, the schema name is `""`
+* `<constraint name>` is the name of the key and foreign key constraints. 
+
+Note: If the `[<schema name>, <constraint name>]` is an inbound foreign key from pure and binary association, Chaise will display the table specified by the other foreing key (instead of the pure and binary assocation table itself).   
+
+### General Syntax
+```
+{
+  "source" : <data source>,
+  "entity": <true or false>,
+  "markdown_name": <display name>,
+  "comment": <tooltip message>,
+  "aggregate": <aggregate function>
+}
+```
+
+#### source
+To define a pseudo column, you need an object with at least the `source` attribute. Please refer to [facet `data source` syntax](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure#data-source) for more information on how to define `<data source>`.
+
+#### entity (v.s. scalar)
+ If the pseudo column can be treated as entity (the column that is defined in data source is key of the table), setting `entity` attribute to `false` will force the scalar mode. This will affect different logic and heuristics. In a nutshell, entity-mode means we try to provide a UX around a set of entities (table rows).  Scalar mode means we try to provide a UX around a set of values like strings, integers, etc.
+
+    "entity": false
+
+#### markdown_name
+markdown_name captures the display name of the column. You can change the default display name by setting the markdown_name attribute.
+
+    "markdown_name": "**new name**"
+
+#### comment
+
+In Chaise, comment is displayed as tooltip associated with columns. To change the default tooltip for the columns, the `comment` attribute can be used.
+
+    "comment": "New comment"
+
+
+#### aggregate
+
+This is only applicable in visible columns definition (Not applicable in Facet definition). You can use this attribute to get aggregate values instead of a table. The available functions are `cnt`, `cnt_d`, `max`, `min`, and `array`.
+- `min` and `max` are only applicable in scalar mode.
+- `array` will return ALL the values including duplicates associated with the specified columns. For data types that are sortable (e.g integer, text), the values will be sorted alphabetically or numerically. Otherwise, it displays values in the order that it receives from ERMrest. There is no paging mechanism to limit what's shown in the aggregate column, therefore please USE WITH CARE as it can incur performance overhead and ugly presentation.
 
 ## Logic And Heuristics
 
@@ -75,11 +110,11 @@ Let's assume the following is the ERD of our database. In all the examples we're
 
 ![ERD](https://dev.isrd.isi.edu/~ashafaei/wiki-images/pseudo_col_erd.png)
 
-#### Visible Column List
+### Visible Column List
 
 The following summarizes the different types of columns and syntaxes that are acceptable:
 
-| Type                                     | Old Syntax                               | New Syntax                                                                                                                                            | Acceptable Contexts |                     Behavior                           |
+| Type                                     | Simple Syntax                               | General Syntax                                                                                                                                            | Acceptable Contexts |                     Behavior                           |
 |------------------------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------|----------------------------------------------------|
 | Normal Columns                           | `"col"`, `"id"`                          | `{"source": "col"}`, `{"source": "id", "entity": false}`                                                                                              | All                 |                                                    |
 | Asset Columns                            | `"asset_col"`                            | `{"souce": "asset_col"}`                                                                                                                              | All                 | dl button in read-only upload in edit mode         |
@@ -114,14 +149,15 @@ Other examples:
 {"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, {"inbound": ["S", "f4_cons"]}, "f4_id"], "entity": false, "aggregate": "min"}
 ```
 
-#### Visible ForeignKey List
+### Visible ForeignKey List
+
 ```
 {"source": [{"inbound": ["S", "fk3_cons"]}, "main_f3_id"]}
 {"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, "f3_id"]}
 {"source": [{"inbound": ["S", "fk3_cons"]}, {"outbound": ["S", "main_f3_cons"]}, {"inbound": ["S", "f4_cons"]}, "f4_id"]}
 ```
 
-#### Specific Pseudo Columns
+### Specific Pseudo Columns
 As we mentioned, you can define the specific pseudo columns using the general syntax for pseudo-columns. If you use the both syntax, one of them will be ignored (the one that comes first in the column list will be used. The only implication currently is that you cannot use the general pseudo columns in entry contexts). The following are alternative syntaxes for specific and general pseudo column definition:
 
 1. ForeignKey Pseudo Column:
