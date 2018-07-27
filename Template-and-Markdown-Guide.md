@@ -37,6 +37,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
       - [Limitations](#limitations)
     + [Using Pre-defined Attributes](#using-pre-defined-attributes)
       - [$moment Usage](#-moment-usage)
+- [Handlebars Templating](#handlebars-templating)
 - [Markdown Formatting](#markdown-formatting)
   * [Inline Vs. Block](#inline-vs-block)
   * [Attributes](#attributes)
