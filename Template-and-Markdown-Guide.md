@@ -299,6 +299,11 @@ Locale datetime is {{$moment.LocaleString}}
 ISO datetime is {{$moment.ISOString}}
 ```
 
+# Handlebars Templating
+
+The **Handlebars** template format can be understood [here](https://github.com/informatics-isi-edu/ermrestjs/wiki/Handlebars-Usage). Once templating is done, the returned string is passed to the markdown renderer. To learn about the markdown syntax please refer to the [markdown Formatting](#markdown-formatting) section.
+
+
 # Markdown Formatting
 
 The renderer that we use ([markdown-it](https://github.com/markdown-it/markdown-it)), supports the default markdown syntax with some extra features. Please refer to [markdown reference sheet](http://commonmark.org/help/) for markdown syntax.
