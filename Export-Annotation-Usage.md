@@ -23,4 +23,4 @@ templates: [
 ]
 ```
 
-More can be found [here](https://github.com/informatics-isi-edu/ioboxd/blob/master/doc/integration.md). 
+More information can be found [here](https://github.com/informatics-isi-edu/ioboxd/blob/master/doc/integration.md) with multiple examples.
