@@ -8,6 +8,7 @@
 * [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/user-doc/annotation.md) 
 * [Model-based Logic and Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Model-based-Logic-and-Heuristics)
 * [Preformat Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pre-Format-Annotation)
+* [Export Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Export-Annotation-Usage)
 * [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
 * [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives)
 * [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
