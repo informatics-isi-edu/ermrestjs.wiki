@@ -37,6 +37,7 @@ The `markdown_pattern` parameter of the annotation accepts a markdown string whi
       - [Limitations](#limitations)
     + [Using Pre-defined Attributes](#using-pre-defined-attributes)
       - [$moment Usage](#-moment-usage)
+      - [$catalog Usage](#-catalog-usage)
 - [Handlebars Templating](#handlebars-templating)
 - [Markdown Formatting](#markdown-formatting)
   * [Inline Vs. Block](#inline-vs-block)
@@ -298,6 +299,16 @@ Locale datetime is {{$moment.LocaleString}}
 ```
 ```js
 ISO datetime is {{$moment.ISOString}}
+```
+
+#### $catalog Usage
+`$catalog` is an object that gives you access to the catalog information including version if it is present. The following properties are currently included:
+```
+{
+  snapshot: <id>@<version>,
+  id: id,
+  version: version
+}
 ```
 
 # Handlebars Templating
