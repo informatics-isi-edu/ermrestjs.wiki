@@ -1,5 +1,5 @@
 > **Disclaimer**:
-> We are only supporting mustache features that are explained in this document. We are not responsible for other features that Mustache is supporting. Those features might or might not work in context of ermrestjs.
+> We are only supporting mustache and handlebars features that are explained in this document. We are not responsible for other features that Mustache or Handlebars are supporting. Those features might or might not work in context of ermrestjs.
 
 For information on the annotation **tag:isrd.isi.edu,2016:column-display** specifics you can refer this [document](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-column-display)
 
@@ -9,11 +9,14 @@ The annotation is represented as follows:
 ```javascript
 {
    "CONTEXT_NAME" : {
+       "template_engine": "mustache" || "handlebars"
        "markdown_pattern": "[{{{title}}}](https://dev.isrd.isi.edu/chaise/search?name={{{name}}})"
    }
 }
 ```
-The `markdown_pattern` parameter of the annotation accepts a markdown string which can contain templated columns for replacing them with their formatted values. It uses [Mustache](https://github.com/janl/mustache.js) for templating and returns a markdown string.
+The `markdown_pattern` parameter of the annotation accepts a markdown string which can contain templated columns for replacing them with their formatted values. It uses [Mustache](https://github.com/janl/mustache.js) (by default) for templating and returns a markdown string. 
+
+The `template_engine` parameter accepts a string value of `mustache` or `handlebars`. This allows the flexibility of which templating engine is to be used when interpreting the pattern for expansion. This property is optional.
 
 
 # Table of Contents
