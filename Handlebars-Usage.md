@@ -282,6 +282,7 @@ for context `key="**somevalue ] which is ! special" and value="John"` will resul
 ### Format Date helper
 
 You can use the `formatDate` helper to take any `date` or `timestamp[tz]` value and format it according to the [Pre Format Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pre-Format-Annotation#syntax-for-dates-and-timestamptzs).
+
 Syntax:
 ```
 {{formatDate value format}}
