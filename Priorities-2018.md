@@ -13,11 +13,16 @@
 
 * History support
   - Link to get to latest snapshot
-  - Share specific snapshots/citations
+  - Share specific snapshots/citations (only when the table is not a view)
   - navbar app
+
+* Presentation 
+  - Extend citation to support traditional publications
+
 
 * Visualization 
   - plots in recordset
+
 
 * Logging
   - improve logs
