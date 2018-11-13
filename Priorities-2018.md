@@ -13,10 +13,17 @@
 
 * History support
   - Link to get to latest snapshot
+  - Share specific snapshots/citations
   - navbar app
 
 * Visualization 
   - plots in recordset
+
+* Logging
+  - improve logs
+
+* Misc 
+  - Expand citation to support traditional publication metadata
 
 * House cleaning
   - 
