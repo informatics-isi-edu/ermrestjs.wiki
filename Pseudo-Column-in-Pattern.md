@@ -115,6 +115,7 @@ Since we are going to be explicit and define the key names ourself. We also prop
     }
   ],
 }
+```
 
 - Scalar column:
 ```json
