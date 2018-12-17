@@ -125,4 +125,4 @@ And these are a few examples of how you would access the data in your template:
 }
 ```
 
-In this examples I used the current pattern that we have for raw and display values (assuming `col` is the name of column, `"col"` key name will return the display value and `"_col"` the raw value). We could change this to be more explicit. We could use two different key names of `raw` and display to distinguish them (`col.raw` returns raw and `col.display` returnes the formatted value).
+In this examples I used the current pattern that we have for raw and display values (assuming `col` is the name of column, `"col"` key name will return the display value and `"_col"` the raw value). We could change this to be more explicit. We could use two different key names of `raw` and display to distinguish them (`col.raw` returns raw and `col.display` returnes the formatted value). But that would break the backward compatibility and almost all of the existing templates should change.
