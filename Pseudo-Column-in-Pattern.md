@@ -28,8 +28,6 @@ And these are a few examples of how you would access the data in your template:
 {{{$fkeys.schema.constraint.values.RCT}}} {{{$fkeys.schema.constraint.values._RCT}}}
 ```
 
-Since we are going to be explicit and define the key names ourself. We also propose being explicit about the raw vs. display value. So instead of `{{{column}}}` for display value you have to say `{{{column.display}}}`, and `{{{_column}}}` would change to `{{{column.raw}}}`. Therefore the whole structure of the object for different column types would look like the following:
-
 - Entity Array aggregate:
 
 ```json
@@ -37,12 +35,8 @@ Since we are going to be explicit and define the key names ourself. We also prop
   "entity_arr_agg": [
     {
       "values": {
-        "col": {
-          "raw": {
-            "v": "1"
-          },
-          "display": ""
-        }
+        "col": "1,234",
+        "_col": 1234
       },
       "uri": {
         "detailed": ""
@@ -60,12 +54,8 @@ Since we are going to be explicit and define the key names ourself. We also prop
   "inline_entity_set": [
     {
       "values": {
-        "col": {
-          "raw": {
-            "v": "1"
-          },
-          "display": ""
-        }
+        "col": "1,234",
+        "_col": 1234
       },
       "uri": {
         "detailed": ""
@@ -91,12 +81,8 @@ Since we are going to be explicit and define the key names ourself. We also prop
 {
   "outbound_only": {
     "values": {
-      "col": {
-        "raw": {
-          "v": "1"
-        },
-        "display": ""
-      }
+      "col": "1,234",
+      "_col": 1234
     },
     "uri": {
       "detailed": ""
@@ -120,19 +106,13 @@ Since we are going to be explicit and define the key names ourself. We also prop
 - Scalar column:
 ```json
 {
-  "col": {
-    "raw": 123,
-    "display": "123" 
-  },
-  "array_col": {
-    "raw": [1, 2, 3],
-    "display": "1, 2, 3" 
-  },
-  "jsonb_col": {
-    "raw": {
-      "test": 1
-    },
-    "display": "{\"test\": 1}" 
+  "col": "1,234",
+  "_col": 1234,
+  "array_col": "1, 2, 3",
+  "_array_col": [1, 2, 3],
+  "jsonb_col": "{\n\"test\": \"1\"}\n",
+  "_jsonb_col": {
+    "tes": "1"
   }
 }
 ```
@@ -141,9 +121,8 @@ Since we are going to be explicit and define the key names ourself. We also prop
 
 ```json
 {
-  "count_agg": {
-    "raw": 2,
-    "display": "2"
-  }
+  "count_agg":2
 }
 ```
+
+In this examples I used the current pattern that we have for raw and display values (assuming `col` is the name of column, `"col"` key name will return the display value and `"_col"` the raw value). We could change this to be more explicit. We could use two different key names of `raw` and display to distinguish them (`col.raw` returns raw and `col.display` returnes the formatted value).
