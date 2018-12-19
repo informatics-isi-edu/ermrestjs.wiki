@@ -53,43 +53,73 @@ To give you an example of what that means, the following are some ways of access
 
 ## New Syntax
 
-With the new syntax, our goal is to allow data-modelers to access more data and also let them define the list of foreign-keys to avoid adding unnecessary out-bound foreign-keys to the main request. So this will directly affect the performance. As we discussed in the issue, we are planning on introducing a new table-level annotation to define the data that you want to be available in any pattern environment within that table. It will allow you to define the pseudo-columns that you want to access their data. For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the old `$fkeys.schema.constraint` syntax. To give you an example, assume that the following is your `logical-columns` annotations:
+With the new syntax, our goal is to allow data-modelers to access more data and also let them define the list of foreign-keys to avoid adding unnecessary out-bound foreign-keys to the main request. So this will directly affect the performance. As we discussed in the issue, we are planning on introducing a new table-level annotation to define the data that you want to be available in any pattern environment within that table. It will allow you to define the pseudo-columns that you want to access their data. For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the old `$fkeys.schema.constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
 
-```
-"tag:isrd.isi.edu,2018:logical-columns":{
-  "detailed": {
-    "columns": ["text_col", "jsonb_col", "array_col"],
-    "fkeys": false,
-    "sources": [
-      {
-        "source": [{"outbound": ["schema", "fk1_cons"]}, "f1_id"], 
-        "entity": true, 
-        "key": "all-outbound"
-      },
-      {
-        "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
-        "entity": true, 
-        "key": "entity_set"
-      },
-      {
-        "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
-        "entity": true, 
-        "aggregate": "array"
-        "key": "entity_array_aggregate"
-      },
-      {
-        "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
-        "entity": false,
-        "aggregate": "array" 
-        "key": "scalar_array_aggregate"
-      },
-      {
-        "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
-        "entity": false,
-        "aggregate": "array" 
-        "key": "min_aggregate"
+```json
+"tables": {
+  "main": {
+    "annotations": {
+      "tag:isrd.isi.edu,2019:environments":{
+        "definitions": {
+          "columns": ["text_col", "jsonb_col", "array_col"],
+          "fkeys": [["schema", "fk1_cons"]],
+          "sources": [
+            {
+              "source": [{"outbound": ["schema", "fk1_cons"]}, "f1_id"], 
+              "entity": true, 
+              "key": "all-outbound-custom-name"
+            },
+            {
+              "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
+              "entity": true, 
+              "key": "entity_set-custom-name"
+            },
+            {
+              "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
+              "entity": true, 
+              "aggregate": "array",
+              "key": "entity_array_aggregate-custom-name"
+            },
+            {
+              "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
+              "entity": false,
+              "aggregate": "array",
+              "key": "scalar_array_aggregate-custom-name"
+            },
+            {
+              "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
+              "entity": false,
+              "aggregate": "min",
+              "key": "min_aggregate-custom-name"
+            }
+          ]
+        },
+        "active": {
+          "columns": true,
+          "fkeys": true,
+          "sourcekeys": [
+            "all-outbound-custom-name", "entity_set-custom-name", "entity_array_aggregate-custom-name", 
+            "scalar_array_aggregate-custom-name", "min_aggregate-custom-name"
+          ]
+        }
       }
-    ]
+    }
+  },
+  "f2": {
+    "annotations": {
+      "tag:isrd.isi.edu,2019:environments":{
+        "definitions": {
+          "fkeys": [["schema", "fk3_cons"]]
+          "sources": [
+            {"source": [{"outbound": ["schema", "fk3_cons"]}, "f3_id"], "key": "all_outbound_defined_on_f2"}
+          ]
+        },
+        "active": {
+          "fkeys": true,
+          "sourcekeys": ["all_outbound_defined_on_f2"]
+        }
+      }
+    }
   }
 }
 ```
@@ -106,7 +136,19 @@ Therefore this will be the object that you have access to in your patterns:
   },
   "array_col": "1,234, 1,235, 1,236",
   "_array_col": [1234, 1235, 1236],
-  "all_outbound": {
+  "$fkeys_schema_fk1_cons": {
+     "values": {
+      "f1_id": 1234,
+      "_f1_id": 1234,
+      "f1_text": "t",
+      "_f1_text": "t"
+    },
+    "uri": {
+      "detailed": ""
+    },
+    "rowName": ""
+  },
+  "all_outbound-custom-name": {
     "values": {
       "f1_id": 1234,
       "_f1_id": 1234,
@@ -118,7 +160,7 @@ Therefore this will be the object that you have access to in your patterns:
     },
     "rowName": ""
   },
-  "entity_set": [
+  "entity_set-custom-name": [
     {
       "values": {
         "id": 1,
@@ -126,24 +168,31 @@ Therefore this will be the object that you have access to in your patterns:
         "fk_to_main": 1,
         "_fk_to_main": "1",
         "f2_text": "t1",
-        "_f2_text": "t1"
+        "_f2_text": "t1",
+        "$fkeys_schema_fk3_cons": {
+           "values": {
+             "f3_id": 1234,
+             "_f3_id": 1234
+           },
+           "uri": {"detailed": ""},
+           "rowName": ""
+        },
+        "all_outbound_defined_on_f2": {
+          "values": {
+            "f3_id": 1234,
+            "_f_id": 1234
+          },
+          "uri": {"detailed": ""},
+          "rowName": ""
+        }
       },
       "uri": {
         "detailed": ""
       },
       "rowName": "row_1",
-      "fkeys": {
-        "schema": {
-          "fk3_cons": {
-            "values": {},
-            "uri": {},
-            "rowName": ""
-          }
-        },
-      }
     }
   ],
-  "entity_array_aggregate": [
+  "entity_array_aggregate-custom-name": [
     {
       "values": {
         "id": 1,
@@ -159,19 +208,31 @@ Therefore this will be the object that you have access to in your patterns:
       "rowName": "row_1"
     }
   ],
-  "scalar_array_aggregate": "t1, t2",
-  "_scalar_array_aggregate": ["t1", "t2"],
-  "min_aggregate": "t1",
-  "_min_aggregate": "t1",
+  "scalar_array_aggregate-custom-name": "t1, t2",
+  "_scalar_array_aggregate-custom-name": ["t1", "t2"],
+  "min_aggregate-custom-name": "t1",
+  "_min_aggregate-custom-name": "t1",
 }
 ```
 
 
-## Issues
+## Rules
 
-There are still a few issues that we need to discuss.
-
-1. Currently for the related entities (inline or not), we show a markdown-display mode. This is using the `table-display` that is define on the related entity. In that annotation you have access to the data of the related entity plus its outbound foreign-keys. To make sure we still going to have the same features in the entity set data we are going to include `$fkeys` as well. Should we? which foreign-keys should we include here? Do we allow data-modelers to define the fkeys for the pseudo-columns as well? do we derive it from the table that the pseudo-column is representing? If we're adding `fkeys` here, we should add it to `all-outbound` and `entity_array_aggregate` too (anywhere that is representing a row of data).
-
-2. In this examples I used the current pattern that we have for raw and display values (assuming `col` is the name of column, `"col"` key name will return the display value and `"_col"` the raw value). We could change this to be more explicit. We could use two different key names of `raw` and display to distinguish them (`col.raw` returns raw and `col.display` returns the formatted value). But that would break the backward compatibility and almost all of the existing templates should change.
+- `"sourcekeys"` can be the name of column or fkeys too.
+- When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
+- The query generation in ermrestjs should be based on the unique hash-name that is generating based on source definition. This means if there are source definitions that look the same but data-modeler gave them different names should not generate multiple request. We should do one request but the same data should be available in those given key names.
+- We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist. We are going to consider that pseudo-column invalid if both of them are present.
+- What's going to be available to the pattern is the union of visible-columns and "active" environments. 
+  - **TBD** Does that mean that you can define `key` in visible-columns too? what about visible-foreign-keys?
+- **TBD** We could turn the `sources` array into an object. This will remove the `key` from source definition. But what about the previous point?
+  ```
+   "definitions": {
+     "sources": {
+       "key": {"source": [{"inbound": ["schema", "constraint"]}]}
+     }
+   }
+  ```
+- **TBD** (Requires) There should be a way to inform ermrestjs that the data is now available and we can do the pattern rendering now. We need this because we want to have an indicator to show that the data is final and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know where the page is in its final state.
+- **TBD** You should be able to define a pseudo-column with only display. But should source and display co-exist in a pseudo-column? We need this for the related entities. There should be a way to define the related table for the tabular mode. And also display for the markdown mode.
+- **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
 
