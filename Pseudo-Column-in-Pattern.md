@@ -109,7 +109,7 @@ With the new syntax, our goal is to allow data-modelers to access more data and 
     "annotations": {
       "tag:isrd.isi.edu,2019:environments":{
         "definitions": {
-          "fkeys": [["schema", "fk3_cons"]]
+          "fkeys": [["schema", "fk3_cons"]],
           "sources": [
             {"source": [{"outbound": ["schema", "fk3_cons"]}, "f3_id"], "key": "all_outbound_defined_on_f2"}
           ]
