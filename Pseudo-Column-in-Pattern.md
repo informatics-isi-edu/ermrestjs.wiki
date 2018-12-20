@@ -136,7 +136,7 @@ Therefore this will be the object that you have access to in your patterns:
   },
   "array_col": "1,234, 1,235, 1,236",
   "_array_col": [1234, 1235, 1236],
-  "$fkeys_schema_fk1_cons": {
+  "$fkey_schema_fk1_cons": {
      "values": {
       "f1_id": 1234,
       "_f1_id": 1234,
@@ -235,4 +235,6 @@ Therefore this will be the object that you have access to in your patterns:
 - **TBD** (Requires) There should be a way to inform ermrestjs that the data is now available and we can do the pattern rendering now. We need this because we want to have an indicator to show that the data is final and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know where the page is in its final state.
 - **TBD** You should be able to define a pseudo-column with only display. But should source and display co-exist in a pseudo-column? We need this for the related entities. There should be a way to define the related table for the tabular mode. And also display for the markdown mode.
 - **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
+- **TBD** For now, we decided flatten the $fkeys object. So that if it used to be `$fkeys.schema.constarint` will be changed to `$fkey_schema_constraint`.
+
 
