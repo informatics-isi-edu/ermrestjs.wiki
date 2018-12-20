@@ -222,7 +222,7 @@ Therefore this will be the object that you have access to in your patterns:
 - When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
 - The query generation in ermrestjs should be based on the unique hash-name that is generating based on source definition. This means if there are source definitions that look the same but data-modeler gave them different names should not generate multiple request. We should do one request but the same data should be available in those given key names.
 - We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist. We are going to consider that pseudo-column invalid if both of them are present.
-- What's going to be available to the pattern is the union of visible-columns and "active" environments. 
+- UPDATE THIS ABOUT UNION: UNION is about the requests and not what is available in patterns...
   - **TBD** Does that mean that you can define `key` in visible-columns too? what about visible-foreign-keys?
 - **TBD** We could turn the `sources` array into an object. This will remove the `key` from source definition. But what about the previous point?
   ```
