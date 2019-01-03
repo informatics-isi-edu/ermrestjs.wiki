@@ -1,14 +1,13 @@
-We are planning to change the object that you can access to in your pattern annotations (`markdown_pattern`, `url_pattern`, etc.). In this document we will try to explain the change and compare the old and new syntax. 
-
+We are going to describe the set of changes that is required for [allowing pseudo columns in templating environments](https://github.com/informatics-isi-edu/ermrestjs/issues/617). With these changes we can access any pseudo column data in pattern annotations (`markdown_pattern`, `url_pattern`, etc.). For an easier explanation we are going to focus on an example. We are going to show the structure of object that is accessible through pattern annotations.
 
 ## ERD
 Assume the following is the ERD and we're writing these annotations for the table `main`.
 
-![](https://dev.isrd.isi.edu/~ashafaei/wiki-images/pseudo_column_in_pattern.png)
+![](https://dev.isrd.isi.edu/~ashafaei/wiki-images/pseudo_column_in_template_erd.png)
 
 ## Old Syntax
 
-Based on the given ERD, the following will be the object that you have access to in your annotation.
+Based on the given ERD, the following will be the object available in templating environments.
 
 ```json
 {
@@ -53,7 +52,7 @@ To give you an example of what that means, the following are some ways of access
 
 ## New Syntax
 
-With the new syntax, our goal is to allow data-modelers to access more data and also let them define the list of foreign-keys to avoid adding unnecessary out-bound foreign-keys to the main request. So this will directly affect the performance. As we discussed in the issue, we are planning on introducing a new table-level annotation to define the data that you want to be available in any pattern environment within that table. It will allow you to define the pseudo-columns that you want to access their data. For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the old `$fkeys.schema.constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
+With the new syntax, our goal is to allow data-modelers to access more data and also let them define the list of foreign-keys to avoid adding unnecessary out-bound foreign-keys to the main request. So this will directly affect the performance. As we discussed in the issue, we are planning on introducing a new table-level annotation to define the data that you want to be available in any pattern environment within that table. For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
 
 ```json
 "tables": {
@@ -124,7 +123,7 @@ With the new syntax, our goal is to allow data-modelers to access more data and 
 }
 ```
 
-Therefore this will be the object that you have access to in your patterns:
+Therefore this will be the object that you have access to in templates written for table `main` (`visible-columns`, `visible-foreign-keys`, etc.):
 
 ```json
 {
@@ -220,11 +219,9 @@ Therefore this will be the object that you have access to in your patterns:
 
 - `"sourcekeys"` can be the name of column or fkeys too.
 - When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
-- The query generation in ermrestjs should be based on the unique hash-name that is generating based on source definition. This means if there are source definitions that look the same but data-modeler gave them different names should not generate multiple request. We should do one request but the same data should be available in those given key names.
-- We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist. We are going to consider that pseudo-column invalid if both of them are present.
-- UPDATE THIS ABOUT UNION: UNION is about the requests and not what is available in patterns...
-  - **TBD** Does that mean that you can define `key` in visible-columns too? what about visible-foreign-keys?
-- **TBD** We could turn the `sources` array into an object. This will remove the `key` from source definition. But what about the previous point?
+- The query generation in ermrestjs should be based on the unique hash-name that is generated based on the source definition. This means that source definitions that look the same but data-modeler gave them different names, should not generate multiple request. We should do one request but the same data should be available in those given key names.
+- We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
+- **TBD** We could turn the `sources` array into an object. This will remove the `key` from source definition and will avoid the confusion that you can define `key` on any source-definition.
   ```
    "definitions": {
      "sources": {
@@ -232,9 +229,9 @@ Therefore this will be the object that you have access to in your patterns:
      }
    }
   ```
-- **TBD** (Requires) There should be a way to inform ermrestjs that the data is now available and we can do the pattern rendering now. We need this because we want to have an indicator to show that the data is final and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know where the page is in its final state.
+- **TBD** (Requires) There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading.
 - **TBD** You should be able to define a pseudo-column with only display. But should source and display co-exist in a pseudo-column? We need this for the related entities. There should be a way to define the related table for the tabular mode. And also display for the markdown mode.
 - **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
-- **TBD** For now, we decided flatten the $fkeys object. So that if it used to be `$fkeys.schema.constarint` will be changed to `$fkey_schema_constraint`.
+- **TBD** For now, we decided to flatten the $fkeys object. So that if it used to be accessible with `$fkeys.schema.constarint` syntax, we need to change it to `$fkey_schema_constraint`.
 
 
