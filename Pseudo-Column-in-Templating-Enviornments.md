@@ -56,16 +56,23 @@ With the new syntax, our goal are to allow data-modelers to
 - access pseudo-columns in templating environment, and 
 - explicitly define the list of foreign-keys to address performance issue (e.g. use this feature to avoid adding unnecessary out-bound foreign-keys to the main request). 
 
-As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:environments` to define the data that you want to be available in any pattern environment within that table. For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
+As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:environments` to define the data that you want to be available in any pattern environment within that table. 
+```
+tag:isrd.isi.edu,2019:environments : {
+  definition : {}, // define variable definition 
+  active : {} // identify an active list of variables for different contexts
+}
+```
+For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
 
-```json
+```
 "tables": {
   "main": {
     "annotations": {
       "tag:isrd.isi.edu,2019:environments":{
         "definitions": {
-          "columns": ["text_col", "jsonb_col", "array_col"], // or true for all columns
-          "fkeys": [["schema", "fk1_cons"]], // or true for all outbound fks
+          "columns": ["text_col", "jsonb_col", "array_col"], // or true for all columns; default is true
+          "fkeys": [["schema", "fk1_cons"]], // or true for all outbound fks; default is true
           "sources": [
             {
               "source": [{"outbound": ["schema", "fk1_cons"]}, "f1_id"], 
@@ -98,12 +105,14 @@ As we discussed in the issue, we are planning on introducing a new table-level a
           ]
         },
         "active": {
-          "columns": true, // all columns defined in the env?
-          "fkeys": true, // all fks defined in the env?
-          "sourcekeys": [
-            "all-outbound-custom-name", "entity_set-custom-name", "entity_array_aggregate-custom-name", 
-            "scalar_array_aggregate-custom-name", "min_aggregate-custom-name"
-          ]
+          "*" : {
+            "columns": true, // all columns defined in the env? 
+            "fkeys": true, // all fks defined in the env?
+            "sourcekeys": [ // contain any keys or just from the source list above? 
+              "all-outbound-custom-name", "entity_set-custom-name", "entity_array_aggregate-custom-name", 
+              "scalar_array_aggregate-custom-name", "min_aggregate-custom-name"
+            ]
+          }
         }
       }
     }
@@ -118,8 +127,10 @@ As we discussed in the issue, we are planning on introducing a new table-level a
           ]
         },
         "active": {
-          "fkeys": true,
-          "sourcekeys": ["all_outbound_defined_on_f2"]
+          "*" : {
+            "fkeys": true,
+            "sourcekeys": ["all_outbound_defined_on_f2"]
+          }
         }
       }
     }
@@ -129,7 +140,7 @@ As we discussed in the issue, we are planning on introducing a new table-level a
 
 Therefore this will be the object that you have access to in templates written for table `main` (`visible-columns`, `visible-foreign-keys`, etc.):
 
-```json
+```
 {
   "text_col": "test",
   "_text_col": "test",
@@ -172,7 +183,7 @@ Therefore this will be the object that you have access to in templates written f
         "_fk_to_main": "1",
         "f2_text": "t1",
         "_f2_text": "t1",
-        "$fkeys_schema_fk3_cons": {
+        "$fkeys_schema_fk3_cons": { // through fkey definition; not available in arr_agg
            "values": {
              "f3_id": 1234,
              "_f3_id": 1234
@@ -180,7 +191,7 @@ Therefore this will be the object that you have access to in templates written f
            "uri": {"detailed": ""},
            "rowName": ""
         },
-        "all_outbound_defined_on_f2": {
+        "all_outbound_defined_on_f2": { // through source definition; not available in arr_agg
           "values": {
             "f3_id": 1234,
             "_f_id": 1234
@@ -238,4 +249,20 @@ Therefore this will be the object that you have access to in templates written f
 - **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
 - **TBD** For now, we decided to flatten the $fkeys object. So that if it used to be accessible with `$fkeys.schema.constarint` syntax, we need to change it to `$fkey_schema_constraint`.
 
-
+## Integration with visible columns and visible fks
+```
+"tag:isrd.isi.edu,2016:visible-columns": {
+  "detailed": [
+      {
+        "source": null,
+        "require_sourcekeys": ["key1"]
+        "display": {
+          "markdown_pattern": "<prefix>{{{key1.0.rowName}}} <suffix> {{{key1.0.values.RID}}}",
+        }
+      },
+      {
+        "source": "key1"
+      }
+   ]
+}
+```
