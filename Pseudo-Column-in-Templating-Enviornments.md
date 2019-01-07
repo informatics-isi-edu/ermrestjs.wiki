@@ -52,7 +52,11 @@ To give you an example of what that means, the following are some ways of access
 
 ## New Syntax
 
-With the new syntax, our goal is to allow data-modelers to access more data and also let them define the list of foreign-keys to avoid adding unnecessary out-bound foreign-keys to the main request. So this will directly affect the performance. As we discussed in the issue, we are planning on introducing a new table-level annotation to define the data that you want to be available in any pattern environment within that table. For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
+With the new syntax, our goal are to allow data-modelers to 
+- access pseudo-columns in templating environment, and 
+- explicitly define the list of foreign-keys to address performance issue (e.g. use this feature to avoid adding unnecessary out-bound foreign-keys to the main request). 
+
+As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:environments` to define the data that you want to be available in any pattern environment within that table. For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
 
 ```json
 "tables": {
@@ -60,8 +64,8 @@ With the new syntax, our goal is to allow data-modelers to access more data and 
     "annotations": {
       "tag:isrd.isi.edu,2019:environments":{
         "definitions": {
-          "columns": ["text_col", "jsonb_col", "array_col"],
-          "fkeys": [["schema", "fk1_cons"]],
+          "columns": ["text_col", "jsonb_col", "array_col"], // or true for all columns
+          "fkeys": [["schema", "fk1_cons"]], // or true for all outbound fks
           "sources": [
             {
               "source": [{"outbound": ["schema", "fk1_cons"]}, "f1_id"], 
@@ -94,8 +98,8 @@ With the new syntax, our goal is to allow data-modelers to access more data and 
           ]
         },
         "active": {
-          "columns": true,
-          "fkeys": true,
+          "columns": true, // all columns defined in the env?
+          "fkeys": true, // all fks defined in the env?
           "sourcekeys": [
             "all-outbound-custom-name", "entity_set-custom-name", "entity_array_aggregate-custom-name", 
             "scalar_array_aggregate-custom-name", "min_aggregate-custom-name"
