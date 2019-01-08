@@ -67,9 +67,9 @@ With the new syntax, our goal are to allow data-modelers to
 
 As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:environments` to define the data that you want to be available in any pattern environment within that table. 
 ```
-tag:isrd.isi.edu,2019:environments : {
-  definition : {}, // define variable definition 
-  active : {} // identify an active list of variables for different contexts
+"tag:isrd.isi.edu,2019:environments": {
+  "definition" : {}, // define variable definition 
+  "active" : {} // identify an active list of variables for different contexts
 }
 ```
 For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
@@ -82,36 +82,31 @@ For backward-compatibility purpose you can also define the list of `fkeys` that 
         "definitions": {
           "columns": ["text_col", "jsonb_col", "array_col"], // or true for all columns; default is true
           "fkeys": [["schema", "fk1_cons"]], // or true for all outbound fks; default is true
-          "sources": [
-            {
+          "sources": {
+            "all-outbound-custom-name": {
               "source": [{"outbound": ["schema", "fk1_cons"]}, "f1_id"], 
-              "entity": true, 
-              "key": "all-outbound-custom-name"
+              "entity": true
             },
-            {
+            "entity_set-custom-name": {
+              "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
+              "entity": true,
+            },
+            "entity_array_aggregate-custom-name": {
               "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
               "entity": true, 
-              "key": "entity_set-custom-name"
+              "aggregate": "array"
             },
-            {
-              "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
-              "entity": true, 
-              "aggregate": "array",
-              "key": "entity_array_aggregate-custom-name"
-            },
-            {
+            "scalar_array_aggregate-custom-name": {
               "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
               "entity": false,
-              "aggregate": "array",
-              "key": "scalar_array_aggregate-custom-name"
+              "aggregate": "array"
             },
-            {
+            "min_aggregate-custom-name": {
               "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
               "entity": false,
-              "aggregate": "min",
-              "key": "min_aggregate-custom-name"
+              "aggregate": "min"
             }
-          ]
+          }
         },
         "active": {
           "*" : {
@@ -131,9 +126,11 @@ For backward-compatibility purpose you can also define the list of `fkeys` that 
       "tag:isrd.isi.edu,2019:environments":{
         "definitions": {
           "fkeys": [["schema", "fk3_cons"]],
-          "sources": [
-            {"source": [{"outbound": ["schema", "fk3_cons"]}, "f3_id"], "key": "all_outbound_defined_on_f2"}
-          ]
+          "sources": {
+            "all_outbound_defined_on_f2": {
+              "source": [{"outbound": ["schema", "fk3_cons"]}, "f3_id"]}
+            }
+          }
         },
         "active": {
           "*" : {
