@@ -150,7 +150,7 @@ Therefore this will be the object that you have access to in templates written f
   },
   "array_col": "1,234, 1,235, 1,236",
   "_array_col": [1234, 1235, 1236],
-  "$fkey_schema_fk1_cons": {
+  "$fkey_schema_fk1_cons": {  // requires refactoring annotation to flatten the new default key names (see issues below)
      "values": {
       "f1_id": 1234,
       "_f1_id": 1234,
@@ -245,19 +245,21 @@ Therefore this will be the object that you have access to in templates written f
    }
   ```
 - **TBD** (Requires) There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading.
-- **TBD** You should be able to define a pseudo-column with only display. But should source and display co-exist in a pseudo-column? We need this for the related entities. There should be a way to define the related table for the tabular mode. And also display for the markdown mode.
 - **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
-- **TBD** For now, we decided to flatten the $fkeys object. So that if it used to be accessible with `$fkeys.schema.constarint` syntax, we need to change it to `$fkey_schema_constraint`.
 
 ## Integration with visible columns and visible fks
 ```
 "tag:isrd.isi.edu,2016:visible-columns": {
   "detailed": [
       {
-        "source": null,
-        "require_sourcekeys": ["key1"]
-        "display": {
+        "source": null, // source or sourcekey have to be defined
+        "required_sourcekeys": ["key1"], // inform data dependency 
+        "display": { 
+          // All columns, fks defined in the main table active list, 
+          // and required_sourcekeys are allowed in templating 
           "markdown_pattern": "<prefix>{{{key1.0.rowName}}} <suffix> {{{key1.0.values.RID}}}",
+          "page_size" : 10,
+          "row_order" : [{"column": col_name, "descending": true}]
         }
       },
       {
@@ -266,3 +268,58 @@ Therefore this will be the object that you have access to in templates written f
    ]
 }
 ```
+
+- **TBD** You should be able to define a pseudo-column with only display. But should source and display co-exist in a pseudo-column? We need this for the related entities. There should be a way to define the related table for the tabular mode. And also display for the markdown mode.
+  - source and display are independent
+  - source or sourcekey has to be defined (use for default)
+  - if required_sourcekeys is null, then the templating env only have access to all columns and fks defined in the main table active list. 
+- ermrestjs will make a union of active list and what's defined in visible-column and visible-fk-columns. 
+- display ordering: 
+  - Native columns get displayed first 
+  - All psuedo columns get 
+
+## default fkey systax
+- **TBD** For now, we decided to flatten the $fkeys object. So that if it used to be accessible with `$fkeys.schema.constarint` syntax, we need to change it to `$fkey_schema_constraint`.
+  - the current format is hierarchical and is not consistent with the self-defined key (which is flat). For consistency, can we change the systax to be the flatten name?
+```
+{
+  "text_col": "test",
+  "_text_col": "test",
+  ...
+  "$fkey_schema_fk1_cons": {  // requires refactoring annotation to flatten the new default key names (see issues below)
+     "values": {
+      "f1_id": 1234,
+      "_f1_id": 1234,
+      "f1_text": "t",
+      "_f1_text": "t"
+    },
+    "uri": {
+      "detailed": ""
+    },
+    "rowName": ""
+  }
+  ...
+}
+vs
+{
+  "text_col": "test",
+  "_text_col": "test",
+  ...
+  "$fkeys": {
+    "schema": {
+      "fk1_cons": {
+        "values": {
+          "id": 1,
+          "_id": 1,
+          "f1_text": "t",
+          "_f1_text": "t"
+        },
+        "rowName": "row name of 1",
+        "uri": {
+          "detailed": "link to record"
+        }
+      }
+    }
+  }
+  ...
+}
