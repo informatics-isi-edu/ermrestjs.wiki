@@ -270,7 +270,7 @@ Therefore this will be the object that you have access to in templates written f
         }
       },
       {
-        "source": "key1"
+        "sourcekey": "key1"
       }
    ]
 }
