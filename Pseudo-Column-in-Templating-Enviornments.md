@@ -233,7 +233,7 @@ Therefore this will be the object that you have access to in templates written f
 ## Rules
 
 - `"sourcekeys"` can be the name of column or fkeys too.
-- When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
+- **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
 - The query generation in ermrestjs should be based on the unique hash-name that is generated based on the source definition. This means that source definitions that look the same but data-modeler gave them different names, should not generate multiple request. We should do one request but the same data should be available in those given key names.
 - We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
 - **TBD** We could turn the `sources` array into an object. This will remove the `key` from source definition and will avoid the confusion that you can define `key` on any source-definition.
@@ -244,8 +244,6 @@ Therefore this will be the object that you have access to in templates written f
      }
    }
   ```
-- **TBD** (Requires) There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading.
-- **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
 
 ## Integration with visible columns and visible fks
 ```
@@ -269,11 +267,13 @@ Therefore this will be the object that you have access to in templates written f
 }
 ```
 
+
 - **TBD** You should be able to define a pseudo-column with only display. But should source and display co-exist in a pseudo-column? We need this for the related entities. There should be a way to define the related table for the tabular mode. And also display for the markdown mode.
   - source and display are independent
   - source or sourcekey has to be defined (use for default)
-  - if required_sourcekeys is null, then the templating env only have access to all columns and fks defined in the main table active list. 
 - ermrestjs will make a union of active list and what's defined in visible-column and visible-fk-columns. 
+- **TBD** (Requires) There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading.
+  - if required_sourcekeys is null, then the templating env only have access to all columns and fks defined in the main table active list. 
 - display ordering: 
   - Native columns get displayed first 
   - All psuedo columns get 
@@ -323,3 +323,6 @@ vs
   }
   ...
 }
+
+## Other issues:
+- When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
