@@ -326,3 +326,6 @@ vs
 
 ## Other issues:
 - When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
+
+# Examples (GUDMAP)
+- displaying min TS and Max TS on the Gene Page
