@@ -1,5 +1,14 @@
 We are going to describe the set of changes that is required for [allowing pseudo columns in templating environments](https://github.com/informatics-isi-edu/ermrestjs/issues/617). With these changes we can access any pseudo column data in pattern annotations (`markdown_pattern`, `url_pattern`, etc.). For an easier explanation we are going to focus on an example. We are going to show the structure of object that is accessible through pattern annotations.
 
+## Table of Contents
+
+- [ERD](#erd): Relationship of tables used in this example
+- [Old Syntax](#old-syntax): The available data in templating based on current implementation.
+- [New Syntax](#new-syntax): Desired available data in templating.
+- [Rules](#rules)
+- [Integration with visible columns and visible fks](#integration-with-visible-columns-and-visible-fks)
+- [default fkey syntax](#default-fkey-syntax): Old vs. new fkeys syntax.
+
 ## ERD
 Assume the following is the ERD and we're writing these annotations for the table `main`.
 
@@ -278,9 +287,9 @@ Therefore this will be the object that you have access to in templates written f
   - Native columns get displayed first 
   - All psuedo columns get 
 
-## default fkey systax
+## default fkey syntax
 - **TBD** For now, we decided to flatten the $fkeys object. So that if it used to be accessible with `$fkeys.schema.constarint` syntax, we need to change it to `$fkey_schema_constraint`.
-  - the current format is hierarchical and is not consistent with the self-defined key (which is flat). For consistency, can we change the systax to be the flatten name?
+  - the current format is hierarchical and is not consistent with the self-defined key (which is flat). For consistency, can we change the syntax to be the flatten name?
 ```
 {
   "text_col": "test",
@@ -323,9 +332,10 @@ vs
   }
   ...
 }
+```
 
 ## Other issues:
 - When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
 
-# Examples (GUDMAP)
+## Examples (GUDMAP)
 - displaying min TS and Max TS on the Gene Page
