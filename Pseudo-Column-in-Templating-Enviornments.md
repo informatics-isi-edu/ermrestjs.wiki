@@ -68,8 +68,9 @@ With the new syntax, our goal are to allow data-modelers to
 As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:environments` to define the data that you want to be available in any pattern environment within that table. 
 ```
 "tag:isrd.isi.edu,2019:environments": {
-  "definition" : {}, // define variable definition 
-  "active" : {} // identify an active list of variables for different contexts
+  "columns": true, // list of columns. true means all the columns.
+  "fkeys": true, // list of fkeys. true means all the fkeys
+   "sources": {} // an object, defining the available pseudo-columns. the key will be used for referring to them in template
 }
 ```
 For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
@@ -79,43 +80,31 @@ For backward-compatibility purpose you can also define the list of `fkeys` that 
   "main": {
     "annotations": {
       "tag:isrd.isi.edu,2019:environments":{
-        "definitions": {
-          "columns": ["text_col", "jsonb_col", "array_col"], // or true for all columns; default is true
-          "fkeys": [["schema", "fk1_cons"]], // or true for all outbound fks; default is true
-          "sources": {
-            "all-outbound-custom-name": {
-              "source": [{"outbound": ["schema", "fk1_cons"]}, "f1_id"], 
-              "entity": true
-            },
-            "entity_set-custom-name": {
-              "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
-              "entity": true,
-            },
-            "entity_array_aggregate-custom-name": {
-              "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
-              "entity": true, 
-              "aggregate": "array"
-            },
-            "scalar_array_aggregate-custom-name": {
-              "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
-              "entity": false,
-              "aggregate": "array"
-            },
-            "min_aggregate-custom-name": {
-              "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
-              "entity": false,
-              "aggregate": "min"
-            }
-          }
-        },
-        "active": {
-          "*" : {
-            "columns": true, // all columns defined in the env? 
-            "fkeys": true, // all fks defined in the env?
-            "sourcekeys": [ // contain any keys or just from the source list above? 
-              "all-outbound-custom-name", "entity_set-custom-name", "entity_array_aggregate-custom-name", 
-              "scalar_array_aggregate-custom-name", "min_aggregate-custom-name"
-            ]
+        "columns": ["text_col", "jsonb_col", "array_col"], // or true for all columns; default is true
+        "fkeys": [["schema", "fk1_cons"]], // or true for all outbound fks; default is true
+        "sources": {
+          "all-outbound-custom-name": {
+            "source": [{"outbound": ["schema", "fk1_cons"]}, "f1_id"], 
+            "entity": true
+          },
+          "entity_set-custom-name": {
+            "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
+            "entity": true,
+          },
+          "entity_array_aggregate-custom-name": {
+            "source": [{"inbound": ["schema", "fk2_cons"]}, "id"], 
+            "entity": true, 
+            "aggregate": "array"
+          },
+          "scalar_array_aggregate-custom-name": {
+            "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
+            "entity": false,
+            "aggregate": "array"
+          },
+          "min_aggregate-custom-name": {
+            "source": [{"inbound": ["schema", "fk2_cons"]}, "f2_text"], 
+            "entity": false,
+            "aggregate": "min"
           }
         }
       }
@@ -124,18 +113,11 @@ For backward-compatibility purpose you can also define the list of `fkeys` that 
   "f2": {
     "annotations": {
       "tag:isrd.isi.edu,2019:environments":{
-        "definitions": {
-          "fkeys": [["schema", "fk3_cons"]],
-          "sources": {
-            "all_outbound_defined_on_f2": {
-              "source": [{"outbound": ["schema", "fk3_cons"]}, "f3_id"]}
-            }
-          }
-        },
-        "active": {
-          "*" : {
-            "fkeys": true,
-            "sourcekeys": ["all_outbound_defined_on_f2"]
+        "columns": true,
+        "fkeys": [["schema", "fk3_cons"]],
+        "sources": {
+          "all_outbound_defined_on_f2": {
+            "source": [{"outbound": ["schema", "fk3_cons"]}, "f3_id"]}
           }
         }
       }
@@ -235,29 +217,13 @@ Therefore this will be the object that you have access to in templates written f
 }
 ```
 
-
-## Rules
-
-- `"sourcekeys"` can be the name of column or fkeys too.
-- **TBD** What's the point of having `columns` and `fkeys` in the definitions? If columns in the active set is defining a bigger list than the definitions, should we ignore them? 
-- The query generation in ermrestjs should be based on the unique hash-name that is generated based on the source definition. This means that source definitions that look the same but data-modeler gave them different names, should not generate multiple request. We should do one request but the same data should be available in those given key names.
-- We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
-- **TBD** We could turn the `sources` array into an object. This will remove the `key` from source definition and will avoid the confusion that you can define `key` on any source-definition.
-  ```
-   "definitions": {
-     "sources": {
-       "key": {"source": [{"inbound": ["schema", "constraint"]}]}
-     }
-   }
-  ```
-
 ## Integration with visible columns and visible fks
 ```
 "tag:isrd.isi.edu,2016:visible-columns": {
   "detailed": [
       {
         "source": null, // source or sourcekey have to be defined
-        "required_sourcekeys": ["key1"], // inform data dependency 
+        "waitfor": ["key1"], // inform data dependency 
         "display": { 
           // All columns, fks defined in the main table active list, 
           // and required_sourcekeys are allowed in templating 
@@ -274,15 +240,45 @@ Therefore this will be the object that you have access to in templates written f
 ```
 
 
-- **TBD** You should be able to define a pseudo-column with only display. But should source and display co-exist in a pseudo-column? We need this for the related entities. There should be a way to define the related table for the tabular mode. And also display for the markdown mode.
-  - source and display are independent
-  - source or sourcekey has to be defined (use for default)
-- ermrestjs will make a union of active list and what's defined in visible-column and visible-fk-columns. 
-- **TBD** (Requires) There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading.
-  - if required_sourcekeys is null, then the templating env only have access to all columns and fks defined in the main table active list. 
-- display ordering: 
-  - Native columns get displayed first 
-  - All psuedo columns get 
+## Rules
+
+- The query generation in ermrestjs should be based on the unique hash-name that is generated based on the source definition. This means that source definitions that look the same but data-modeler gave them different names, should not generate multiple request. We should do one request but the same data should be available in those given key names.
+
+- ermerstjs/chaise must dynamically determine which environment variables are used in order to get their data. Apart from the used environment variables, we have to generate requests for all the sources defined on visible-columns and visible-foreignkeys (depending on the app).
+- We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
+  - **TBD** Currently we are removing duplicate pseudo-columns based on the source definition. Should we remove them based on sourcekey? or source? what if we have two pseudo-columns that are using the same source but with different `sourcekey` names? Should we continue removing duplicates?
+
+- source and sourcekey are optional for visible-columns. Although at least one of them must be defined for visible-foreignkeys (for tabular mode).
+
+- We should allow `display` and other pseudo-column attribute (`markdown_name`, etc.) in the definition list. If the same attribute is defined on the pseudo-column, it will overwrite that attribute.
+  - Column display heuristics:
+    - Use the display defined on the pseudo-column definition.
+    - Use the display defined on the environment definition.
+    - Use the old display settings (scalar -> column-display, entity -> table-display, etc.).
+
+- There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading. For that, we have added the `waitfor` field. 
+   - It's an array of dependencies. We are going to render the pattern as soon as we got the request for all the dependencies.
+  - if it's null, then the templating env only have access to all columns and fks defined in the main table. 
+
+- In case of array aggregate and inline table in record, we should allow `row_order` and `page_size` in display settings (**TBD** scalar vs. entity? page_size is applicable for both but row_order is not). This will only affect the inline display and won't affect the tabular display. **TBD** should we allow a way to change these? or just fall back to the table-display? instead of just display we could have `column_display` and `table_display`. One suggestion was the following:
+  ```json 
+  {
+    "source": [],
+    "display": {
+      "markdown_pattern": "",
+      "preformat": {
+        "array_order": [],
+        "max_array_length": 1
+      }
+    }
+  }
+  ```
+  With this approach, we can later add other preformat settings to this object.
+
+- display ordering (**TBD** since waitfor is only used for `display`, should we move it inside the display? (???)): 
+  1. All native and all-outbound columns without `waitfor` attribute (???).
+  2. All columns that have `waitfor` attribute will be displayed gradually as soon as all their dependencies are finished getting the data.
+  3. All pseudo-columns without `waitfor` and `display`.
 
 ## default fkey syntax
 - **TBD** For now, we decided to flatten the $fkeys object. So that if it used to be accessible with `$fkeys.schema.constarint` syntax, we need to change it to `$fkey_schema_constraint`.
