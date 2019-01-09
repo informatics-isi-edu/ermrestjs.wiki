@@ -242,9 +242,6 @@ Therefore this will be the object that you have access to in templates written f
 
 ## Rules
 
-- The query generation in ermrestjs should be based on the unique hash-name that is generated based on the source definition. This means that source definitions that look the same but data-modeler gave them different names, should not generate multiple request. We should do one request but the same data should be available in those given key names.
-
-- ermerstjs/chaise must dynamically determine which environment variables are used in order to get their data. Apart from the used environment variables, we have to generate requests for all the sources defined on visible-columns and visible-foreignkeys (depending on the app).
 - We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
   - **TBD** Currently we are removing duplicate pseudo-columns based on the source definition. Should we remove them based on sourcekey? or source? what if we have two pseudo-columns that are using the same source but with different `sourcekey` names? Should we continue removing duplicates?
 
@@ -256,9 +253,6 @@ Therefore this will be the object that you have access to in templates written f
     - Use the display defined on the environment definition.
     - Use the old display settings (scalar -> column-display, entity -> table-display, etc.).
 
-- There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading. For that, we have added the `waitfor` field. 
-   - It's an array of dependencies. We are going to render the pattern as soon as we got the request for all the dependencies.
-  - if it's null, then the templating env only have access to all columns and fks defined in the main table. 
 
 - In case of array aggregate and inline table in record, we should allow `row_order` and `page_size` in display settings (**TBD** scalar vs. entity? page_size is applicable for both but row_order is not). This will only affect the inline display and won't affect the tabular display. **TBD** should we allow a way to change these? or just fall back to the table-display? instead of just display we could have `column_display` and `table_display`. One suggestion was the following:
   ```json 
@@ -275,7 +269,17 @@ Therefore this will be the object that you have access to in templates written f
   ```
   With this approach, we can later add other preformat settings to this object.
 
-- display ordering (**TBD** since waitfor is only used for `display`, should we move it inside the display? (???)): 
+- The query generation in ermrestjs should be based on the unique hash-name that is generated based on the source definition. This means that source definitions that look the same but data-modeler gave them different names, should not generate multiple request. We should do one request but the same data should be available in those given key names.
+
+- ermerstjs/chaise must dynamically determine which environment variables are used in order to get their data. Apart from the used environment variables, we have to generate requests for all the sources defined on visible-columns and visible-foreignkeys (depending on the app).
+
+- For pseudo-columns that define an inline table in record page, we are going to get the data for all of its outbound foreignkeys too. We are going to use its environment list for getting this set of foreignkeys **TBD** there's no active list, so it will be all of them. What about performance?
+
+- There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading. For that, we have added the `waitfor` field. 
+   - It's an array of dependencies. We are going to render the pattern as soon as we got the request for all the dependencies.
+  - if it's null, then the templating env only have access to all columns and fks defined in the main table. 
+
+- display ordering (**TBD** since `waitfor` is only used for `display`, should we move it inside the display? (???)): 
   1. All native and all-outbound columns without `waitfor` attribute (???).
   2. All columns that have `waitfor` attribute will be displayed gradually as soon as all their dependencies are finished getting the data.
   3. All pseudo-columns without `waitfor` and `display`.
@@ -326,9 +330,6 @@ vs
   ...
 }
 ```
-
-## Other issues:
-- When a source is defining a row, alongside its columns value we should get all the all-outbound sources of that table that is defined on its list of environments. **TBD** the requirement currently is just for the related tables. But I feel like we should generalize this rule.
 
 ## Examples (GUDMAP)
 - displaying min TS and Max TS on the Gene Page
