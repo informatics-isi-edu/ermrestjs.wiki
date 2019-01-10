@@ -298,7 +298,7 @@ Therefore this will be the object that you have access to in templates written f
     },
     "order": [ // only used for scalar facets. entity facets are honoring the row_order
       {"num_occurences": true, "descending": true},
-      {"column": "col", "descending"L false} // can be any column in the table that the scalar facet column is from
+      {"column": "col", "descending": false} // can be any column in the table that the scalar facet column is from
     ]
   }
   ```
