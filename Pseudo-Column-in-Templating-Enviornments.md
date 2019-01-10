@@ -68,8 +68,8 @@ With the new syntax, our goal are to allow data-modelers to
 As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:environments` to define the data that you want to be available in any pattern environment within that table. 
 ```
 "tag:isrd.isi.edu,2019:environments": {
-  "columns": true, // list of columns. true means all the columns.
-  "fkeys": true, // list of fkeys. true means all the fkeys
+  "columns": true, // list of columns. True means all the columns. False/undefined means no column.
+  "fkeys": true, // list of fkeys. true means all the fkeys. False/undefined means no column.
    "sources": {} // an object, defining the available pseudo-columns. the key will be used for referring to them in template
 }
 ```
@@ -223,9 +223,9 @@ Therefore this will be the object that you have access to in templates written f
   "detailed": [
       {
         "source": null, // source or sourcekey have to be defined
-        "waitfor": ["key1"], // inform data dependency 
+        "waitfor": ["key1"], // inform data dependency. List all keys (except columns) used in template 
         "display": { 
-          // All columns, fks defined in the main table active list, 
+          // All columns defined in the main table active list, 
           // and required_sourcekeys are allowed in templating 
           "markdown_pattern": "<prefix>{{{key1.0.rowName}}} <suffix> {{{key1.0.values.RID}}}",
           "page_size" : 10,
@@ -242,28 +242,36 @@ Therefore this will be the object that you have access to in templates written f
 
 ## Rules
 
-- We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
-  - **TBD** Currently we are removing duplicate pseudo-columns based on the source definition. Should we remove them based on sourcekey? or source? what if we have two pseudo-columns that are using the same source but with different `sourcekey` names? Should we continue removing duplicates?
+- No duplicates. Sources/sourcekeys are mapped to internal IDs which currently are used for duplicate checking. We will continue to apply this rule. **Clean up** We should allow `sourcekey` in visible-columns and visible-foreign-keys. To allow users to refer to one of the existing environment definitions. `source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
 
-- source and sourcekey are optional for visible-columns. Although at least one of them must be defined for visible-foreignkeys (for tabular mode).
+- source and sourcekey 
+  - visible-column: 2 options 
+    - optional (preferred). If there is no `markdown_name` then column header is empty. If there is no `markdown_pattern`, the content is empty.  
+    - `markdown_name` and `markdown_pattern` have to be defined if source/sourcekey is missing. 
+  - visible-fk: either source or sourcekey needs to be defined (for simplicity and consistent experience of tabular mode).
 
 - We should allow `display` and other pseudo-column attribute (`markdown_name`, etc.) in the definition list. If the same attribute is defined on the pseudo-column, it will overwrite that attribute.
   - Column display heuristics:
-    - Use the display defined on the pseudo-column definition.
+    - Use the display defined on the visible_column/visible_fks definition.
     - Use the display defined on the environment definition.
     - Use the old display settings (scalar -> column-display, entity -> table-display, etc.).
-
+**Change psuedo-column to visible_columns/visible_fks**
+  - Note: Record page supports both nested table and array_agg (not recommended). In the array_agg case, the array display is performed by the client side on the returned result. In the nested table case, this is used to formulate the server requests for row order and page size. Therefore, if the visible columns or visible fk definition has display defined, then it is overwriting the table-display definition for tabular mode. 
 
 - In case of array aggregate and inline table in record, we should allow `row_order` and `page_size` in display settings (**TBD** scalar vs. entity? page_size is applicable for both but row_order is not). This will only affect the inline display and won't affect the tabular display. **TBD** should we allow a way to change these? or just fall back to the table-display? instead of just display we could have `column_display` and `table_display`. One suggestion was the following:
-  ```json 
+``` 
   {
     "source": [],
-    "display": {
+    "display": { // support for all columns and pseudo-columns (e.g. non-facet)
       "markdown_pattern": "",
-      "preformat": {
-        "array_order": [],
-        "max_array_length": 1
+      "array_display_mode":{ulist,olust,csv,raw} // currently these are defined under array_display, same level as source
+      "array_format": { // only support for array_agg (both scalar and entity)
+        "order": [],  // follow column order syntax. 
+        "max_length": 1,
       }
+     // fill in the rest of variable names
+     // --- these are the rest of syntax
+     // --- facet specific
     }
   }
   ```
