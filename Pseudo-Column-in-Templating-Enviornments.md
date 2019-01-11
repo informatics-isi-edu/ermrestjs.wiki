@@ -242,7 +242,7 @@ Therefore this will be the object that you have access to in templates written f
 
 ## Rules
 
-- `sourcekey` can be defined in visible-columns and visible-foreign-keys. This will allow data-modelers to refer to one of the existing environment definitions. 
+- `sourcekey` can be used in visible-columns and visible-foreign-keys. This will allow data-modelers to refer to one of the existing environment definitions. 
    -`source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
    - We are going to continue detecting duplicates. Duplicate detection should continue using the internal hash which is solely based on source definition (even if you use different `sourcekey`s, only one is allowed in visible-columns).
 
