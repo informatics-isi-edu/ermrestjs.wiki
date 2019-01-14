@@ -65,21 +65,21 @@ With the new syntax, our goal are to allow data-modelers to
 - access pseudo-columns in templating environment, and 
 - explicitly define the list of foreign-keys to address performance issue (e.g. use this feature to avoid adding unnecessary out-bound foreign-keys to the main request). 
 
-As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:environments` to define the data that you want to be available in any pattern environment within that table. 
+As we discussed in the issue, we are planning on introducing a new table-level annotation `tag:isrd.isi.edu,2019:source_definitions` to define the data that you want to be available in any pattern environment within that table. 
 ```
-"tag:isrd.isi.edu,2019:environments": {
+"tag:isrd.isi.edu,2019:source_definitions": {
   "columns": true, // list of columns. True means all the columns. False/undefined means no column.
   "fkeys": true, // list of fkeys. true means all the fkeys. False/undefined means no column.
    "sources": {} // an object, defining the available pseudo-columns. the key will be used for referring to them in template
 }
 ```
-For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkeys_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
+For backward-compatibility purpose you can also define the list of `fkeys` that will be accessible using the `$fkey_schema_constraint` syntax. To give you an example, assume that the following are annotations for `main` and `f2` tables:
 
 ```
 "tables": {
   "main": {
     "annotations": {
-      "tag:isrd.isi.edu,2019:environments":{
+      "tag:isrd.isi.edu,2019:source_definitions":{
         "columns": ["text_col", "jsonb_col", "array_col"], // or true for all columns; default is true
         "fkeys": [["schema", "fk1_cons"]], // or true for all outbound fks; default is true
         "sources": {
@@ -112,7 +112,7 @@ For backward-compatibility purpose you can also define the list of `fkeys` that 
   },
   "f2": {
     "annotations": {
-      "tag:isrd.isi.edu,2019:environments":{
+      "tag:isrd.isi.edu,2019:source_definitions":{
         "columns": true,
         "fkeys": [["schema", "fk3_cons"]],
         "sources": {
@@ -222,7 +222,7 @@ Therefore this will be the object that you have access to in templates written f
 "tag:isrd.isi.edu,2016:visible-columns": {
   "detailed": [
       {
-        "source": null, // source or sourcekey have to be defined
+        "source": null,
         "waitfor": ["key1"], // inform data dependency. List all keys (except columns) used in template 
         "display": { 
           // All columns defined in the main table active list, 
@@ -243,16 +243,16 @@ Therefore this will be the object that you have access to in templates written f
 ## Rules
 
 - `sourcekey` can be used in visible-columns and visible-foreign-keys. This will allow data-modelers to refer to one of the existing environment definitions. 
-   -`source` and `sourcekey` should not co-exist and we are going to consider that pseudo-column invalid if both of them are present.
+   - If both of `source` and `sourcekey` are defined, we are going to ignore the `source` and use the `sourcekey`.
    - We are going to continue detecting duplicates. Duplicate detection should continue using the internal hash which is solely based on source definition (even if you use different `sourcekey`s, only one is allowed in visible-columns).
 
 - Should `source` and `sourcekey` be optional?
   - visible-column: 2 options 
-    - optional (preferred). If there is no `markdown_name` then column header is empty. If there is no `markdown_pattern`, the content is empty.  
+    - optional (preferred). If there is no `markdown_name` then column header is empty. If there is no `markdown_pattern`, the content is empty.  z
     - `markdown_name` and `markdown_pattern` have to be defined if source/sourcekey is missing. 
   - visible-fk: either source or sourcekey needs to be defined (for simplicity and consistent experience of tabular mode).
 
-- We should allow `display` and other visible-columns/fks attribute (`markdown_name`, etc.) in the definition list. If the same attribute is defined on the visible-column/fk, it will overwrite that attribute.
+- We should allow `display` and other visible-columns/fks attribute (`markdown_name`, etc.) in the definition list. If `display` object is defined on the visible-column/fk, it will overwrite that attribute (even if it doesn't have all the attributes defined on the definition list.
   - Column display heuristics:
     - Use the display defined on the visible_column/visible_fks definition.
     - Use the display defined on the environment definition.
@@ -261,7 +261,6 @@ Therefore this will be the object that you have access to in templates written f
 
 - In case of array aggregate and inline table in record, we should allow `row_order` and `page_size` in display settings.
   - When these attributes are defined for the nested table in detailed page, they will override the table-display too. They will affect both tabular and markdown displays.
-  - Should we have these settings directly under the `display`? other options: `display.preformat`, `display.array_format`
   ```javascript
   "compact": [
     { 
@@ -269,53 +268,41 @@ Therefore this will be the object that you have access to in templates written f
       "source": [],
       "entity": boolean,
       "aggregate": "ag_fn", 
+
       // available optional display attributes
       "markdown_name": "",
       "comment": "",
-      "array_display": "csv" //olist, ulist, csv, raw
+      "array_display": "csv" //olist, ulist, csv, raw (should be moved to display.array_ux_mode)
+
       // proposed attributes:
+      "waitfor": []
       "display": { // support for all columns and pseudo-columns (e.g. non-facet)
         "markdown_pattern": "",
-        "array_display_mode": "csv" // currently these are defined under array_display, same level as source
-        "array_format": { // only support for array_agg (both scalar and entity)
-          "order": [],  // follow column order syntax. 
-          "max_length": 1,
-        }
+        "array_ux_mode": "csv" // currently these are defined under array_display, same level as source
+      },
+
+      // it is only applicable for array_agg
+      // its impact is not limited to the current column and it will affect the data that will be injected everywhere
+      "array_options": {
+        "order": [],
+        "max_length": 12
       }
     }
-  ],
-  "filter": {
-    // facet specific attributes:
-    "choices": [],
-    "ranges": [],
-    "not_null": false,
-    "open": false,
-    "ux_mode": "", //choices, ranges, check_presence
-    "hide_null_choice": false,
-    "hide_not_null_choice": false,
-    "bar_plot": {
-      "n_bins": 1
-    },
-    "order": [ // only used for scalar facets. entity facets are honoring the row_order
-      {"num_occurences": true, "descending": true},
-      {"column": "col", "descending": false} // can be any column in the table that the scalar facet column is from
-    ]
-  }
+  ]
   ```
-  With this approach, we can later add other preformat settings to this object.
 
 - The query generation in ermrestjs should be based on the unique hash-name that is generated based on the source definition. This means that source definitions that look the same but data-modeler gave them different names, should not generate multiple request. We should do one request but the same data should be available in those given key names.
 
 - ermerstjs/chaise must dynamically determine which environment variables are used in order to get their data. Apart from the used environment variables, we have to generate requests for all the sources defined on visible-columns and visible-foreignkeys (depending on the app).
 
-- For pseudo-columns that define an inline table in record page, we are going to get the data for all of its outbound foreignkeys too. We are going to use its environment list for getting this set of foreignkeys. there's no active list, so it will be all of them. What about performance? (_Refer to Example_)
+- For pseudo-columns that define an inline table in record page, we are going to get the data for all of its outbound foreignkeys too. We are going to use its environment list for getting this set of foreignkeys. We are going to get all the all-outbound fks that are visible in the nested table. We are going to get this based on the `waitfor` list.
 
 - There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading. For that, we have added the `waitfor` field. 
    - It's an array of dependencies. We are going to render the pattern as soon as we got the request for all the dependencies.
   - if it's null, then the templating env only have access to all columns defined in the main table. 
-  - **TBD** should we still have access to all the fkeys too? is waitfor only for the secondary requests?
+  - You need to list all the pseudo-columns that have a path.
 
-- display ordering (**TBD** since `waitfor` is only used for `display`, should we move it inside the display?): 
+- display ordering: 
   1. All native and all-outbound columns without `waitfor` attribute.
   2. All columns that have `waitfor` attribute will be displayed gradually as soon as all their dependencies are finished getting the data.
   3. All pseudo-columns without `waitfor` and `display`.
