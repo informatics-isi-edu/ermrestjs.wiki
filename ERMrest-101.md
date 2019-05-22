@@ -25,10 +25,9 @@ You can define all of your models in your schema (table, column, foreignkey) in 
 {
     "comment": "SCHEMA_COMMENT (optional)",
     "schema_name": "SCHEMA_NAME",
-    "tables": [
-        {
+    "tables": {
+        "TABLE_NAME": {
             "kind": "it can be `view` or `table`",
-            "table_name": "TABLE_NAME",
             "schema_name": "SCHEMA_NAME",
             "comment": "TABLE_COMMENT (optional)",
             "keys": [
@@ -50,8 +49,7 @@ You can define all of your models in your schema (table, column, foreignkey) in 
             "foreign_keys": [],
             "annotations": {}
         }
-    ]
-
+    }
 }
 ```
 You can find a better and more in-depth explanation of schema document in the [Table Creation document in ERMrset](https://github.com/informatics-isi-edu/ermrest/blob/f42242fc682b9ef28a6a8e93f2a491d39e8d0c70/api-doc/model/rest.md#table-creation). You can also take a look at different deployments to find more examples (for example in [dev.facebase](https://dev.facebase.org/ermrest/catalog/1/schema/isa)), or [the schemas](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/column/conf/columns_schema/schema.json) that we are using for testing purposes.
