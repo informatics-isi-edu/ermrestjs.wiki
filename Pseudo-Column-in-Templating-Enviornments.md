@@ -259,7 +259,7 @@ Therefore this will be the object that you have access to in templates written f
     - Use the old display settings (scalar -> column-display, entity -> table-display, etc.).
   - Note: Record page supports both nested table and array_agg (not recommended). In the array_agg case, the array display is performed by the client side on the returned result. In the nested table case, this is used to formulate the server requests for row order and page size. Therefore, if the visible columns or visible fk definition has display defined, then it is overwriting the table-display definition for tabular mode. 
 
-- In case of array aggregate and inline table in record, we should allow `row_order` and `page_size` in display settings.
+- In the case of array aggregate and inline table in record, we should allow `row_order` and `page_size` in display settings.
   - When these attributes are defined for the nested table in detailed page, they will override the table-display too. They will affect both tabular and markdown displays.
   ```javascript
   "compact": [
@@ -299,13 +299,37 @@ Therefore this will be the object that you have access to in templates written f
 
 - There should be a way to inform ermrestjs that the data is available and render the pattern. We need this because we want to have an indicator to show that the data is finalized and it won't be updated. We could render all the templates after getting any of the individual requests but that would be confusing since users won't know when the page has finished loading. For that, we have added the `waitfor` field. 
    - It's an array of dependencies. We are going to render the pattern as soon as we got the request for all the dependencies.
-  - if it's null, then the templating env only have access to all columns defined in the main table. 
+  - if it's null, then the templating env only have access to all columns defined in the main table.
   - You need to list all the pseudo-columns that have a path.
+  - In record page, you can list entity set pseudo-columns (the source definitions that have at least one `inbound` in their path and don't have any `aggregate` column) in your `wait_for` list. But if you have the same entity set as part of your visible columns (inline table) or visible foreign keys (related table), we're going to send multiple requests even though they refer to the same set of data. This is because when the entity set is visible, users can manipulate the visible set of data and we don't want to keep these two (entity sets in `wait_for` and visible entity sets) in sync to reduce the confusion.
 
-- display ordering: 
-  1. All native and all-outbound columns without `waitfor` attribute.
-  2. All columns that have `waitfor` attribute will be displayed gradually as soon as all their dependencies are finished getting the data.
-  3. All pseudo-columns without `waitfor` and `display`.
+- In recordset, the requests for getting the pseudo-columns will be prioritized from left to right in the visible-columns list, and their `wait_for` definition.
+- In the record page, this is the order of sending requests:
+  1. The main entity request is the first request that we have to send.
+  2. Traverse the list of visible-columns from top to bottom and if the column is inline without any `wait_for`, or has only entity sets as part of its `wait_for`; we're going to send the requests for them (and their `wait_for` list definition).
+  3. Traverse the list of visible-columns and if the column is aggregate, or has aggregate in its `wait_for`; we're going to send the requests for them (and their `wait_for` list definition).
+  4. Since we're showing the related tables from top to bottom, we should send the requests from top to bottom as well (regardless of their types or whether they have aggregate in their `wait_for`).
+  5. Aggregate requests that are displayed in the inline tables tabular mode.
+  6. Aggregate requests that are displayed in the related tables tabular mode.
+
+  To demonstrate this, assume that the following is the visible-columns definition (columns named es are entity sets and agg are aggregates):
+  
+  ```
+  i1 (wait_for: agg1, agg2)
+  i2 (wait_for: es1, es3, agg1, agg3)
+  i3 (wait_for: es1, es2)
+  agg4
+  i4
+  ```
+  Then the following will be the order of sending requests:
+  ```
+   (i3, es1, es2), (i4), (i1, agg1, agg2), (i2, es3, agg3), (agg4) 
+  ```
+  And if this was the list of visible related entities, the following would be the order of requests:
+ 
+  ```
+  (i1, agg1, agg2), (i2, es1, es3, agg3), (i3, ess), i4
+  ```
 
 ## default fkey syntax
 - **TBD** For now, we decided to flatten the $fkeys object. So that if it used to be accessible with `$fkeys.schema.constarint` syntax, we need to change it to `$fkey_schema_constraint`.
