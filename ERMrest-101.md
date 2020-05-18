@@ -12,7 +12,7 @@ To find the complete list of terminology in ermrest please refer to [this docume
 
 - **Catalog**: a particular dataset. A catalog can have multiple schemas.
 - **Schema**: entire data model of a dataset. A schema can have multiple tables. In ermrest, schemas can be defined with a JSON object. To find some examples please refer to schema document
-- **Model Annotation**: machine-readable documentation. In other words, in some cases we want to tell the client (in our case ermrestjs/chaise) to interpret the model in a different way. The annotations don't affect the behavior of ERMrest but merely inform clients about intended use beyond that captured in the entity-relationship model. For example, assume that you don't want to change the column name in database but you want users to see another name for the column, you could use appropriate annotations to achieve this. For more information please refer to [annotation document in ermrest](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/user-doc/annotation.md).
+- **Model Annotation**: machine-readable documentation. In other words, in some cases we want to tell the client (in our case ermrestjs/chaise) to interpret the model in a different way. The annotations don't affect the behavior of ERMrest but merely inform clients about intended use beyond that captured in the entity-relationship model. For example, assume that you don't want to change the column name in database but you want users to see another name for the column, you could use appropriate annotations to achieve this. For more information please refer to [annotation document in ermrest](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/annotation.md).
 - **Entity**: a set of data tuples corresponding to a (possibly filtered) table.
 - **Attribute**: a set of data tuples corresponding to a (possibly filtered) projection of a table
 - **Attribute group**: a set of data tuples corresponding to a (possibly filtered) projection of a table grouped by group keys. 
@@ -33,7 +33,8 @@ You can define all of your models in your schema (table, column, foreignkey) in 
             "keys": [
                 {
                     "comment": "KEY_COMMENT (optional)",
-                    "unique_columns": ["PK_COL_NAME"]
+                    "unique_columns": ["PK_COL_NAME"],
+                    "annotations": {}
                 }
             ],
             "column_definitions": [
@@ -43,13 +44,15 @@ You can define all of your models in your schema (table, column, foreignkey) in 
                     "nullok": false,
                     "type": {
                         "typename": "serial4"
-                    }
+                    },
+                    "annotations": {}
                 }
             ],
             "foreign_keys": [],
             "annotations": {}
         }
-    }
+    },
+    "annotations": {}
 }
 ```
 You can find a better and more in-depth explanation of schema document in the [Table Creation document in ERMrset](https://github.com/informatics-isi-edu/ermrest/blob/f42242fc682b9ef28a6a8e93f2a491d39e8d0c70/api-doc/model/rest.md#table-creation). You can also take a look at different deployments to find more examples (for example in [dev.facebase](https://dev.facebase.org/ermrest/catalog/1/schema/isa)), or [the schemas](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/column/conf/columns_schema/schema.json) that we are using for testing purposes.
