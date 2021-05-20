@@ -1,6 +1,8 @@
 In this document we try to summarize some parts of ERMrest and how ERMrestJS is communicating with it. We are trying to keep the explanation simple and short. To find more about ERMrest you can refer to the [ERMrest repository and documents](https://github.com/informatics-isi-edu/ermrest).
 
-> - This document is written by ERMrestJS/Chaise developers and from the point of view of these applications. Some of the points that we are explaining here might not be the complete set of features in ERMrest. The terminology used to explain some parts might not be what is exactly used in ERMrest, but we tried to keep it aligned. The point of this document is to provide a simple ERMrest explanation.
+If you want to know more about ERMrest you could also read [this paper](http://isrd.isi.edu/downloads/ssdbm-2018.pdf).
+
+> This document is written by ERMrestJS/Chaise developers and from the point of view of these applications. Some of the points that we are explaining here might not be the complete set of features in ERMrest. The terminology used to explain some parts might not be what is exactly used in ERMrest, but we tried to keep it aligned. The point of this document is to provide a simple ERMrest explanation.
 
 # Introduction
 
@@ -55,7 +57,7 @@ You can define all of your models in your schema (table, column, foreignkey) in 
     "annotations": {}
 }
 ```
-You can find a better and more in-depth explanation of schema document in the [Table Creation document in ERMrset](https://github.com/informatics-isi-edu/ermrest/blob/f42242fc682b9ef28a6a8e93f2a491d39e8d0c70/api-doc/model/rest.md#table-creation). You can also take a look at different deployments to find more examples (for example in [dev.facebase](https://dev.facebase.org/ermrest/catalog/1/schema/isa)), or [the schemas](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/column/conf/columns_schema/schema.json) that we are using for testing purposes.
+You can find a better and more in-depth explanation of schema document in the [Table Creation document in ERMrset](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/model/rest.md#table-creation). You can also take a look at different deployments to find more examples (for example in [dev.facebase](https://dev.facebase.org/ermrest/catalog/1/schema/isa)), or [the schemas](https://github.com/informatics-isi-edu/ermrestjs/blob/master/test/specs/column/conf/columns_schema/schema.json) that we are using for testing purposes.
 
 
 # ERMrest API Usage
