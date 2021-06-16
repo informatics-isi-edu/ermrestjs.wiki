@@ -20,7 +20,7 @@ And then using `uglifyjs` we're creating the minified `ermrest.min.js` file. To 
 
 ### Managing dependencies
 
-To make sure the dependencies are properly injected in both browser and nodejs environments we're doing the following in [ng.js](https://github.com/informatics-isi-edu/ermrestjs/blob/master/js/setup/node.js):
+To make sure the dependencies are properly injected in both browser and nodejs environments we're doing the following in [node.js](https://github.com/informatics-isi-edu/ermrestjs/blob/master/js/setup/node.js):
 
 ```javascript
 if (typeof module === 'object' && module.exports && typeof require === 'function') {
@@ -49,4 +49,9 @@ if (typeof module === 'object' && module.exports && typeof require === 'function
 }
 
 ```
+
+### Creating AngularJS factory
+
+In the [`ng.js`](https://github.com/informatics-isi-edu/ermrestjs/blob/master/js/setup/ng.js) file we're creating proper AngularJS factories that are used in Chaise.
+
 
