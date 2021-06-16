@@ -34,7 +34,7 @@ if (typeof module === 'object' && module.exports && typeof require === 'function
 
   // ...
 
-  // dynamically load dependencies if ermrest.min.vendor.js is already not included
+  // dynamically load dependencies if ermrest.min.vendor.js is not included
   loadScripts(
     [
       ermrestjsBuildVariables.ermrestjsBasePath + "ermrest.vendor.min.js"
