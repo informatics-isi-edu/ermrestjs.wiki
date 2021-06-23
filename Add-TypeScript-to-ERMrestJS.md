@@ -55,3 +55,17 @@ if (typeof module === 'object' && module.exports && typeof require === 'function
 In the [`ng.js`](https://github.com/informatics-isi-edu/ermrestjs/blob/master/js/setup/ng.js) file we're creating proper AngularJS factories that are used in Chaise.
 
 
+## Potential ways to migrate
+
+### Naive approach
+
+The most basic and naive way to do this is changing the produced `ermrest.js` into `ermrest.ts` and running the TypeScript compiler on it. 
+
+Pros:
+- Doesn't require too much change in the build process.
+- Allows usage of ES6 syntax in the code
+
+Cons:
+- Since we're creating this temporary `ermerest.ts`.
+- Require throw away code change (eventually we want to do the second approach so we would have to modify some of the newly added changes.)
+
