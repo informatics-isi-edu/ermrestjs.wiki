@@ -701,7 +701,7 @@ Therefore if there's a filter along the path except the main table, we cannot of
 
 ### Dynamic filter that uses pattern
 
-In #854 we talked about the possibility of supporting `domain_filter` in add pure and binary, but apart from the challenges that making that change has, usage of `domain_filter` requires ERMrest knowledge. You have to be familiar with how ERMrest filter and joins work to write a proper `domain_filter` (although the current usage in different deployments is just limited to value check). Therefore we decided to think about the possibility of extending the filters to allow patterns. This means addition of `operand_pattern` to the filters of source syntax.
+In [#854](https://github.com/informatics-isi-edu/ermrestjs/issues/854) we talked about the possibility of supporting `domain_filter` in add pure and binary, but apart from the challenges that making that change has, usage of `domain_filter` requires ERMrest knowledge. You have to be familiar with how ERMrest filter and joins work to write a proper `domain_filter` (although the current usage in different deployments is just limited to value check). Therefore we decided to think about the possibility of extending the filters to allow patterns. This means addition of `operand_pattern` to the filters of source syntax.
 
 ```
 <terminal_filter_element>:  {"filter": , "operand_pattern": , "operator": , "negate": } || {"filter": , "operand": , "operator": , "negate": }
@@ -789,4 +789,4 @@ Questions/notes:
 
 The source definition syntax is based on dynamic ACLs. That's why when we originally discussed adding `filter` we followed the syntax described [here](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/acl/dynamic.md). After adding `filter`, the only thing that is missing is the `alias` and `context` support. For the existing use case these two attributes are not needed but we should think about the possibility of supporting them in the future. 
 
-The complexity of adding `alias` is not related to the feature that is discussed in this issue and I think we should separate the two. This came up before in #846 so I'm going to add more information in there.
+The complexity of adding `alias` is not related to the feature that is discussed in this issue and I think we should separate the two. This came up before in [#846](https://github.com/informatics-isi-edu/ermrestjs/issues/846) so I'm going to add more information in there.
