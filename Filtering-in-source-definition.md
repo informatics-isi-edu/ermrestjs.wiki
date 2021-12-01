@@ -287,20 +287,20 @@ Depending on the complexity of filter and where in the path is defined, we might
 
   - Data-modelers should be able to disable the "add" button. To allow this, we might want to add a general "acl" support to pseudo-columns. **But what does that exactly mean?** **Can they also hide a column/related table?** 
 
-  - Apart from the prefilled foreign key data, we should send more information to allow us to enforce the filters in recordedit as well. **This requires more though** but we should have some heuristics to support simpler cases and for the more general cases we're just going to hide "add" button.
+  - Apart from the pre-filled foreign key data, we should send more information to allow us to enforce the filters in recordedit as well. **discuss** We should have some heuristics to support simpler cases and for the more general cases we're just going to hide "add" button.
 
   - (**discuss**) Data-modelers should be able to choose the level of checks that we're doing in recordedit:
     - Restricted: If we can properly pre-fill values, we should (and disable the inputs). Otherwise the button will be disabled.
     - Guidance: If we can properly pre-fill values, we should just add them as placeholder and allow users to change.
     - Unrestricted: Don't try to pre-fill or limit users.
     
-  - (**discuss**) In GitHub if you create an issue in a filtered view where the newly created issue is not matching, it tosses a little dismissable alert saying
+  - (**discuss**) In GitHub if you create an issue in a filtered view where the newly created issue is not matching, it tosses a little dismissible alert saying
       ```  
       The item was created but is hidden because it does not match the current view
       ```
     We might be able do the same in this scenario. We should know the RIDs of created/mutated records, and so might be able to formulate a query to test whether it is still visible in the current filtered set.
 
-  - Data modelers should be able to define instructions for the enttry mode:
+  - Data modelers should be able to define instructions for the entry mode:
     ```js
     {
       "source": [...],
@@ -316,11 +316,11 @@ Depending on the complexity of filter and where in the path is defined, we might
     }
     ```
 
-  - We discussed about the posibility of allowing different filter for "add". But given that requires a different syntax we decided to not pursuit it for now. 
+  - We discussed about the possibility of allowing different filter for "add". But given that requires a different syntax we decided to not pursuit it for now. 
 
 #### Edit
 
-Currently we're not restricting edit at all. So even in the current workflow users can change the foreign key value which would cause the row to disapear from the list or related entities. **Does that matter?**
+Currently we're not restricting edit at all. So even in the current workflow users can change the foreign key value which would cause the row to disappear from the list or related entities. **Does that matter?**
 
 
 ### Pure and binary association
@@ -473,7 +473,6 @@ Notes:
   - Restricted mode: If we can process the filter in popup then we should, otherwise the "add" should be hidden.
   - Unrestricted: Allow add. Don't apply the filters and just show the whole domain table.
 
-
 - (**discuss**) There should be a way to show the filter to users the same as `domain_filter`.
 
 
@@ -491,7 +490,7 @@ For example:
 }
 ```
 
-- Request to fetch the entities: same discussion as above (fitler should change the request and if it's based on the main entity should completely hide the section).
+- Request to fetch the entities: same discussion as above (filter should change the request and if it's based on the main entity should completely hide the section).
 
 - Add button: not offered so shouldn't change.
 
