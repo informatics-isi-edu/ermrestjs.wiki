@@ -8,7 +8,7 @@ Since the discussion for [#685](https://github.com/informatics-isi-edu/ermrestjs
     + [All-outbound paths (compact)](#all-outbound-paths-compact)
     + [Aggregate (compact)](#aggregate-compact)
     + [One-hop related entity](#one-hop-related-entity)
-      - [Display (and explore link)](#display--and-explore-link-)
+      - [Display (and explore link)](#display--and-explore-link)
       - [Add](#add)
       - [Edit](#edit)
     + [Pure and binary association](#pure-and-binary-association)
