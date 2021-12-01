@@ -1,10 +1,12 @@
 # Filter in source
 
+Since the discussion for #685 was lengthy, I moved all of its content to here.
+
 ## Table of contents
   * [Filter syntax](#filter-syntax)
   * [Impact on chaise](#impact-on-chaise)
-    + [All-outbound paths (compact)](#all-outbound-paths--compact-)
-    + [Aggregate (compact)](#aggregate--compact-)
+    + [All-outbound paths (compact)](#all-outbound-paths-compact)
+    + [Aggregate (compact)](#aggregate-compact)
     + [One-hop related entity](#one-hop-related-entity)
       - [Display (and explore link)](#display--and-explore-link-)
       - [Add](#add)
@@ -20,9 +22,6 @@
       - [Recoredit](#recoredit)
       - [Record](#record)
     + [Alias and context](#alias-and-context)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 
 ## Filter syntax
