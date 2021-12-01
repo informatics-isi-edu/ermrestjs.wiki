@@ -1,6 +1,6 @@
 # Filter in source
 
-Since the discussion for #685 was lengthy, I moved all of its content to here.
+Since the discussion for [#685](https://github.com/informatics-isi-edu/ermrestjs/issues/685) was lengthy, I moved all of its content to here.
 
 ## Table of contents
   * [Filter syntax](#filter-syntax)
