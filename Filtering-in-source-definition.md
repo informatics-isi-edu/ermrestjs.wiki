@@ -667,7 +667,9 @@ Which each filter translate to:
 
 And as you can see they are opposite of each other and therefore the request will always returns an empty result.
 
-If we could use inner join for null filters then we could support filter in source in combination with null filter. (<details><summary>Click here for more information as to why we're doing outer join.</summary>
+If we could use inner join for null filters then we could support filter in source in combination with null filter. 
+
+<details><summary>Click here for more information as to why we're doing outer join.</summary>
   
   There are three types of null/not-null that we might be interested:
   
@@ -683,7 +685,7 @@ But
   
 That's why in the past we decided to always do outer join, and in the cases that both linkability and scalar value can be null, we're simply not offering the `null` option.
   
-</details>)
+</details>
 
 
 <br/>
