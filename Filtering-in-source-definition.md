@@ -681,6 +681,7 @@ And as you can see they are opposite of each other and therefore the request wil
 
 If we could use inner join for null filters then we could support filter in source in combination with null filter. 
 
+
 <details><summary>Click here for more information as to why we're doing outer join.</summary>
   
   There are three types of null/not-null that we might be interested:
@@ -691,11 +692,11 @@ If we could use inner join for null filters then we could support filter in sour
 
 But
 - We have to implement 1 with inner joins
+- We cannot implement 3 only.
 - We could implement 2 with inner joins but nobody cares about distinction of 2 vs. 3.
-- We cannot implement 3.
-- We implement 2 union 3 with outer join.
+- We implement 2 union 3 with outer join (can't distinguish between 2 and 3).
   
-That's why in the past we decided to always do outer join, and in the cases that both linkability and scalar value can be null, we're simply not offering the `null` option.
+That's why in the past we decided to always do outer join, and in the cases that both linkability and scalar value can be null, we're simply not offering the `null` option. @HT: I don't understand the last sentence.
   
 </details>
 
@@ -705,8 +706,12 @@ That's why in the past we decided to always do outer join, and in the cases that
 Therefore if there's a filter along the path except the main table, we cannot offer null.
 
 (**discuss**) Although we might want to offer the same settings that we mentioned in add related entities, where
- - Restricted would ensure `null` is not offered for facets with `filter` in their source as well as cases where a facet with `filter` in their source is selected.
+ - Restricted: ensure `null` is not offered for 
+    - facets with `filter` in their source 
+    - cases where a facet with `filter` in their source is selected. @HT: I don't understand the second. Did you mean if null checking is selected in other filters? 
  - Unrestricted: Ignore filters while applying null facet and therefore offer the null option.
+
+@HT: which should be a default. Will the second option cause confusion? 
 
 ## Other extensions
 
@@ -802,3 +807,6 @@ Questions/notes:
 The source definition syntax is based on dynamic ACLs. That's why when we originally discussed adding `filter` we followed the syntax described [here](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/acl/dynamic.md). After adding `filter`, the only thing that is missing is the `alias` and `context` support. For the existing use case these two attributes are not needed but we should think about the possibility of supporting them in the future. 
 
 The complexity of adding `alias` is not related to the feature that is discussed in this issue and I think we should separate the two. This came up before in [#846](https://github.com/informatics-isi-edu/ermrestjs/issues/846) so I'm going to add more information in there.
+
+## MVP @HT: Aref: do you have a proposed list of milestones to taggle this? 
+- Pure and binary with non-restricted mode but with instruction?? 
