@@ -22,6 +22,7 @@ Since the discussion for [#685](https://github.com/informatics-isi-edu/ermrestjs
       - [Recoredit](#recoredit)
       - [Record](#record)
     + [Alias and context](#alias-and-context)
+  * [Implementation plan](#implementation-plan)
 
 
 ## Filter syntax
@@ -828,7 +829,7 @@ The source definition syntax is based on dynamic ACLs. That's why when we origin
 
 The complexity of adding `alias` is not related to the feature that is discussed in this issue and I think we should separate the two. This came up before in [#846](https://github.com/informatics-isi-edu/ermrestjs/issues/846) so I'm going to add more information in there.
 
-### Implementation plan
+## Implementation plan
 
 - [ ] MVP (what's needed for CFDE)
   - allow `filter` while defining a pseudo-column in source-definition, visible-columns (read-only mode), or visible-foreign-keys annotation (This includes facets as well).
