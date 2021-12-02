@@ -814,7 +814,7 @@ Questions/notes:
    ```
    "foreign-key": {
        "domain_filter": {
-            "ermrest_path_pattern"
+            "ermrest_path_pattern": "RID={{{$fkey_schema_const.values.RID}}}"
        }
     }
    ```
