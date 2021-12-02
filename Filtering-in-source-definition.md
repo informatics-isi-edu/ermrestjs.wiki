@@ -828,5 +828,19 @@ The source definition syntax is based on dynamic ACLs. That's why when we origin
 
 The complexity of adding `alias` is not related to the feature that is discussed in this issue and I think we should separate the two. This came up before in [#846](https://github.com/informatics-isi-edu/ermrestjs/issues/846) so I'm going to add more information in there.
 
-## MVP @HT: Aref: do you have a proposed list of milestones to taggle this? 
-- Pure and binary with non-restricted mode but with instruction?? 
+### Implementation plan
+
+- [ ] MVP (what's needed for CFDE)
+  - allow `filter` while defining a pseudo-column in source-definition, visible-columns (read-only mode), or visible-foreign-keys annotation (This includes facets as well).
+  - allow usage of `operand_pattern` in record page.
+  - use non-restricted mode in add related entities. **what about p&b? one of the goals was to support domain_filter in add p&b so we should do restricted here**
+  - allow data-modelers to define instructions for adding related entities.
+  - use restricted mode in faceting.
+- [ ] Allow mode change
+  - support multiple modes in add related entities and allow data-modelers to change the mode.
+  - support non-restricted mode in faceting and allow data-modelers to change the mode.
+  - support acls in visible-cols/visible-fks
+- [ ] `filter` and `operand_pattern` in recordedit
+- [ ] Add alias/context
+
+
