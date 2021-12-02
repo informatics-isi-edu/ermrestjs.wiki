@@ -320,6 +320,9 @@ Depending on the complexity of filter and where in the path is defined, we might
       "markdown_name": "related table name",
       "comment": "",
       "comment_display": "inline",
+
+      // proposed properties:
+      ""
       "entry_instructions": "... Only fill in observed diseases.",
       "contextualized": {
         "entry": {
@@ -696,7 +699,11 @@ But
 - We could implement 2 with inner joins but nobody cares about distinction of 2 vs. 3.
 - We implement 2 union 3 with outer join (can't distinguish between 2 and 3).
   
-That's why in the past we decided to always do outer join, and in the cases that both linkability and scalar value can be null, we're simply not offering the `null` option. @HT: I don't understand the last sentence.
+That's why in the past we decided to always do outer join, and in the cases that both likability and scalar value can be null, we're simply not offering the `null` option. @HT: I don't understand the last sentence.
+
+To find more info about the existing `hide_null_choice` logic refer to [here](https://github.com/informatics-isi-edu/ermrestjs/issues/728) and [here](https://github.com/informatics-isi-edu/ermrestjs/issues/888).
+
+
   
 </details>
 
