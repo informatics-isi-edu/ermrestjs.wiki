@@ -41,9 +41,11 @@ The source path syntax we are using in ERMrestJS was copied from the [ERMrest dy
   ```
   "filter": [ <leftalias>, <column> ]
   ```
-  Where the `<leftalais>` may be null to refer to the current path context, or `"filter"` could simply be a string to refer to the columns of current path context.
+  Where the `<leftalais>` may be null to refer to the current path context, or `"filter"` could simply be a string to refer to the columns of current path context. @HT: e.g. following Ermrest, the following pattern should be supported right? `<column>`, `[<column>]`, `[null, <column>]`, `[<left alias>, <column>]`, right?
 
 - The value of `operator` can be any of [the binary filter predicates that ERMrest understand](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#binary-filter-predicate). **We shouldn't introduce a mapping, right?**
+
+ - @HT: The filter is applied from left to right following the source path starting from the table of interest (e.g. the table that has the annotation)
 
 Based on this, the following are some examples of how this works:
 
@@ -202,7 +204,9 @@ Adding filter to any where on the path should not make any difference:
 M:=S:main/RID=v1/(RID)=(E:fk_to_main)/e_col::gt::3/T:=(RID)=(F:fk_to_G)/c:=M:RID;v:=array_d(T:f_col)
 ```
 
-### One-hop related entity
+@HT Note: prior to Nov 30, 2021, we used the left join from the domain table to the main table. Because the RIDs of the main table were added as filters, this syntax behaved the same way as the inner join mentioned above but more expensive in the backend. 
+
+### One-hop related entity (detailed context)
 
 For example:
 ```js
@@ -221,7 +225,7 @@ Request to fetch the entities (uses the reverse path as above) as well as the "e
 ```
 s:C/<facet-blob>
 ```
-Where `<facet-blob>` is reverse path filtered by the shortestkey value of main:
+Where `<facet-blob>` is reverse path filtered by the shortestkey value of main (@HT assuming that the current record is main.RID=v1) :
 
 ```js
 {
@@ -276,29 +280,38 @@ And the ermrest request:
 ```
 M:=S:C/(fk_to_main)=(main:RID)/main_col::gt::3/RID=v1/$M
 ```
+#### Filtering on the main record @HT
 
-Although the location of filter doesn't affect the type of request that we're genrating, we might want to change the display heuristics depending on the filter position. So if filter is defined prior to the foreign key path and the initial request didn't return any values, we should completely hide the related table.
+Although the location of filter doesn't affect the type of request that we're generating, we might want to change the display heuristics depending on the filter position. If the filter is applied to the record page main entity (e.g. if filter is defined prior to the foreign key path) and the initial request didn't return any values, we should consider: 
+  - completely hide the related table (not even visible in the show all related tables) -- preferred. 
+  - treat it the same as other empty tables
 
 #### Add
 
 Currently, by clicking on "add" chaise will create a cookie so we can "pre-fill" and disable inputs. For this, we're pre-filling foreignkeys that are superset of the "related table foreignkey", and extra columns are not-null. More info [here](https://github.com/informatics-isi-edu/chaise/issues/1725#issuecomment-465771195) and [here](https://github.com/informatics-isi-edu/chaise/blob/master/record/record.controller.js#L285,L320).
 
-Depending on the complexity of filter and where in the path is defined, we might or not be able to properly do the "pre-fill" logic. Therefore,
+Depending on the complexity of filter and where in the path is defined, we might or not be able to properly do the "pre-fill" logic (e.g. when the filter is not a simple form of `<column> = "string"`). Therefore, we should provide the following options: 
 
-  - Data-modelers should be able to disable the "add" button. To allow this, we might want to add a general "acl" support to pseudo-columns. **But what does that exactly mean?** **Can they also hide a column/related table?** 
+@HT: I am adding the following 1 and 2 topics:
+
+1. Whether to show the add button and whether to disable the prefilled values
+
+  - (**discuss**) Data-modelers should be able to choose the level of checks that we're doing in recordedit:
+    - Restricted: If we can properly pre-fill values, we should (and disable the inputs). Otherwise the button will be disabled. @HT This is preferred as it is less confusing e.g. users can't create a record that will not show up in the record page. 
+    - Guidance: If we can properly pre-fill values, we should just add them as placeholder and allow users to change.
+    - Unrestricted: Don't try to pre-fill or limit users.
+
+  - Data-modelers should be able to disable the "add" button. To allow this, we might want to add a general "acl" support to whether to hide/show the add button ~pseudo-columns~. **But what does that exactly mean?** **Can they also hide a column/related table?** @HT: Can you check the ACL syntax and put it here? 
 
   - Apart from the pre-filled foreign key data, we should send more information to allow us to enforce the filters in recordedit as well. **discuss** We should have some heuristics to support simpler cases and for the more general cases we're just going to hide "add" button.
 
-  - (**discuss**) Data-modelers should be able to choose the level of checks that we're doing in recordedit:
-    - Restricted: If we can properly pre-fill values, we should (and disable the inputs). Otherwise the button will be disabled.
-    - Guidance: If we can properly pre-fill values, we should just add them as placeholder and allow users to change.
-    - Unrestricted: Don't try to pre-fill or limit users.
-    
   - (**discuss**) In GitHub if you create an issue in a filtered view where the newly created issue is not matching, it tosses a little dismissible alert saying
       ```  
       The item was created but is hidden because it does not match the current view
       ```
-    We might be able do the same in this scenario. We should know the RIDs of created/mutated records, and so might be able to formulate a query to test whether it is still visible in the current filtered set.
+    We might be able do the same in this scenario. We should know the RIDs of created/mutated records, and so might be able to formulate a query to test whether it is still visible in the current filtered set. @HT and provide a link for user to edit the newly created entry. I like this idea, but it should only be applied when the filters are specified. 
+
+2. Allow dba to provide guidance on how to properly fill in the form.    
 
   - Data modelers should be able to define instructions for the entry mode:
     ```js
@@ -307,7 +320,7 @@ Depending on the complexity of filter and where in the path is defined, we might
       "markdown_name": "related table name",
       "comment": "",
       "comment_display": "inline",
-      "entry_instructions": "...",
+      "entry_instructions": "... Only fill in observed diseases.",
       "contextualized": {
         "entry": {
           "comment": "..."
@@ -320,7 +333,8 @@ Depending on the complexity of filter and where in the path is defined, we might
 
 #### Edit
 
-Currently we're not restricting edit at all. So even in the current workflow users can change the foreign key value which would cause the row to disappear from the list or related entities. **Does that matter?**
+Currently we're not restricting edit at all. So even in the current workflow users can change the foreign key value which would cause the row to disappear from the list or related entities. **Does that matter?** 
+- @HT: I find this feature useful as sometimes there are need to reassign related records to other main entities. I think warning that the entries will no longer showed up on a page is sufficient. 
 
 
 ### Pure and binary association
@@ -424,19 +438,8 @@ Adding `filter` to the source definition will affect these two requests. Dependi
     ```
   - So we shouldn't allow "add" feature but we still should consider it as pure and binary (unlink).
 
-2. Filter on main table: It will just change whether we should even show the whole related or not. So if we decided to show the values then we should allow them to add without any additional filters.
-    ```js
-    {
-      "source": [
-        {"filter": "assoc_col", "operator": "::gt::", "operand": "3"},
-        {"inbound": ["s", "assoc_main_fk"]},
-        {"outbound": ["s", "assoc_d_fk"]},
-        "RID"
-      ]
-    }
-    ```
 
-3. Filter on related table (leaf): 
+2. Filter on related table (leaf): 
     ```js
     {
       "source": [
@@ -467,7 +470,6 @@ Adding `filter` to the source definition will affect these two requests. Dependi
 
       In this case we might be able to process the filter and add it as a hidden filter to the popup.
 
-
 Notes:
 - (**discuss**) In all cases, we should offer settings to control how the add should behave:
   - Restricted mode: If we can process the filter in popup then we should, otherwise the "add" should be hidden.
@@ -475,6 +477,17 @@ Notes:
 
 - (**discuss**) There should be a way to show the filter to users the same as `domain_filter`.
 
+3. Filter on main table: It will just change whether we should even show the whole related or not. So if we decided to show the values then we should allow them to add without any additional filters. @HT: instead of this, it should be refer the filter to the leave table (second case). Note I swaped 2 and 3.
+    ```js
+    {
+      "source": [
+        {"filter": "assoc_col", "operator": "::gt::", "operand": "3"},
+        {"inbound": ["s", "assoc_main_fk"]},
+        {"outbound": ["s", "assoc_d_fk"]},
+        "RID"
+      ]
+    }
+    ```
 
 ### Free-form related entity
 
@@ -607,7 +620,7 @@ s:F/RID::null::/(fk_to_E)=(E:RID)/M:=right(fk_to_main)=(main:RID)/
    /(RID)=(main_D_assoc:fk_to_main)/(fk_to_D)=(D:RID)/RID=v3;RID=v4/$M
 ```
 
-Note: As I mentioned in the begginging, the filters are technically applied in the end, so more accurate representation of filter would be like this:
+Note: As I mentioned in the beginning, the filters are technically applied in the end, so more accurate representation of filter would be like this:
 
 ```
 s:F/(fk_to_E)=(E:RID)/M:=right(fk_to_main)=(main:RID)/
