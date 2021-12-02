@@ -173,7 +173,7 @@ The aggregate function or path shouldn't affect how we're processing filter, so 
   "aggregate": "array_d"
 }
 ```
-we're sending secondary requests to fetch the aggregates. For the secondary request we're using outer join:
+we're sending secondary requests to fetch the aggregates. For the secondary request we're using inner join:
 
 
 ```
