@@ -316,35 +316,36 @@ Depending on the complexity of filter and where in the path is defined, we might
 
 
 The following is how a visible-column/visible-foreign-key could look like:
-    ```js
-    {
-      "source": [...],
-      "markdown_name": "related table name",
-      "comment": "",
-      "comment_display": "inline",
 
-      // proposed properties:
-      "filter_checking": "restricted",
+  ```js
+  {
+    "source": [...],
+    "markdown_name": "related table name",
+    "comment": "",
+    "comment_display": "inline",
 
-      "addRelatedAcls": {
-        "show": ["*"],
-        "enable": ["*"]
-      },
-      "acls": {
-        "insert": ["*"],
-        "select": ["*"],
-        "update": ["*"],
-        "delete": ["*"]
-      },
+    // proposed properties:
+    "filter_checking": "restricted",
 
-      "entry_instructions": "... Only fill in observed diseases.",
-      "contextualized": {
-        "entry": {
-          "comment": "... Only fill in observed diseases."
-        }
+    "addRelatedAcls": {
+      "show": ["*"],
+      "enable": ["*"]
+    },
+    "acls": {
+      "insert": ["*"],
+      "select": ["*"],
+      "update": ["*"],
+      "delete": ["*"]
+    },
+
+    "entry_instructions": "... Only fill in observed diseases.",
+    "contextualized": {
+      "entry": {
+        "comment": "... Only fill in observed diseases."
       }
     }
-    ```
+  }
+  ```
 
   - We discussed about the possibility of allowing different filter for "add". But given that requires a different syntax we decided to not pursuit it for now. 
 
