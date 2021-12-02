@@ -301,7 +301,7 @@ Depending on the complexity of filter and where in the path is defined, we might
     - Guidance: If we can properly pre-fill values, we should just add them as placeholder and allow users to change.
     - Unrestricted: Don't try to pre-fill or limit users.
 
-  - Data-modelers should be able to disable the "add" button. To allow this, we might want to add a general "acl" support to whether to hide/show the add button ~pseudo-columns~. **But what does that exactly mean?** **Can they also hide a column/related table?** @HT: Can you check the ACL syntax and put it here? 
+  - Data-modelers should be able to disable the "add" button. To allow this, we might want to add a general "acl" support to whether to hide/show the add button ~pseudo-columns~. **But what does that exactly mean?** **Can they also hide a column/related table?** (refer to the example below)
 
   - Apart from the pre-filled foreign key data, we should send more information to allow us to enforce the filters in recordedit as well. **discuss** We should have some heuristics to support simpler cases and for the more general cases we're just going to hide "add" button.
 
@@ -311,9 +311,10 @@ Depending on the complexity of filter and where in the path is defined, we might
       ```
     We might be able do the same in this scenario. We should know the RIDs of created/mutated records, and so might be able to formulate a query to test whether it is still visible in the current filtered set. @HT and provide a link for user to edit the newly created entry. I like this idea, but it should only be applied when the filters are specified. 
 
-2. Allow dba to provide guidance on how to properly fill in the form.    
+2. Allow dba to provide guidance on how to properly fill in the form (refer to the example below)
 
-  - Data modelers should be able to define instructions for the entry mode:
+
+The following is how a visible-column/visible-foreign-key could look like:
     ```js
     {
       "source": [...],
@@ -322,11 +323,23 @@ Depending on the complexity of filter and where in the path is defined, we might
       "comment_display": "inline",
 
       // proposed properties:
-      ""
+      "filter_checking": "restricted",
+
+      "addRelatedAcls": {
+        "show": ["*"],
+        "enable": ["*"]
+      },
+      "acls": {
+        "insert": ["*"],
+        "select": ["*"],
+        "update": ["*"],
+        "delete": ["*"]
+      },
+
       "entry_instructions": "... Only fill in observed diseases.",
       "contextualized": {
         "entry": {
-          "comment": "..."
+          "comment": "... Only fill in observed diseases."
         }
       }
     }
