@@ -38,15 +38,17 @@ The source path syntax we are using in ERMrestJS was copied from the [ERMrest dy
 ```
 (this is just a summary of syntax. for the complete rules of how these attributes work please refer to [the dynamic ACL documentation](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/acl/dynamic.md))
 
-- In dynamic ACL since the concept of alias and context have been supported from the beginning, the value of `"filter"` attribute is in the following format:
-  ```
-  "filter": [ <leftalias>, <column> ]
-  ```
-  Where the `<leftalais>` may be null to refer to the current path context, or `"filter"` could simply be a string to refer to the columns of current path context. @HT: e.g. following Ermrest, the following pattern should be supported right? `<column>`, `[<column>]`, `[null, <column>]`, `[<left alias>, <column>]`, right?
+- Following dynamic ACL syntax, `"filter"` value could be any of the following formats:
+  - `[<left alias>, <column>]`: to allow usage of columns from other contexts that are already defined.
+  - `[null, <column>]`: to refer to the columns of the current path context.
+  - `<column>]`: same as above.
+  - `<column>`: same as above.
 
-- The value of `operator` can be any of [the binary filter predicates that ERMrest understand](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#binary-filter-predicate). **We shouldn't introduce a mapping, right?**
+- The value of `operator` can be any of [the binary filter predicates that ERMrest understand](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/data/naming.md#binary-filter-predicate). We are not going to introduce a mapping and data-modelers should just use the raw ERMrest syntax here.
 
- - @HT: The filter is applied from left to right following the source path starting from the table of interest (e.g. the table that has the annotation)
+- ERMrestJS must validate the filters which include the values of each property (operator, operand, etc). If we marked a filter as invalid, the whole source definition will be marked as invalid.
+
+- The filter is applied from left to right following the source path starting from the table of interest (e.g. the table that has the annotation)
 
 Based on this, the following are some examples of how this works:
 
@@ -725,15 +727,14 @@ To find more info about the existing `hide_null_choice` logic refer to [here](ht
 
 <br/>
 
-Therefore if there's a filter along the path except the main table, we cannot offer null.
+Therefore if there's a filter along the path except the main table, we cannot offer "No value" option.
 
-(**discuss**) Although we might want to offer the same settings that we mentioned in add related entities, where
- - Restricted: ensure `null` is not offered for 
-    - facets with `filter` in their source 
-    - cases where a facet with `filter` in their source is selected. @HT: I don't understand the second. Did you mean if null checking is selected in other filters? 
- - Unrestricted: Ignore filters while applying null facet and therefore offer the null option.
+We discussed about possibility of allowing data-modelers to change the restriction level. We were thinking about doing:
+ - Restricted: ensure "No value" is not offered for facets with `filter` in their source.
+ - Unrestricted: Ignore filters while applying "No value" facet and therefore offer the "No value" option.
 
-@HT: which should be a default. Will the second option cause confusion? 
+But the "unrestricted" mode is going to be confusing in most cases, and if they really care about the "No value" option the could add an extra `check_presence` facet without the filters in the path.
+
 
 ## Other extensions
 
@@ -812,7 +813,7 @@ Allowing patterns in the filter definition shouldn't add too much complexity to 
 </details>
 
 Questions/notes:
-- **What if the pattern results in null/empty string? With `domain_filter` you could conditionally add filters, what about patterns?**
+- What if the pattern results in null/empty string? With `domain_filter` you could conditionally add filters, what about patterns?
    ```
    "foreign-key": {
        "domain_filter": {
@@ -820,6 +821,26 @@ Questions/notes:
        }
     }
    ```
+  - Per our discussions, when a pattern results in an empty string, we have the following option:
+    - Invalidate the whole source definition.
+    - Ignore the filter 
+    - Treat the operand as empty string.
+
+   But to give more freedom to data-modelers we might want to introduce an extra `condition_pattern`. If this pattern validates to any non-empty string, we will compute the `operand_pattern` and use it as is. Otherwise the filter clause should be ignored.
+     
+    ```js
+    {
+      "filter": "RID",
+      "operand": "",
+      "operand_pattern": "{{{$fkey_schema_const.values.RID}}}", 
+      "operator": "=",
+      // whether or not we should compute operand_pattern or not
+      "condition_pattern": ""
+    },
+    ```
+
+
+- **What if both `operand` and `operand_pattern` are used? it depends whether we can escape in handlebars or not**
 
 - **What about other apps? Should we just invalidate these column definitions in other apps?**
 
@@ -832,23 +853,24 @@ The complexity of adding `alias` is not related to the feature that is discussed
 
 ## Implementation plan
 
-- [ ] MVP (what's needed for CFDE)
-  - allow `filter` while defining a pseudo-column in source-definition, visible-columns (read-only mode including facets), or visible-foreign-keys annotation.
-  - allow usage of `operand_pattern` in record page.
-  - use non-restricted mode in add related entities. **what about p&b? one of the goals was to support domain_filter in add p&b so we should do restricted here**
-  - allow data-modelers to define instructions for adding related entities.
-  - use restricted mode in faceting.
 
+- **Phase 1**
+  - Allow usage of `filter` in facet definition.
+  - If `filter` is used in a facet definition, don't offer `No value` option.
 
-- [ ] Allow mode change
-  - support multiple modes in add related entities and allow data-modelers to change the mode.
-  - support non-restricted mode in faceting and allow data-modelers to change the mode.
-  - support acls in visible-cols/visible-fks
+- **Phase 2**
+  - Allow usage of `filter` in record (visible-col, visible-fk) and recordset (visible-col) for read-only cases.
+  - If `filter` is used in a related table, don't offer "add" option.
+  - Allow usage of `operand_pattern` in record page.
 
+- **Phase 3**
+  - Support `filter` in add pure and binary and allow data-modelers to change the restriction level.
 
-- [ ] `filter` and `operand_pattern` in recordedit
+- **Phase 4**
+  - Support `filter` in add related table and allow data-modelers to change the restriction level.
+  - Allow data-modelers to define hints for the recordedit page.
 
-
-- [ ] Add alias/context
-
-
+Remaining tasks:
+  - `filter` and `operand_pattern` in recordedit
+  - ACL in visible-cols/visible-fks (this is needed for hiding the add related button)
+  - Add `alias`/`context`
