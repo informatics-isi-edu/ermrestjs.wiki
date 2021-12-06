@@ -840,7 +840,8 @@ Questions/notes:
     ```
 
 
-- **What if both `operand` and `operand_pattern` are used? it depends whether we can escape in handlebars or not**
+- **What if both `operand` and `operand_pattern` are used? Do we even need `operand` if we're going to add `operand_pattern`?**
+  - Based on what we discussed, this depends on whether handlebars allows escaping the expressions, [which it does](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/handlebars.md#escaping-handlebars-expressions).
 
 - **What about other apps? Should we just invalidate these column definitions in other apps?**
 
