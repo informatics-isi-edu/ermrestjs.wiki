@@ -859,6 +859,10 @@ The complexity of adding `alias` is not related to the feature that is discussed
   - Allow usage of `filter` (with `operand_pattern`) in facet definition.
   - If `filter` is used in a facet definition, don't offer `No value` option.
 
+- **Phase 1.5**
+  - Unify conflict with terminal errors (like add the other stuff and most probably move the raw error to be inside the details)
+  - Add context where the error happened (**requires more though and could be moved to other phases**)
+
 - **Phase 2**
   - Allow usage of `filter` in record (visible-col, visible-fk) and recordset (visible-col) for read-only cases.
   - If `filter` is used in a related table, don't offer "add" option.
@@ -872,6 +876,7 @@ The complexity of adding `alias` is not related to the feature that is discussed
   - Allow data-modelers to define hints for the recordedit page.
 
 Remaining tasks:
+  - Proper validation of `operand_pattern` type (ADD MORE INFO)
   - `filter` and `operand_pattern` in recordedit
   - ACL in visible-cols/visible-fks (this is needed for hiding the add related button)
   - Add `alias`/`context`
