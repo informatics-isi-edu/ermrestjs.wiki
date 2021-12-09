@@ -865,7 +865,7 @@ The complexity of adding `alias` is not related to the feature that is discussed
   - Allow usage of `operand_pattern` in record page.
 
 - **Phase 3**
-  - Support `filter` in add pure and binary and allow data-modelers to change the restriction level.
+  - Support `filter` in add pure and binary and allow data-modelers to change the restriction level (**requires discussion about the new annotation properties that are needed**).
 
 - **Phase 4**
   - Support `filter` in add related table and allow data-modelers to change the restriction level.
