@@ -856,7 +856,7 @@ The complexity of adding `alias` is not related to the feature that is discussed
 
 
 - **Phase 1**
-  - Allow usage of `filter` in facet definition.
+  - Allow usage of `filter` (with `operand_pattern`) in facet definition.
   - If `filter` is used in a facet definition, don't offer `No value` option.
 
 - **Phase 2**
