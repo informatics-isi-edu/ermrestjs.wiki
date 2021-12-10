@@ -866,6 +866,8 @@ The complexity of adding `alias` is not related to the feature that is discussed
 - **Phase 2**
   - Allow usage of `filter` in record (visible-col, visible-fk) and recordset (visible-col) for read-only cases.
   - If `filter` is used in a related table, don't offer "add" option.
+
+- **Phase 2.5**
   - Allow usage of `operand_pattern` in record page.
 
 - **Phase 3**
