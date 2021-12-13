@@ -16,6 +16,7 @@ Since the discussion for [#685](https://github.com/informatics-isi-edu/ermrestjs
       - [Add button](#add-button)
     + [Free-form related entity](#free-form-related-entity)
     + [Facet](#facet)
+  * [Error handling]
   * [Other extensions](#other-extensions)
     + [Dynamic filter that uses pattern](#dynamic-filter-that-uses-pattern)
       - [Comparison with `domain_filter`](#comparison-with--domain-filter-)
@@ -735,6 +736,25 @@ We discussed about possibility of allowing data-modelers to change the restricti
 
 But the "unrestricted" mode is going to be confusing in most cases, and if they really care about the "No value" option the could add an extra `check_presence` facet without the filters in the path.
 
+## Error handling
+
+Currently, if there's an issue in the source definition we're simply ignoring it. This has been mainly done to avoid throwing raw ERMrest errors. With the addition of filters in source definition, avoiding filters might not be easily achievable. So apart from making sure there are some bare minimum validation of syntax, we should also improve the error handling of chaise.
+
+For instance, if we define a filter like `{"filter": "boolean_col", "operand_pattern": "3"}` where `boolean_col` is a `boolean` type, ERMrest will complain and chaise just displays the raw 409 error. Therefore:
+
+1. We need to improve the Conflict error popup:
+  - We should provide more context for data-modelers. The error should specify where this is happening. Is it the facet request? related table request? etc
+  - The current displayed raw message is not useful to users. So we most probably want to replace that with a more readable message and leave the actual error message as part of the "show details".
+  - Given that this is more or less the same as "terminal error" where users cannot solve this and requires a data-modeler, we should include the same info in these raw ermrest errors
+     ```
+     An unexpected error has occurred. Try clearing your cache.
+If you continue to face this issue, please contact the system administrator. You may need to login to see the model or data. Please login to continue.
+     ```
+  - We might want to change the title to say terminal (Terminal Error Conflict?)
+
+
+2. We need to discuss about whether we need more logic in the validation. For example should we make sure the `operand_pattern` value is compatible with the given column or not?
+
 
 ## Other extensions
 
@@ -860,8 +880,9 @@ The complexity of adding `alias` is not related to the feature that is discussed
   - If `filter` is used in a facet definition, don't offer `No value` option.
 
 - **Phase 1.5**
-  - Unify conflict with terminal errors (like add the other stuff and most probably move the raw error to be inside the details)
-  - Add context where the error happened (**requires more though and could be moved to other phases**)
+  - Improve the displayed Conflict error
+   - Unify conflict with terminal errors)
+   - Add context where the error happened (**requires more though and could be moved to other phases**)
 
 - **Phase 2**
   - Allow usage of `filter` in record (visible-col, visible-fk) and recordset (visible-col) for read-only cases.
