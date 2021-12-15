@@ -24,7 +24,6 @@ Since the discussion for [#685](https://github.com/informatics-isi-edu/ermrestjs
       - [Recoredit](#recoredit)
       - [Record](#record)
     + [Alias and context](#alias-and-context)
-  * [Implementation plan](#implementation-plan)
 
 
 ## Filter syntax
@@ -930,36 +929,3 @@ Questions/notes:
 The source definition syntax is based on dynamic ACLs. That's why when we originally discussed adding `filter` we followed the syntax described [here](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/acl/dynamic.md). After adding `filter`, the only thing that is missing is the `alias` and `context` support. For the existing use case these two attributes are not needed but we should think about the possibility of supporting them in the future. 
 
 The complexity of adding `alias` is not related to the feature that is discussed in this issue and I think we should separate the two. This came up before in [#846](https://github.com/informatics-isi-edu/ermrestjs/issues/846) so I'm going to add more information in there.
-
-## Implementation plan
-
-
-- **Phase 1**
-  - Allow usage of `filter` (with `operand_pattern`) in facet definition.
-  - If `filter` is used in a facet definition, don't offer `No value` option.
-
-- **Phase 1.5**
-  - Improve the displayed Conflict error
-     - Unify conflict with terminal errors)
-     - Add context where the error happened (**requires more though and could be moved to other phases**)
-  - Improve the pseudo-column hash name generation logic to sort `and`/`or` filters.
-
-- **Phase 2**
-  - Allow usage of `filter` in record (visible-col, visible-fk) and recordset (visible-col) for read-only cases.
-  - If `filter` is used in a related table, don't offer "add" option.
-
-- **Phase 2.5**
-  - Allow usage of `operand_pattern` in record page.
-
-- **Phase 3**
-  - Support `filter` in add pure and binary and allow data-modelers to change the restriction level (**requires discussion about the new annotation properties that are needed**).
-
-- **Phase 4**
-  - Support `filter` in add related table and allow data-modelers to change the restriction level.
-  - Allow data-modelers to define hints for the recordedit page.
-
-Remaining tasks:
-  - Proper validation of `operand_pattern` type (ADD MORE INFO)
-  - `filter` and `operand_pattern` in recordedit
-  - ACL in visible-cols/visible-fks (this is needed for hiding the add related button)
-  - Add `alias`/`context`
