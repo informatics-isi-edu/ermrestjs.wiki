@@ -16,7 +16,8 @@ Since the discussion for [#685](https://github.com/informatics-isi-edu/ermrestjs
       - [Add button](#add-button)
     + [Free-form related entity](#free-form-related-entity)
     + [Facet](#facet)
-  * [Error handling]
+  * [Error handling](#error-handling)
+  * [Pseudo-column name logic](#pseudo-column-name-logic)
   * [Other extensions](#other-extensions)
     + [Dynamic filter that uses pattern](#dynamic-filter-that-uses-pattern)
       - [Comparison with `domain_filter`](#comparison-with--domain-filter-)
@@ -748,13 +749,71 @@ For instance, if we define a filter like `{"filter": "boolean_col", "operand_pat
   - Given that this is more or less the same as "terminal error" where users cannot solve this and requires a data-modeler, we should include the same info in these raw ermrest errors
      ```
      An unexpected error has occurred. Try clearing your cache.
-If you continue to face this issue, please contact the system administrator. You may need to login to see the model or data. Please login to continue.
+     If you continue to face this issue, please contact the system administrator. You may need to login to see the model or data. Please login to continue.
      ```
   - We might want to change the title to say terminal (Terminal Error Conflict?)
 
 
 2. We need to discuss about whether we need more logic in the validation. For example should we make sure the `operand_pattern` value is compatible with the given column or not?
 
+
+## Pseudo-column name logic
+
+Currently ERMrestJS will assign a unique hash name to each pseudo-column based on the structure of its source. The name is used in different places, for example,
+
+- We use the generated name instead of checking the whole structure again to detect duplicates in visible-columns and visible-foreignkeys annotations.
+- It's used to match the filters in the facet blob with facet columns.
+- When users click on "sort" icon in a tabular view for a pseudo-column, the name will be used as a sort modifier.
+
+Since we're creating the hash based on the given `source` property, we have to ensure the generated hash is deterministic and only changes when the `source` is structurally different. Therefore,
+
+- The order of properties in an object shouldn't matter. So the following should generate the same hash:
+  ```json
+  {
+    "source": [
+      {"inbound": "schema", "constraint"},
+      {"filter": "col1", "operand_pattern": "val", "operator": "::gt::"}
+    ]
+  }
+  ```
+  ```json
+  {
+    "source": [
+      {"inbound": "schema", "constraint"},
+      { "operator": "::gt::", "operand_pattern": "val", "filter": "col1"}
+    ]
+  }
+  ```
+- The order of filters under `and`/`or` shouldn't matter (**requires more thought**). So the following should generate the same hash:
+  ```json
+  {
+    "source": [
+      {"inbound": ["schema", "constraint"]},
+      {
+        "and": [
+          {"filter": "col2", "operand": "val2", "operator": "="},
+          {"filter": "col1", "operand": "val1", "operator": "="}
+        ]
+      },
+      "RID"
+    ]
+  }
+  ```
+
+  ```json
+  {
+    "source": [
+      {"inbound": ["schema", "constraint"]},
+      {
+        "and": [
+          {"filter": "col1", "operand": "val1", "operator": "="}
+          {"filter": "col2", "operand": "val2", "operator": "="}
+        ]
+      },
+      "RID"
+    ]
+  }
+  ```
 
 ## Other extensions
 
