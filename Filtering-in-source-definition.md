@@ -881,8 +881,8 @@ The complexity of adding `alias` is not related to the feature that is discussed
 
 - **Phase 1.5**
   - Improve the displayed Conflict error
-   - Unify conflict with terminal errors)
-   - Add context where the error happened (**requires more though and could be moved to other phases**)
+     - Unify conflict with terminal errors)
+     - Add context where the error happened (**requires more though and could be moved to other phases**)
   - Improve the pseudo-column hash name generation logic to sort `and`/`or` filters.
 
 - **Phase 2**
