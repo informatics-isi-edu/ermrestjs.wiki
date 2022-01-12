@@ -742,19 +742,27 @@ Currently, if there's an issue in the source definition we're simply ignoring it
 
 For instance, if we define a filter like `{"filter": "boolean_col", "operand_pattern": "3"}` where `boolean_col` is a `boolean` type, ERMrest will complain and chaise just displays the raw 409 error. Therefore:
 
-1. We need to improve the Conflict error popup:
-    - We should provide more context for data-modelers. The error should specify where this is happening. Is it the facet request? related table request? etc
-    - The current displayed raw message is not useful to users. So we most probably want to replace that with a more readable message and leave the actual error message as part of the "show details".
-    - Given that this is more or less the same as "terminal error" where users cannot solve this and requires a data-modeler, we should include the same info in these raw ermrest errors
-       ```
-       An unexpected error has occurred. Try clearing your cache.
-       If you continue to face this issue, please contact the system administrator. You may need to login to see the model or data. Please login to continue.
-       ```
-    - We might want to change the title to say terminal (Terminal Error Conflict?)
+- [x] We should not show the raw error message to users and instead display the generic terminal error message (error details should show the raw message)
 
+- [ ] We should add context to the errors of the GET requests that we have. The simplest way to do this is adding an extra attribute to the error object in the `catch` clause of `Reference.read` instances in chaise. And then showing the context as a separate line in the error popup. For instance, for faceting requests we could say
+  ```
+  Unable to fetch data for the facet `<facet-name>`.
+  ```
 
-2. We need to discuss about whether we need more logic in the validation. For example should we make sure the `operand_pattern` value is compatible with the given column or not?
+- [ ] We might be able to find a pattern in the error messages that we see in order to repaint them for a more readable message. For instance, in case of a filter like `{"filter": "boolean_col", "operand_pattern": "3"}`, the error message is like the following:
+  ```
+  409 Conflict
+  The request conflicts with the state of the server. invalid input syntax for type boolean: "12"
+  LINE 8: WHERE (((t0."boolean_column" = '12'::boolean))) ...
+                                          ^
+  ```
+  We could look for `invalid input syntax for type` and then reword the error message.
+  In general the following are the issues that a filter might have:
+  - The used column in `filter` doesn't exist.
+  - The `operator` is not appropriate for the column type.
+  - The `operand_pattern` is not appropriate for the column type.
 
+ We should be able to find a repeatable pattern for each error message. I should also mention that in some cases we might be able to avoid this by validating the given filter in source. For instance we can simply detect the case where the column doesn't exist in the table
 
 ## Pseudo-column name logic
 
